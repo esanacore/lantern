@@ -13,9 +13,9 @@ A decorative plate. It is not a patent or a patent application.
 | 10 | Body tube, holds the electronics and battery |
 | 12 | End cap, holds one N20 gearmotor (one each side) |
 | 14 | Wheel, TPU, pressed onto the motor's D-shaft (one each side) |
-| 16 | Tail collar, clamps to the tube and carries the boom |
+| 16 | Tail collar, clamps to the tube and holds the boom in a clevis |
 | 18 | Tail boom, runs back and down to the hinge |
-| 20 | Coil paddle, hinged, carries the reader coil against the animal |
+| 20 | Coil paddle, two bonded halves with the reader coil between them, hinged so either face lies on the animal |
 
 Bought parts (motors, electronics, screws, the coil itself) are not drawn on the plate.
 
@@ -40,7 +40,7 @@ Generated from `hardware/chipbot.scad` by `hardware/drawings/make_drawings.py` (
 | [LAN-130](../../hardware/drawings/sheets/LAN-130.svg) | End cap |
 | [LAN-140](../../hardware/drawings/sheets/LAN-140.svg) | Tail collar |
 | [LAN-150](../../hardware/drawings/sheets/LAN-150.svg) | Tail boom |
-| [LAN-160](../../hardware/drawings/sheets/LAN-160.svg) | Coil paddle |
+| [LAN-160](../../hardware/drawings/sheets/LAN-160.svg) | Coil paddle half (print 2) |
 | [PDF, all sheets](../../hardware/drawings/lantern-drawing-set.pdf) | For printing |
 
 There is one variant, so there is no dimension table across variants.

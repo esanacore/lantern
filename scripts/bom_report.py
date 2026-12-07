@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Render the bought-parts table and cost totals from hardware/bom.csv.
 
 hardware/bom.csv is the single source for bought parts. This script writes
@@ -63,8 +64,9 @@ def render(rows):
     return "\n".join(lines)
 
 
-# Lines you can skip if you already own them or are only bench testing.
-OPTIONAL_IDS = {"B-03", "B-10", "B-11"}
+# Lines you can skip if you already own them, are only bench testing, or
+# are not carrying the robot in a vehicle yet.
+OPTIONAL_IDS = {"B-03", "B-10", "B-11", "B-23", "B-24"}
 
 
 def main():

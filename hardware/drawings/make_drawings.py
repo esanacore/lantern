@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Generate the Lantern drawing set and plate from the OpenSCAD model.
 
 Every view on every sheet is a projection that OpenSCAD computes from
@@ -43,9 +44,9 @@ SHEET_W, SHEET_H = 420.0, 297.0  # A3 landscape, mm
 # ---------------------------------------------------------------------------
 PARTS = [
     {"name": "wheel", "dwg": "LAN-110", "title": "Wheel", "qty": 2,
-     "material": "TPU 95A", "process": "FDM, inner face (hub side) on the bed",
-     "params": ["wheel_d", "wheel_w", "rim_th", "lugs", "lug_h", "lug_w",
-                "hub_d", "hub_depth", "n20_shaft_d", "n20_flat", "shaft_fit"]},
+     "material": "TPU 95A", "process": "FDM, inner face (hub side) on the bed, 3 walls, 10 to 15% gyroid",
+     "params": ["wheel_d", "wheel_w", "lugs", "lug_h", "lug_w", "side_chamfer",
+                "hub_depth", "n20_shaft_d", "n20_flat", "shaft_fit"]},
     {"name": "body_tube", "dwg": "LAN-120", "title": "Body tube", "qty": 1,
      "material": "PETG", "process": "FDM, standing on one end",
      "params": ["tube_od", "tube_wall", "tube_len"]},
@@ -55,22 +56,22 @@ PARTS = [
                 "n20_h", "n20_hole_sp", "aux_d", "fit"]},
     {"name": "tail_collar", "dwg": "LAN-140", "title": "Tail collar", "qty": 1,
      "material": "PETG", "process": "FDM, standing on one face",
-     "params": ["tube_od", "collar_h", "collar_wall", "tab_len", "tab_th",
-                "tail_angle", "fit"]},
+     "params": ["tube_od", "collar_h", "collar_wall", "tab_len", "cheek_th",
+                "boom_th", "tail_angle", "fit"]},
     {"name": "tail_boom", "dwg": "LAN-150", "title": "Tail boom", "qty": 1,
-     "material": "PETG (TPU 95A optional)", "process": "FDM, flat",
-     "params": ["boom_len", "boom_w", "boom_th", "knuckle_d", "knuckle_w", "pin_d"]},
-    {"name": "coil_paddle", "dwg": "LAN-160", "title": "Coil paddle", "qty": 1,
-     "material": "PETG", "process": "FDM, flat, coil groove facing up",
-     "params": ["paddle_l", "paddle_w", "paddle_th", "ramp_len", "coil_od",
-                "coil_groove_w", "coil_floor", "knuckle_d", "pk_w", "pin_d"]},
+     "material": "PETG", "process": "FDM, standing on its long edge",
+     "params": ["boom_len", "boom_w", "boom_th", "knuckle_d", "knuckle_w", "pin_d", "tail_angle"]},
+    {"name": "paddle_half", "dwg": "LAN-160", "title": "Coil paddle half (print 2, bond face to face)", "qty": 2,
+     "material": "PETG", "process": "FDM, mating face (coil groove side) on the bed",
+     "params": ["paddle_l", "paddle_w", "paddle_th", "ramp_len", "ramp_h", "coil_od",
+                "coil_groove_w", "coil_skin", "knuckle_d", "pk_w", "pin_d", "hinge_gap"]},
 ]
 
 # Bought parts: listed on the assembly sheet, not drawn. Read from the BOM
 # (hardware/bom.csv) so the sheet and the BOM cannot disagree. Filament and
 # consumables are left off the sheet.
 BOM_CSV = os.path.join(ROOT, "hardware", "bom.csv")
-SHEET_SKIP_CATEGORIES = {"Filament", "Consumable"}
+SHEET_SKIP_CATEGORIES = {"Filament", "Consumable", "Transport"}
 
 
 def bought_parts():
@@ -389,8 +390,8 @@ def assembly_sheet(params, rev, date, sheet_count):
         "3. Slide the tail collar (4) to the middle of the tube, tab toward the lead hole; lock with the set screw.",
         "4. Press the caps (3) into the tube. CA glue only after everything works.",
         "5. Press the wheels (1) onto the D-shafts.",
-        "6. Lay the reader coil in the paddle (6) groove, leads out the side channel, pot with epoxy.",
-        "7. Bolt the boom (5) to the collar tab, 2x M3 x 12. Pin the paddle with the nylon screw.",
+        "6. Lay the coil in one paddle half (6), leads out a side channel; epoxy the second half on top.",
+        "7. Bolt the boom (5) into the collar clevis, 2x M3 x 16. Pin the paddle with the PEEK screw.",
         "8. Zip-tie the twisted coil leads along the boom and into the tube.",
         "Exploded view: parts moved along their assembly axes. Hinge sits %s mm behind the axle." % fmt(params.get("hinge_behind_axle", 0)),
     ]

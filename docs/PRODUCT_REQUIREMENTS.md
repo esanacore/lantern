@@ -36,7 +36,12 @@ Target users: animal control officers and shelter staff. Current release goal (v
 - Acceptance criteria:
   - `FR-002-AC-1`: after 10 tosses, no part is cracked and it still drives.
 
-**FR-003** `COULD` right itself when it lands upside down.
+**FR-003** `SHOULD` work whichever way it lands.
+
+- Level: `SHOULD`
+- Acceptance criteria:
+  - `FR-003-AC-1`: the paddle lies flat on the ground both as built and after the robot flips (checked in CAD).
+  - `FR-003-AC-2`: after landing tail up, driving swings the tail over and the robot reads a test chip.
 
 ### Chip reading
 
@@ -57,6 +62,14 @@ Target users: animal control officers and shelter staff. Current release goal (v
   - `FR-006-AC-1`: the bench test reads a test chip through a water bag or meat with the coil in a printed paddle, motors running; the distance is recorded.
 
 **FR-007** `SHOULD` sweep the paddle across the animal automatically and stop the motors during each read.
+
+### Transport
+
+**FR-012** `MUST` travel in a washable hard case in the vehicle.
+
+- Level: `MUST`
+- Acceptance criteria:
+  - `FR-012-AC-1`: the robot fits a hard case with a closed-cell foam insert and no fabric; the case and insert survive a bleach wash.
 
 ### Officer interface
 
@@ -88,9 +101,24 @@ Target users: animal control officers and shelter staff. Current release goal (v
 
 **NFR-003** `MUST` stop the motors if the control link drops for more than 1 second.
 
-### Hygiene
+### Hygiene and materials
 
 **NFR-004** `MUST` have a cleanable paddle with no open crevices on the contact face.
+
+**NFR-007** `MUST` use only materials that survive repeated cleaning with dilute bleach, and never PLA.
+
+- Level: `MUST`
+- Acceptance criteria:
+  - `NFR-007-AC-1`: every printed part is PETG or TPU (or a tougher engineering material) per the drawing set.
+  - `NFR-007-AC-2`: bench test B-006 coupons show no cracking, softening, or loss of bond after a week in dilute bleach.
+
+### Environment
+
+**NFR-008** `MUST` keep working on wet, muddy ground.
+
+- Level: `MUST`
+- Acceptance criteria:
+  - `NFR-008-AC-1`: drives 5 m and back on wet mud, and the hinge still swings freely afterward (bench test B-007).
 
 ### Testability
 

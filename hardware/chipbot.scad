@@ -1,21 +1,32 @@
-// ChipBot v0.1 : throwable two-wheel rover with a microchip reader tail
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Copyright 2026 Eric (esanacore) and Lantern contributors
+// ChipBot v0.2 : throwable two-wheel rover with a microchip reader tail
 // Part of the Overwatch project (animal control side).
 //
 // Every printable part lives in this one file. Pick a part with -D part="..."
 //   openscad -o wheel.stl -D 'part="wheel"' chipbot.scad
-// Parts: wheel, body_tube, end_cap, tail_collar, tail_boom, coil_paddle, assembly
+// Parts: wheel, body_tube, end_cap, tail_collar, tail_boom, paddle_half,
+//        assembly, assembly_flipped, exploded
 //
+// v0.2 makes the robot work whichever way it lands. The tail is symmetric
+// about a plane through the axle and the paddle reads from either face, so
+// when the robot lands "upside down", driving swings the tail over the top
+// (motor reaction torque) and it lands as a mirror image of itself. See
+// docs/adr/0005-symmetric-tail-self-righting.md.
+//
+// Materials: PETG and TPU only, never PLA (bleach cleaning, heat in a vehicle).
 // Units are mm. Untested geometry: print one of each, check fits, then tune
 // the values in the "Fit" and "Hardware" sections.
 
 part = "assembly";
-model_rev = "0.1.0";  // bump when geometry changes; drawings must match
+model_rev = "0.2.0";  // bump when geometry changes; drawings must match
 echo(str("model_rev = ", model_rev));
 $fn = 96;
 
 // ---------- Fit ----------
-fit       = 0.25;  // general sliding clearance per side
-shaft_fit = 0.0;   // extra on the D-shaft hole (TPU press fit, raise for PETG)
+fit        = 0.25;  // general sliding clearance per side
+shaft_fit  = 0.0;   // extra on the D-shaft hole (TPU press fit, raise for PETG)
+hinge_gap  = 0.8;   // loose on purpose: grit and mud must not jam the hinge
 
 // ---------- Hardware: N20 micro gearmotor ----------
 n20_w       = 12;   // gearbox face, wide side
@@ -24,18 +35,15 @@ n20_hole_sp = 9;    // M1.6 mounting holes on the gearbox face
 n20_shaft_d = 3;    // D-shaft
 n20_flat    = 2.5;  // D-shaft across the flat
 
-// ---------- Wheels ----------
-wheel_d   = 110;
-wheel_w   = 28;
-rim_th    = 4;
-lugs      = 24;     // tread lugs for dirt, grass, gravel
-lug_h     = 3.5;
-lug_w     = 4;
-hub_d     = 13;
+// ---------- Wheels (closed, paddle tread for mud) ----------
+wheel_d   = 110;    // over the tread
+wheel_w   = 32;
+lugs      = 14;     // few, tall paddles shed mud better than many small ones
+lug_h     = 6;
+lug_w     = 6;
 hub_depth = 7;      // how far the shaft goes into the hub
-web_th    = 3;
-spoke_w   = 4;
 wheel_gap = 1.2;    // space between end cap and wheel
+side_chamfer = 2;   // softens the rim edge so it does not dig in sideways
 
 // ---------- Body ----------
 tube_od    = 52;
@@ -51,38 +59,43 @@ tail_angle  = 25;   // boom angle below horizontal
 collar_h    = 20;
 collar_wall = 3;
 tab_len     = 22;
-tab_th      = 6;
+cheek_th    = 3;    // each clevis cheek
 boom_th     = 4;
 boom_w      = 20;
-knuckle_d   = 9;
+knuckle_d   = 8;    // same as paddle_th so the hinge is flush both ways up
 knuckle_w   = 10;   // boom knuckle width (center of the hinge)
 pk_w        = 8;    // each paddle knuckle width
-pin_d       = 3.3;  // M3 nylon screw as the hinge pin
-pivot_h     = knuckle_d/2 + 0.5;  // hinge height above ground when sitting level
+pin_d       = 3.6;  // 3 mm pin (M3 PEEK screw or G10 rod) with mud clearance
 
-// ---------- Coil paddle ----------
+// ---------- Coil paddle (two identical halves, coil in the middle) ----------
 paddle_l       = 80;
 paddle_w       = 70;
-paddle_th      = 6;
+paddle_th      = 8;    // both halves together
 paddle_r       = 8;    // corner radius
 ramp_len       = 8;    // ski chamfer so it rides up onto the animal
+ramp_h         = 3;    // chamfer height on each face
 coil_od        = 60;   // OUTER diameter of the reader coil. Measure yours.
 coil_groove_w  = 4;    // radial width of the coil bundle
-coil_floor     = 1.2;  // plastic between coil and animal. Thinner = more range.
-wire_y         = 18;   // where the coil leads exit toward the hinge
+coil_skin      = 1.2;  // plastic between coil and animal on each face
+wire_y         = 18;   // where the coil leads exit toward the hinge (both sides)
 
 // ---------- Derived ----------
-wheel_r  = wheel_d/2;
-tube_id  = tube_od - 2*tube_wall;
-plug_d   = tube_id - 2*fit;
+wheel_r   = wheel_d/2;
+tube_id   = tube_od - 2*tube_wall;
+plug_d    = tube_id - 2*fit;
 collar_ri = tube_od/2 + fit;
 collar_ro = collar_ri + collar_wall;
-// Boom length is solved so the hinge sits pivot_h above the ground.
-hinge_off = tab_th/2 + knuckle_d/2;
-r_end     = (wheel_r - pivot_h - hinge_off*cos(tail_angle)) / sin(tail_angle);
+slot_w    = boom_th + 2*fit;               // clevis slot for the boom
+pivot_h   = paddle_th/2 + 0.5;             // hinge height above ground when level
+// The boom sits on the clevis mid-plane, which passes through the axle, so
+// the tail is a mirror image of itself front to back. Boom length is solved
+// so the hinge sits pivot_h above the ground.
+r_end     = (wheel_r - pivot_h) / sin(tail_angle);
 boom_len  = r_end - (collar_ro + 1);
+paddle_x0 = knuckle_d/2 + hinge_gap + 0.6; // paddle body starts here
 echo(str("boom_len = ", boom_len, " mm"));
-echo(str("hinge_behind_axle = ", r_end*cos(tail_angle) - hinge_off*sin(tail_angle)));
+echo(str("hinge_behind_axle = ", r_end*cos(tail_angle)));
+echo(str("hinge_height = ", wheel_r - r_end*sin(tail_angle)));
 
 // =====================================================================
 // Helpers
@@ -100,29 +113,25 @@ module rrect(l, w, h, r) {
 }
 
 // =====================================================================
-// Wheel (print 2, TPU 95A, inner face down)
+// Wheel (print 2, TPU 95A, inner face down). Closed: no pockets for mud to
+// pack into. Print with 3 walls and 10 to 15% gyroid so it acts like a
+// semi-pneumatic tire.
 // =====================================================================
 module wheel() {
-    rim_out = wheel_r - lug_h;
-    rim_in  = rim_out - rim_th;
+    rim_r = wheel_r - lug_h;
     difference() {
         union() {
-            difference() {
-                cylinder(r = rim_out, h = wheel_w);
-                translate([0, 0, -1]) cylinder(r = rim_in, h = wheel_w + 2);
+            // closed body with softened side edges
+            hull() {
+                translate([0, 0, side_chamfer]) cylinder(r = rim_r, h = wheel_w - 2*side_chamfer);
+                cylinder(r = rim_r - side_chamfer, h = wheel_w);
             }
+            // paddle lugs, stopped short of the faces so mud can leave sideways
             for (i = [0 : lugs - 1]) rotate(i * 360 / lugs)
-                translate([rim_out - 0.5, -lug_w/2, 0]) cube([lug_h + 0.5, lug_w, wheel_w]);
-            cylinder(r = rim_in + 0.5, h = web_th);
-            for (i = [0 : 5]) rotate(i * 60 + 30)
-                translate([0, -spoke_w/2, 0]) cube([rim_in + 0.5, spoke_w, wheel_w * 0.6]);
-            cylinder(d = hub_d, h = hub_depth);
+                translate([rim_r - 1, -lug_w/2, side_chamfer])
+                    cube([lug_h + 1, lug_w, wheel_w - 2*side_chamfer]);
         }
-        translate([0, 0, -1]) d_shaft(hub_depth + 2);
-        // lightening holes between spokes
-        for (i = [0 : 5]) rotate(i * 60)
-            translate([(hub_d/2 + rim_in)/2 + 2, 0, -1])
-                cylinder(d = (rim_in - hub_d/2) * 0.5, h = web_th + 2);
+        translate([0, 0, -1]) d_shaft(hub_depth + 1);
     }
 }
 
@@ -169,92 +178,105 @@ module end_cap() {
 }
 
 // =====================================================================
-// Tail collar (print 1, PETG, standing up). Slides onto the middle of the tube.
+// Tail collar (print 1, PETG, standing up). Slides onto the middle of the
+// tube. A clevis holds the boom on its mid-plane.
 // =====================================================================
 module tail_collar() {
     difference() {
         union() {
             cylinder(r = collar_ro, h = collar_h, center = true);
             rotate(180 - tail_angle)
-                translate([collar_ro - 1, -tab_th/2, -collar_h/2]) cube([tab_len + 1, tab_th, collar_h]);
+                translate([collar_ro - 1, -(slot_w/2 + cheek_th), -collar_h/2])
+                    cube([tab_len + 1, slot_w + 2*cheek_th, collar_h]);
         }
         cylinder(r = collar_ri, h = collar_h + 2, center = true);
-        // 2x M3 bolts into the boom
-        rotate(180 - tail_angle) for (d = [6, 16])
-            translate([collar_ro + d, 0, 0]) rotate([90, 0, 0]) cylinder(d = 3.3, h = tab_th + 2, center = true);
+        rotate(180 - tail_angle) {
+            // boom slot
+            translate([collar_ro + 0.5, -slot_w/2, -collar_h/2 - 1]) cube([tab_len + 2, slot_w, collar_h + 2]);
+            // 2x M3 bolts through both cheeks and the boom
+            for (d = [6, 16]) translate([collar_ro + d, 0, 0]) rotate([90, 0, 0])
+                cylinder(d = 3.3, h = slot_w + 2*cheek_th + 2, center = true);
+        }
         // M3 set screw pilot on top so the collar cannot spin on the tube
         rotate(-90) translate([collar_ri - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = 2.8, h = collar_wall + 2);
     }
 }
 
 // =====================================================================
-// Tail boom (print 1, PETG or TPU 95A for more forgiveness, flat)
+// Tail boom (print 1, PETG, standing on its long edge so the hinge knuckle
+// prints as an upright cylinder). Frame: X along the boom, Y through the
+// thickness (centered), Z across the width (0 to boom_w).
 // =====================================================================
 module tail_boom() {
-    neck_start = boom_len - knuckle_d/2 - 1;
+    neck_start = boom_len - knuckle_d/2 - 2;
+    kz = (boom_w - knuckle_w)/2;
     difference() {
         union() {
-            translate([0, -boom_w/2, 0]) cube([neck_start, boom_w, boom_th]);
-            translate([0, -knuckle_w/2, 0]) cube([boom_len, knuckle_w, boom_th]);
-            hull() {
-                translate([boom_len - 8, -knuckle_w/2, 0]) cube([1, knuckle_w, boom_th]);
-                translate([boom_len, 0, knuckle_d/2]) rotate([90, 0, 0])
-                    cylinder(d = knuckle_d, h = knuckle_w, center = true);
-            }
+            translate([0, -boom_th/2, 0]) cube([neck_start, boom_th, boom_w]);
+            translate([0, -boom_th/2, kz]) cube([boom_len, boom_th, knuckle_w]);
+            translate([boom_len, 0, kz]) cylinder(d = knuckle_d, h = knuckle_w);
         }
-        for (x = [5, 15]) translate([x, 0, -1]) cylinder(d = 3.3, h = boom_th + 2);
-        translate([boom_len, 0, knuckle_d/2]) rotate([90, 0, 0])
-            cylinder(d = pin_d, h = knuckle_w + 2, center = true);
+        for (x = [5, 15]) translate([x, 0, boom_w/2]) rotate([90, 0, 0])
+            cylinder(d = 3.3, h = boom_th + 2, center = true);
+        translate([boom_len, 0, kz - 1]) cylinder(d = pin_d, h = knuckle_w + 2);
         // zip-tie slots for the coil leads
-        for (x = [28, 28 + (neck_start - 36)/2, neck_start - 8]) for (s = [-1, 1])
-            translate([x - 0.9, s * (boom_w/2 - 3.5) - 2.1, -1]) cube([1.8, 4.2, boom_th + 2]);
+        for (x = [28, 28 + (neck_start - 36)/2, neck_start - 8]) for (zz = [3.5, boom_w - 3.5])
+            translate([x - 0.9, -boom_th/2 - 1, zz - 2.1]) cube([1.8, boom_th + 2, 4.2]);
     }
 }
 
 // =====================================================================
-// Coil paddle (print 1, PETG, flat). Coil goes in the groove from the top,
-// then pot it with epoxy or hot glue. The bottom skin is what touches fur.
+// Coil paddle. The whole paddle is symmetric about its mid-plane (Z = 0):
+// the coil sits in the middle with coil_skin of plastic on each face, so it
+// reads whichever face is down. It is printed as two identical halves
+// (paddle_half), mating face down, then bonded with epoxy around the coil.
+// Frame: hinge axis along Y at X = 0, Z = 0.
 // =====================================================================
-module coil_paddle() {
-    x0 = knuckle_d/2 + 0.8;        // paddle body starts here
-    cx = x0 + paddle_l/2;
+module paddle_full() {
+    cx = paddle_x0 + paddle_l/2;
     groove_r = coil_od/2 + 0.3;
+    gz = paddle_th/2 - coil_skin;               // groove half-height
+    yk = knuckle_w/2 + hinge_gap + pk_w/2;      // paddle knuckle centers
     difference() {
         union() {
-            // body with ski chamfers on both ends
+            // body with ski chamfers on both ends, on both faces
             hull() {
-                translate([cx, 0, 0]) rrect(paddle_l - 2*ramp_len, paddle_w, 0.01, paddle_r);
-                translate([cx, 0, paddle_th - 0.01]) rrect(paddle_l, paddle_w, 0.01, paddle_r);
+                translate([cx, 0, -paddle_th/2 + ramp_h]) rrect(paddle_l, paddle_w, paddle_th - 2*ramp_h, paddle_r);
+                translate([cx, 0, -paddle_th/2]) rrect(paddle_l - 2*ramp_len, paddle_w, paddle_th, paddle_r);
             }
-            // hinge knuckles either side of the boom knuckle
-            for (s = [-1, 1]) {
-                y = s * (knuckle_w/2 + 0.4 + pk_w/2);
-                hull() {
-                    translate([0, y, knuckle_d/2]) rotate([90, 0, 0]) cylinder(d = knuckle_d, h = pk_w, center = true);
-                    translate([x0 + ramp_len + 2, y - pk_w/2, 0]) cube([1, pk_w, paddle_th]);
-                }
+            for (s = [-1, 1]) hull() {
+                translate([0, s*yk, 0]) rotate([90, 0, 0]) cylinder(d = knuckle_d, h = pk_w, center = true);
+                translate([paddle_x0 + ramp_len + 1, s*yk - pk_w/2, -paddle_th/2]) cube([1, pk_w, paddle_th]);
             }
         }
         // hinge pin
-        translate([0, 0, knuckle_d/2]) rotate([90, 0, 0])
-            cylinder(d = pin_d, h = paddle_w, center = true);
-        // clearance for the boom knuckle to swing
-        translate([0, 0, knuckle_d/2]) rotate([90, 0, 0])
-            cylinder(d = knuckle_d + 1.5, h = knuckle_w + 0.8, center = true);
-        translate([0, -(knuckle_w + 0.8)/2, -1]) cube([x0 + 1, knuckle_w + 0.8, paddle_th + 2]);
-        // coil groove, open on top
-        translate([cx, 0, coil_floor]) difference() {
-            cylinder(r = groove_r, h = paddle_th);
-            translate([0, 0, -1]) cylinder(r = groove_r - coil_groove_w, h = paddle_th + 2);
+        rotate([90, 0, 0]) cylinder(d = pin_d, h = paddle_w + 2, center = true);
+        // swing clearance for the boom knuckle and neck
+        rotate([90, 0, 0]) cylinder(d = knuckle_d + 2*hinge_gap, h = knuckle_w + 2*hinge_gap, center = true);
+        translate([0, -(knuckle_w + 2*hinge_gap)/2, -paddle_th/2 - 1])
+            cube([paddle_x0 + 0.5, knuckle_w + 2*hinge_gap, paddle_th + 2]);
+        // coil groove, centered on the mid-plane
+        translate([cx, 0, -gz]) difference() {
+            cylinder(r = groove_r, h = 2*gz);
+            translate([0, 0, -1]) cylinder(r = groove_r - coil_groove_w, h = 2*gz + 2);
         }
-        // lead channel from the groove out to the hinge end
+        // lead channels on both sides so the two halves are identical
         gx = cx - sqrt(groove_r * groove_r - wire_y * wire_y);
-        translate([-1, wire_y - 1.25, coil_floor]) cube([gx + 3, 2.5, paddle_th]);
+        for (s = [-1, 1]) translate([-1, s*wire_y - 1.25, -gz]) cube([gx + 3, 2.5, 2*gz]);
+    }
+}
+
+// One half: the top half of the paddle. Its mating face (Z = 0, where the
+// coil groove opens) goes on the bed. Print two and bond them face to face.
+module paddle_half() {
+    intersection() {
+        paddle_full();
+        translate([-50, -paddle_w, 0]) cube([paddle_l + 100, 2*paddle_w, paddle_th]);
     }
 }
 
 // =====================================================================
-// Assembly preview (robot faces +X, axle along Y, ground at Z = 0)
+// Assembly (robot faces +X, axle along Y, ground at Z = 0)
 // =====================================================================
 module to_world() { translate([0, 0, wheel_r]) rotate([-90, 0, 0]) children(); }
 
@@ -262,14 +284,19 @@ module tab_frame() { to_world() rotate(180 - tail_angle) children(); }
 
 // Part index used by the assembly, the exploded view, and the drawing script.
 //   0 body_tube   1 end_cap (+Y)   2 end_cap (-Y)   3 wheel (+Y)   4 wheel (-Y)
-//   5 tail_collar 6 tail_boom      7 coil_paddle
+//   5 tail_collar 6 tail_boom      7 coil paddle (both halves)
 part_names  = ["body_tube", "end_cap", "end_cap", "wheel", "wheel",
-               "tail_collar", "tail_boom", "coil_paddle"];
+               "tail_collar", "tail_boom", "paddle_half"];
 part_colors = ["SlateGray", "DimGray", "DimGray", "#2b2b2b", "#2b2b2b",
                "DarkOrange", "Orange", "Gold"];
 
 // Direction the tail points (back and down), for exploding it outward.
 tail_dir = [-cos(tail_angle), 0, -sin(tail_angle)];
+
+// Frame of the boom: on the clevis mid-plane, width along the tube axis.
+module boom_frame() {
+    tab_frame() translate([collar_ro + 1, 0, -boom_w/2]) children();
+}
 
 // Place part i where it sits on the robot. e = explode distance scale (0 = assembled).
 module placed(i, e = 0) {
@@ -282,19 +309,27 @@ module placed(i, e = 0) {
     if (i == 4) translate([0, -wheel_y - 90*e, wheel_r]) rotate([ 90, 0, 0]) wheel();
     if (i == 5) translate([0, 0, 55*e]) to_world() tail_collar();
     if (i == 6) translate(tail_dir * 40*e) boom_frame() tail_boom();
-    if (i == 7) translate(tail_dir * 80*e) boom_frame()
-        // paddle hangs level from the hinge
-        translate([boom_len, 0, knuckle_d/2]) rotate([0, tail_angle, 0])
-            translate([0, 0, -knuckle_d/2]) coil_paddle();
+    if (i == 7) translate(tail_dir * 80*e) paddle_on_robot(1);
 }
 
-// Frame of the boom: bolted to the lower face of the collar tab.
-module boom_frame() {
-    tab_frame() translate([collar_ro + 1, -tab_th/2, 0]) rotate([90, 0, 0]) children();
+// The paddle hangs level from the hinge. side = 1 as built, -1 when the
+// robot has landed the other way (the paddle swings to the mirror angle).
+module paddle_on_robot(side = 1) {
+    boom_frame() translate([boom_len, 0, boom_w/2]) rotate([-90, 0, 0])
+        rotate([0, -side * tail_angle, 0]) paddle_full();
 }
 
 module assembly() { for (i = [0 : 7]) color(part_colors[i]) placed(i, 0); }
 module exploded() { for (i = [0 : 7]) color(part_colors[i]) placed(i, 1); }
+
+// The robot after landing the other way: everything turned about the axle
+// so the tail rests on the ground in front, paddle swung to the mirror angle.
+module assembly_flipped() {
+    translate([0, 0, wheel_r]) rotate([0, -(180 - 2*tail_angle), 0]) translate([0, 0, -wheel_r]) {
+        for (i = [0 : 6]) color(part_colors[i]) placed(i, 0);
+        color(part_colors[7]) paddle_on_robot(-1);
+    }
+}
 
 // =====================================================================
 if      (part == "wheel")       wheel();
@@ -302,7 +337,17 @@ else if (part == "body_tube")   body_tube();
 else if (part == "end_cap")     end_cap();
 else if (part == "tail_collar") tail_collar();
 else if (part == "tail_boom")   tail_boom();
-else if (part == "coil_paddle") coil_paddle();
+else if (part == "paddle_half") paddle_half();
+else if (part == "paddle_full") paddle_full();
+else if (part == "paddle_assembled") paddle_on_robot(1);
+else if (part == "paddle_flipped") assembly_flipped_paddle();
 else if (part == "assembly")    assembly();
 else if (part == "exploded")    exploded();
+else if (part == "assembly_flipped") assembly_flipped();
 // part = "none" draws nothing, for scripts that include this file
+
+// Just the paddle, in the flipped pose (used by the tests).
+module assembly_flipped_paddle() {
+    translate([0, 0, wheel_r]) rotate([0, -(180 - 2*tail_angle), 0]) translate([0, 0, -wheel_r])
+        paddle_on_robot(-1);
+}

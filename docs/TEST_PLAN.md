@@ -6,6 +6,7 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 
 - **Unit tests (CAD)**: every printable part renders as a closed solid; derived tail geometry stays in bounds. `bash tests/test_cad.sh` (T-001 to T-003).
 - **Integration tests (docs from CAD and BOM)**: the drawing set and plate carry the current `model_rev`, every part has a sheet, BOM.md matches bom.csv, and the assembly parts list carries every bought part. Same script (T-004 to T-007).
+- **Pose tests (CAD)**: the paddle lies flat both as built and after a flip (T-008, ADR-0005).
 - **Bench tests (manual, hardware)**: reader range and interference, listed below. Results are recorded here.
 - **End-to-end tests**: drive to a stand-in animal and read a chip. Not possible until firmware exists.
 
@@ -24,6 +25,8 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 | B-003 | Coil in printed paddle, motor running | N20 running at the robot's real spacing | record distance, compare with motors off | not run |
 | B-004 | Reader supply options | alkaline 9 V vs USB-C Li-ion 9 V vs filtered boost from 2S | record distance on each; feeds decision D-3 | not run |
 | B-005 | Coil size | stock antenna vs 60 mm coil, both through tissue | record distance on each; feeds decision D-2 | not run |
+| B-006 | Bleach soak | printed PETG and TPU coupons, a PEEK screw, a bonded epoxy joint, a case foam sample; one week in dilute bleach | no cracking, softening, swelling, or bond failure | not run |
+| B-007 | Mud drive | wet mud after rain; drive 5 m out and back, flip it and repeat | no bogging down; hinge still swings freely; reads a chip after | not run |
 
 ## Coverage Targets
 
@@ -39,6 +42,7 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 | --- | --- | --- |
 | 2026-12-07 | 6 of 6 parts render-checked, 6 of 6 drawn | Baseline, CAD only |
 | 2026-12-07 | Same, plus BOM consistency (22 lines) | BOM checks added |
+| 2026-12-07 | Model 0.2.0: 6 of 6 parts, paddle flat both ways (T-008), 24 BOM lines | Symmetric tail |
 
 ## Coverage Gap Log
 
@@ -50,6 +54,8 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 | GAP-004 | Firmware and app behavior | high | FR-008, NFR-001 to NFR-003 | Open | TODO Features |
 | GAP-005 | Physical fit of printed parts (tolerances never measured) | med | FR-001 | Open | TODO Testing |
 | GAP-006 | Wording for a failed read (no ISO chip vs no chip) | high | FR-011 | Open | TODO Features |
+| GAP-007 | Carry case fit and wash | low | FR-012 | Open | TODO Testing |
+| GAP-008 | Bleach soak and mud drive | med | NFR-007, NFR-008 | Open | TODO Testing |
 
 ## Requirement Coverage
 

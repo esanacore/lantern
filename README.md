@@ -10,13 +10,18 @@ It is part of the Overwatch animal control work. The first robot is called ChipB
 
 ![Lantern ChipBot side view](docs/images/assembly_side.png)
 
+It works whichever way it lands. Same robot after a flip: the tail has swung over the top and the paddle reads from its other face.
+
+![ChipBot after landing the other way](docs/images/assembly_flipped.png)
+
 ## Current Capabilities
 
-- Parametric OpenSCAD model of ChipBot v0.1: wheels, body tube, end caps, tail collar, tail boom, and coil paddle (`hardware/chipbot.scad`).
+- Parametric OpenSCAD model of ChipBot v0.2: closed mud wheels, body tube, end caps, clevis tail collar, tail boom, and a two-face coil paddle printed as two identical halves (`hardware/chipbot.scad`).
+- Works whichever way it lands, checked in CAD for both poses (ADR-0005).
 - One command builds printable STLs for every part.
 - A dimensioned drawing set and the plate are generated from the model, never drawn by hand.
 - A bill of materials with part numbers and prices, generated from one CSV, and a phased project plan with decision points and a risk register.
-- Automated checks: every part renders as a closed solid, the tail geometry keeps the paddle flat and clear of the wheel, the drawings match the model revision, and the BOM and parts list stay in sync.
+- Automated checks: every part renders as a closed solid, the tail geometry keeps the paddle flat and clear of the wheel in both poses, the drawings match the model revision, and the BOM and parts list stay in sync.
 
 Not built yet: firmware, the phone app, the chip lookup, and any physical prototype. See `TODO.md`.
 
@@ -152,7 +157,7 @@ The plate and the full drawing set are in [`docs/drawings/`](docs/drawings/READM
 
 ## License
 
-Apache 2.0. See `LICENSE`.
+Hardware design files are under CERN-OHL-S-2.0 (strongly reciprocal open hardware). Software and documentation are under Apache-2.0. See `LICENSE.md` for which files are which.
 
 ## Contributing
 

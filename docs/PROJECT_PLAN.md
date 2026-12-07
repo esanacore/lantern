@@ -6,9 +6,9 @@ Last updated 2026-12-07. This is the overall plan from idea to a field-tested pr
 
 | Phase | Status |
 | --- | --- |
-| 0. Foundation (repo, constitution, CAD v0.1, drawings, tests) | Done |
+| 0. Foundation (repo, constitution, CAD v0.1 and v0.2, drawings, tests, BOM, plan) | Done |
 | 1. Bench proof of the reader | **Next**, waiting on parts |
-| 2. CAD v0.2 and first print | Not started |
+| 2. CAD v0.3 and first print | Not started |
 | 3. Firmware v0 | Not started |
 | 4. Officer interface | Not started |
 | 5. Field trials | Not started |
@@ -39,19 +39,23 @@ Each phase ends at a gate: the exit criteria have to be met, or the plan changes
 Goal: know what the reader can really do before designing more robot around it.
 
 - Order the parts in `hardware/BOM.md` (reader, test chips, one motor, batteries).
-- Run bench tests B-001 to B-004 in `docs/TEST_PLAN.md`: free air, through a tissue stand-in, with a running motor nearby, and on each 9 V supply option.
+- Run bench tests B-001 to B-005 in `docs/TEST_PLAN.md`: free air, through a tissue stand-in, with a running motor nearby, on each 9 V supply option, and per coil size.
+- Start the B-006 bleach soak early; it takes a week.
 - Try the stock antenna and a 60 mm coil, so the paddle size can be chosen (D-2).
 
 **Exit criteria:** reads all 10 standard test chips; a measured read distance through tissue with the coil in a printed paddle; decisions D-1, D-2, and D-3 recorded.
 
-### Phase 2: CAD v0.2 and first print
+### Phase 2: CAD v0.3 and first print
+
+CAD v0.2 (done) already made the robot work whichever way it lands and hardened it for mud (ADR-0005). Phase 2 is the next revision:
 
 - Resize the paddle and coil groove from D-2.
+- Gaskets on the end caps so the body can be rinsed, and a charge port in a cap.
 - Add mounts inside the tube: 2S pack, 9 V battery, buck, DRV8833, ESP32, reader board.
 - Print one of each part, fit check, tune `fit`, `shaft_fit`, `coil_od`.
 - Weigh the robot.
 
-**Exit criteria:** everything fits and assembles; drawings regenerated; mass recorded.
+**Exit criteria:** everything fits and assembles; drawings regenerated; mass recorded; the paddle halves bond cleanly around the coil.
 
 ### Phase 3: Firmware v0
 
@@ -71,11 +75,21 @@ Recommended: the ESP32 hosts its own Wi-Fi access point and serves a small web p
 
 ### Phase 5: Field trials
 
-- Toss test, terrain test (grass, gravel, asphalt, curb), and the end-to-end trial on a closed site with a stand-in animal.
+- Toss test with flip recovery, terrain test (grass, gravel, asphalt, curb, wet mud per B-007), and the end-to-end trial on a closed site with a stand-in animal.
+- Carry it in the case in a vehicle for a few weeks of normal shifts; wash robot and case with bleach after each use.
 - Compare against the long-wand baseline for time and officer exposure.
 - Get feedback from at least one working animal control officer.
 
 **Exit criteria:** all MUST requirements verified in `docs/REQUIREMENTS_TRACEABILITY.md`; officer feedback recorded.
+
+### Carry and cleaning (runs alongside Phases 2 to 5)
+
+The robot lives in a weatherproof hard case in the trunk, next to the catch pole and other gear, so a muddy robot never rides in the cab (FR-012). Everything that touches the animal or the case gets washed and bleached:
+
+- Hard IP65 case, closed-cell polyethylene foam insert, no fabric (BOM B-23, B-24).
+- Robot materials: PETG and TPU, PEEK hinge pin, epoxy-bonded paddle; never PLA (NFR-007).
+- B-006 proves the materials survive bleach before field use.
+- A one-page cleaning procedure goes in `docs/OPERATIONS.md` once B-006 passes.
 
 ### Phase 6: Product path (only if Phase 5 says it is worth it)
 
@@ -90,7 +104,7 @@ Recommended: the ESP32 hosts its own Wi-Fi access point and serves a small web p
 | D-2 | Coil size: 60 mm in the current paddle, or a bigger paddle for the stock ~97 mm antenna | End of Phase 1 | B-002 and B-003 distances for both coils | Bigger paddle if it reads at least 50% farther |
 | D-3 | Reader power: alkaline 9 V, USB-C Li-ion 9 V, or a filtered boost from the 2S pack | End of Phase 1 | B-004 | USB-C Li-ion if it matches alkaline within 10% |
 | D-4 | Add 125 kHz (FDX-A, AVID) reading | Before Phase 5 | How common 125 kHz chips are in the target area; module options | Show "no ISO chip found", never "no chip" (R-2) |
-| D-5 | Self-righting: tail redesign or firmware flip routine | Phase 2 or 5 | Toss test | Firmware routine first |
+| D-5 | Self-righting approach | Decided 2026-12-07 | Free-pivot tail would let the body spin instead of the wheels | Rigid, symmetric tail plus two-face paddle (ADR-0005); confirm with the toss test |
 
 ## Risks
 
@@ -103,14 +117,16 @@ Recommended: the ESP32 hosts its own Wi-Fi access point and serves a small web p
 | R-5 | Regulatory: the ESP32-C3 SuperMini is a bare chip, not an FCC-certified module, and the 134.2 kHz reader is also an intentional radiator | Certain for a product | High for selling, low for a prototype | Prototype only for now; certified module (for example ESP32-C3-MINI-1 based) and a compliance review before any sale or agency deployment |
 | R-6 | Biohazard: the paddle touches dead animals | Certain | Medium | Smooth, sealed contact face; gloves; cleaning and disinfection procedure (NFR-004) |
 | R-7 | LiPo damage from throwing | Medium | Medium | Pack padded inside the tube; inspect after drops; charge in a fire-safe bag |
-| R-8 | Lands upside down after a throw | High | Medium | D-5 |
+| R-8 | Lands upside down after a throw | High | Low after v0.2 | Symmetric tail and two-face paddle (ADR-0005); T-008 checks it in CAD; toss test confirms |
+| R-10 | Mud jams the hinge or packs the wheels | Medium | Medium | Loose hinge clearance, closed wheels with tall paddle lugs, B-007 mud test |
+| R-11 | Cleaning chemicals degrade parts | Medium | Medium | PETG, TPU, PEEK, epoxy only; no PLA or nylon in wetted parts; B-006 soak test |
 | R-9 | Owner privacy | Low | Medium | The robot never stores owner data; the chip number goes to a registry lookup that the officer is allowed to use (NFR-002) |
 
 Not legal advice: FAA Part 107 does not apply to a ground robot. FCC rules generally do not allow marketing or selling a radio device before it is authorized, with limited exceptions for development and demonstration. Check the current FCC rules before demoing to agencies as a product or selling kits.
 
 ## Budget
 
-Prototype parts come to about USD 270 with every line in `hardware/BOM.md`, about USD 190 without the optional lines (mini chips, Li-ion 9 V, charger). About USD 120 of that is from prices checked on 2026-12-07; the rest are estimates to confirm when ordering.
+Prototype parts come to about USD 336 with every line in `hardware/BOM.md`, about USD 196 without the optional lines (mini chips, Li-ion 9 V, charger, carry case, foam). About USD 160 of the total is from prices checked on seller pages; the rest are estimates to confirm when ordering.
 
 ## How this plan stays current
 

@@ -41,3 +41,7 @@ Eric asked to keep fleshing out the bill of materials and the overall project pl
 
 - Estimated prices (WL-134, test chips, ESP32-C3, 9 V Li-ion, charger) need checking at order time.
 - Decisions D-1 to D-5 wait on bench and field data.
+
+## Corrections
+
+- 2026-12-07: The license was not kept. Eric decided by voice to switch the hardware to CERN-OHL; see `2026-12-07-v0-2-flip-mud-license.md`.

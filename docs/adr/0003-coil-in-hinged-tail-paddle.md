@@ -8,7 +8,7 @@ Date: 2026-12-07
 
 - Extends: ADR-0002
 - Supersedes: none
-- Related: ADR-0004
+- Related: ADR-0004, ADR-0005 (v0.2 makes the paddle two-faced and the tail symmetric)
 
 ## Promotion Criteria
 
@@ -28,7 +28,7 @@ The reader module stays in the body tube; the coil leads run along the boom as a
 
 ## Consequences
 
-- Read range is limited by the 1.2 mm plastic skin under the coil (parameter `coil_floor`).
+- Read range is limited by the 1.2 mm plastic skin under the coil (parameter `coil_floor` in v0.1, `coil_skin` from v0.2).
 - The paddle touches dead animals and needs a cleaning plan.
 - Lead length may shift the coil tuning slightly; the bench test checks this.
 

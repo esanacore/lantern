@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # Lantern CAD checks. Run from the repository root:
 #   bash tests/test_cad.sh
 #
@@ -12,8 +13,10 @@
 #          the drawing set cannot fall behind the model unnoticed
 #   T-005  every made part has a drawing sheet, and the PDF exists
 #   T-006  hardware/BOM.md tables and totals match hardware/bom.csv
-#   T-007  every bought part in hardware/bom.csv (except filament and
-#          consumables) is on the assembly sheet's parts list
+#   T-007  every bought part in hardware/bom.csv (except filament,
+#          consumables, and transport) is on the assembly sheet's parts list
+#   T-008  the coil paddle lies flat on the ground both as built and after
+#          the robot lands the other way (ADR-0005)
 #
 # Needs openscad and python3 on PATH.
 
@@ -25,7 +28,7 @@ SHEETS="$ROOT/hardware/drawings/sheets"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-PARTS=(wheel body_tube end_cap tail_collar tail_boom coil_paddle)
+PARTS=(wheel body_tube end_cap tail_collar tail_boom paddle_half)
 fails=0
 
 pass() { echo "PASS  $1"; }
@@ -96,6 +99,25 @@ else
   fail "T-005 drawing set PDF missing"
 fi
 
+# T-008: paddle flat both ways up. The paddle's lowest point must sit just
+# above the ground and its height span must be no more than its thickness.
+th="$(sed -n 's/^paddle_th *= *\([0-9.]*\);.*/\1/p' "$MODEL")"
+for pose in paddle_assembled paddle_flipped; do
+  openscad -o "$TMP/$pose.stl" -D "part=\"$pose\"" "$MODEL" >/dev/null 2>&1 || true
+  span="$(python3 - "$TMP/$pose.stl" <<'PY'
+import re, sys
+zs = [float(m) for m in re.findall(r"vertex\s+\S+\s+\S+\s+(\S+)", open(sys.argv[1]).read())]
+print("%.2f %.2f" % (min(zs), max(zs)) if zs else "nan nan")
+PY
+)"
+  zmin="${span% *}"; zmax="${span#* }"
+  if awk -v a="$zmin" -v b="$zmax" -v t="$th" 'BEGIN { exit !(a >= 0 && a <= 1.5 && (b - a) <= t + 0.6) }'; then
+    pass "T-008 $pose lies flat (z $zmin to $zmax)"
+  else
+    fail "T-008 $pose is not flat on the ground (z $zmin to $zmax, thickness $th)"
+  fi
+done
+
 # T-006
 if python3 "$ROOT/scripts/bom_report.py" --check >/dev/null; then
   pass "T-006 BOM.md matches bom.csv"
@@ -106,7 +128,7 @@ fi
 # T-007
 while IFS=, read -r id category _; do
   [ "$id" = "id" ] && continue
-  case "$category" in Filament|Consumable) continue ;; esac
+  case "$category" in Filament|Consumable|Transport) continue ;; esac
   if grep -q ">$id " "$SHEETS/LAN-100.svg"; then
     pass "T-007 $id is on the assembly parts list"
   else

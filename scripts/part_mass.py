@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Print the solid volume and mass of each printed part from build/stl/.
 
 Run scripts/build_stl.sh first. Mass is for a solid part (100% infill), so
-it is an upper bound; a real print with 3 to 4 walls and 30% infill is
-usually 50 to 70% of it.
+it is an upper bound. Body parts printed with 4 walls and 30% infill are
+usually 50 to 70% of it; the closed TPU wheels at 3 walls and 10 to 15%
+infill are closer to 30 to 40%.
 
 Usage:  python3 scripts/part_mass.py
 """
@@ -22,7 +24,7 @@ PARTS = {
     "end_cap": ("PETG", 1.27, 2),
     "tail_collar": ("PETG", 1.27, 1),
     "tail_boom": ("PETG", 1.27, 1),
-    "coil_paddle": ("PETG", 1.27, 1),
+    "paddle_half": ("PETG", 1.27, 2),
 }
 
 

@@ -1,6 +1,6 @@
-# ChipBot v0.1 bill of materials
+# ChipBot v0.2 bill of materials
 
-Everything needed to build one ChipBot v0.1 prototype and run the bench tests.
+Everything needed to build one ChipBot v0.2 prototype, run the bench tests, and carry it in a vehicle.
 
 - **Bought parts** live in [`bom.csv`](bom.csv), the single source. The tables and totals below are generated from it by `python3 scripts/bom_report.py`; `tests/test_cad.sh` fails if they drift.
 - **Printed parts** come from `hardware/chipbot.scad`. Masses come from `python3 scripts/part_mass.py`.
@@ -10,14 +10,18 @@ Everything needed to build one ChipBot v0.1 prototype and run the bench tests.
 
 | Part | Drawing | Qty | Material | Solid volume each | Solid mass, all |
 | --- | --- | --- | --- | --- | --- |
-| Wheel | LAN-110 | 2 | TPU 95A | 74.8 cm³ | 181 g |
+| Wheel (closed, paddle tread) | LAN-110 | 2 | TPU 95A | 254.2 cm³ | 615 g |
 | Body tube | LAN-120 | 1 | PETG | 48.5 cm³ | 62 g |
 | End cap | LAN-130 | 2 | PETG | 11.2 cm³ | 28 g |
-| Tail collar | LAN-140 | 1 | PETG | 13.0 cm³ | 17 g |
-| Tail boom | LAN-150 | 1 | PETG | 5.8 cm³ | 7 g |
-| Coil paddle | LAN-160 | 1 | PETG | 28.0 cm³ | 36 g |
+| Tail collar (clevis) | LAN-140 | 1 | PETG | 13.1 cm³ | 17 g |
+| Tail boom | LAN-150 | 1 | PETG | 6.9 cm³ | 9 g |
+| Coil paddle half | LAN-160 | 2 | PETG | 19.0 cm³ | 48 g |
 
-Solid mass is an upper bound. With 4 walls and 30% gyroid, expect roughly 50 to 70% of it, so about 200 g of plastic. The wheels are the heaviest parts; lighter spokes are on the TODO list if throwing shows it matters.
+Solid mass is an upper bound. The PETG parts at 4 walls and 30% gyroid come out around 50 to 70% of it (about 100 g). The closed TPU wheels at 3 walls and 10 to 15% gyroid come out around 30 to 40% (about 200 g for the pair). Closed wheels are heavier than the v0.1 spoked ones but have nowhere for mud to pack.
+
+### Materials policy
+
+PETG and TPU only. No PLA anywhere: it softens in a hot vehicle and does not hold up to repeated bleach cleaning. If a part needs more heat or chemical resistance later, step up to ASA or PETG-CF, not down.
 
 ## Bought parts
 
@@ -67,32 +71,39 @@ Solid mass is an upper bound. With 4 walls and 30% gyroid, expect roughly 50 to 
 | ID | Item | Part number | Qty | Unit | Ext | Price | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B-15 | M1.6 x 3 machine screw | generic | 4 | $0.20 | $0.80 | estimate, 2026-12-07 | Motor to end cap |
-| B-16 | M3 x 12 screw and nut | generic | 2 | $0.20 | $0.40 | estimate, 2026-12-07 | Boom to collar |
-| B-17 | M3 x 30 nylon screw and nylon nut | generic nylon 6/6 | 1 | $0.40 | $0.40 | estimate, 2026-12-07 | Hinge pin; nylon keeps metal away from the coil |
+| B-16 | M3 x 16 screw and nut | generic | 2 | $0.20 | $0.40 | estimate, 2026-12-07 | Boom through the collar clevis |
+| B-17 | M3 x 35 PEEK screw and PEEK nut | generic PEEK | 1 | $3.50 | $3.50 | estimate, 2026-12-07 | Hinge pin; PEEK is non-metallic and bleach resistant (nylon is not) |
 | B-18 | M3 set screw | generic | 1 | $0.20 | $0.20 | estimate, 2026-12-07 | Collar to tube |
-| B-19 | Small zip ties | generic | 6 | $0.05 | $0.30 | estimate, 2026-12-07 | Coil leads along the boom |
+| B-19 | Small zip ties | generic | 6 | $0.05 | $0.30 | estimate, 2026-12-07 | Coil leads along the boom; nylon ages with bleach so treat as replaceable |
 
 ### Consumable
 
 | ID | Item | Part number | Qty | Unit | Ext | Price | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-20 | Potting epoxy (5 minute or marine) | generic | 1 | $8.00 | $8.00 | estimate, 2026-12-07 | Seals the coil in the paddle groove |
+| B-20 | Epoxy (5 minute or marine) | generic | 1 | $8.00 | $8.00 | estimate, 2026-12-07 | Bonds the two paddle halves and pots the coil between them |
 
 ### Filament
 
 | ID | Item | Part number | Qty | Unit | Ext | Price | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-21 | PETG for body parts (about 150 g solid) | generic PETG 1.75 mm | 1 | $4.00 | $4.00 | estimate, 2026-12-07 | Solid volume from scripts/part_mass.py |
-| B-22 | TPU 95A for wheels (about 180 g solid) | generic TPU 95A 1.75 mm | 1 | $6.00 | $6.00 | estimate, 2026-12-07 | Solid volume from scripts/part_mass.py |
+| B-21 | PETG for body parts (about 165 g solid) | generic PETG 1.75 mm | 1 | $4.00 | $4.00 | estimate, 2026-12-07 | Solid volume from scripts/part_mass.py; never PLA |
+| B-22 | TPU 95A for closed wheels (about 615 g solid, about 200 g printed) | generic TPU 95A 1.75 mm | 1 | $8.00 | $8.00 | estimate, 2026-12-07 | Closed wheels at 3 walls and 10 to 15% gyroid; check the TPU is rated for dilute bleach (B-006) |
+
+### Transport
+
+| ID | Item | Part number | Qty | Unit | Ext | Price | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B-23 | Weatherproof hard case, interior at least 260 x 215 x 120 mm | Apache 3800 (Harbor Freight) or Pelican 1450 class | 1 | $40.00 | $40.00 | verified, 2026-11-29 | IP65; confirm interior size fits the 249 x 202 x 109 mm robot; shell is bleach safe |
+| B-24 | Closed-cell polyethylene foam sheet for the case insert | generic PE foam (Minicel or similar) 1 in | 1 | $20.00 | $20.00 | estimate, 2026-12-07 | Replaces the open-cell pluck foam, which soaks up fluids; washable and bleach safe |
 
 ### Totals
 
 | | USD |
 | --- | --- |
-| Verified prices | $119.73 |
-| Estimated prices | $151.30 |
-| **All lines** | **$271.03** |
-| Of which optional (B-03, B-10, B-11) | $79.98 |
+| Verified prices | $159.73 |
+| Estimated prices | $176.40 |
+| **All lines** | **$336.13** |
+| Of which optional (B-03, B-10, B-11, B-23, B-24) | $139.98 |
 
 Shipping and tax are not included.
 
@@ -116,19 +127,32 @@ Rough budget: motors about 0.2 A each while driving, ESP32 about 0.1 A average w
 
 | Group | Mass |
 | --- | --- |
-| Printed parts | about 200 g |
+| Printed parts | about 300 g |
 | 2S LiPo | about 50 g |
 | 9 V battery | about 45 g |
 | Motors, boards, reader, wiring, screws | about 60 g |
-| **Total** | **about 355 g** |
+| **Total** | **about 455 g** |
 
-These are estimates; weigh the first build.
+These are estimates; weigh the first build. If it throws badly, the wheel infill is the first place to save weight.
+
+## Size and carry case
+
+The assembled robot is about 249 x 202 x 109 mm (from the model). It rides in a weatherproof hard case (B-23) with a closed-cell polyethylene foam insert (B-24) in the trunk next to the officer's other gear. The case must be fully washable and bleach safe:
+
+- Hard plastic shell, IP65 or better, no fabric anywhere.
+- Closed-cell PE foam only. The pick-and-pluck foam these cases ship with is open-cell and soaks up fluids, so it gets thrown away.
+- A charge port on the robot (cap aux hole) so it can be topped up without unpacking, planned for v0.3.
+
+## Cleaning
+
+Robot and case are cleaned with soap and water, then a dilute bleach solution (the agency's usual disinfectant dilution), then a water rinse. Bench test B-006 soaks PETG, TPU, PEEK, and the epoxy in dilute bleach for a week to confirm they hold up before any field use. The body is not yet sealed against immersion, so wipe it, do not dunk it, until the v0.3 gaskets exist.
 
 ## Gotchas
 
 - **Reader antenna size.** The WL-134's quoted range (about 18 cm on a 2 x 12 mm glass chip) is with a 97 x 97 mm square antenna. The v0.1 paddle groove assumes a 60 mm coil. A smaller coil reads shorter, so this is the first thing the bench test settles; see the project plan, decision D-2.
 - **Coil inductance.** If you wind your own coil, match the stock antenna's 580 µH or the module will be off tune.
-- **Motor shaft length.** The Pololu MP motors have a 9 mm shaft. After the 1.6 mm cap wall and 1.2 mm gap, the wheel hub engages about 6 mm. Generic N20 motors vary; buy ones with a shaft of at least 9 mm.
+- **Motor shaft length.** The Pololu MP motors have a 9 mm shaft. After the 1.6 mm cap wall and 1.2 mm gap, the wheel hub engages about 6 mm. Generic N20 motors vary; buy ones with a shaft of at least 9 mm. The heavier closed wheels make a snug press fit more important; add a drop of CA to the D-flat if they slip.
 - **The 2S pack needs a balance charger.** The earlier draft listed a 1S LiPo and a TP4056 USB charger; the 2S pack replaced it because the reader and motors need more than 4.2 V.
 - **Not FCC certified.** The ESP32-C3 SuperMini uses a bare chip, not a certified module. Fine for a prototype; a product needs a certified module (project plan, risk R-5).
-- **Nylon near the coil.** Use the nylon hinge screw and keep steel screws and the battery out of the paddle.
+- **No metal near the coil, and no nylon where bleach goes.** The hinge pin is a PEEK screw (B-17): non-metallic and bleach resistant. Nylon would be fine for the coil but degrades with bleach.
+- **Paddle halves.** The two halves are the same part. Print two, lay the coil in one, bond the other on top with epoxy. The lead channels exist on both sides so either half works on either side.
