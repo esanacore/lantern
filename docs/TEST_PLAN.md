@@ -25,7 +25,7 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 | B-003 | Coil in printed paddle, motor running | N20 running at the robot's real spacing | record distance, compare with motors off | not run |
 | B-004 | Reader supply options | alkaline 9 V vs USB-C Li-ion 9 V vs filtered boost from 2S | record distance on each; feeds decision D-3 | not run |
 | B-005 | Coil size | stock antenna vs 60 mm coil, both through tissue | record distance on each; feeds decision D-2 | not run |
-| B-006 | Bleach soak | printed PETG and TPU coupons, a PEEK screw, a bonded epoxy joint, a case foam sample; one week in dilute bleach | no cracking, softening, swelling, or bond failure | not run |
+| B-006 | Bleach soak | printed ASA, PETG, and TPU coupons, a PEEK screw, a bonded epoxy joint, a case foam sample; one week in dilute bleach | no cracking, softening, swelling, or bond failure | not run |
 | B-007 | Mud drive | wet mud after rain; drive 5 m out and back, flip it and repeat | no bogging down; hinge still swings freely; reads a chip after | not run |
 
 ## Coverage Targets

@@ -87,7 +87,7 @@ Recommended: the ESP32 hosts its own Wi-Fi access point and serves a small web p
 The robot lives in a weatherproof hard case in the trunk, next to the catch pole and other gear, so a muddy robot never rides in the cab (FR-012). Everything that touches the animal or the case gets washed and bleached:
 
 - Hard IP65 case, closed-cell polyethylene foam insert, no fabric (BOM B-23, B-24).
-- Robot materials: PETG and TPU, PEEK hinge pin, epoxy-bonded paddle; never PLA (NFR-007).
+- Robot materials: ASA body parts and TPU wheels (PETG only for bench prototypes), PEEK hinge pin, epoxy-bonded paddle; never PLA (NFR-007).
 - B-006 proves the materials survive bleach before field use.
 - A one-page cleaning procedure goes in `docs/OPERATIONS.md` once B-006 passes.
 
@@ -119,7 +119,7 @@ The robot lives in a weatherproof hard case in the trunk, next to the catch pole
 | R-7 | LiPo damage from throwing | Medium | Medium | Pack padded inside the tube; inspect after drops; charge in a fire-safe bag |
 | R-8 | Lands upside down after a throw | High | Low after v0.2 | Symmetric tail and two-face paddle (ADR-0005); T-008 checks it in CAD; toss test confirms |
 | R-10 | Mud jams the hinge or packs the wheels | Medium | Medium | Loose hinge clearance, closed wheels with tall paddle lugs, B-007 mud test |
-| R-11 | Cleaning chemicals degrade parts | Medium | Medium | PETG, TPU, PEEK, epoxy only; no PLA or nylon in wetted parts; B-006 soak test |
+| R-11 | Cleaning chemicals degrade parts | Medium | Medium | ASA, TPU, PEEK, epoxy only (PETG for bench prototypes); no PLA or nylon in wetted parts; B-006 soak test |
 | R-9 | Owner privacy | Low | Medium | The robot never stores owner data; the chip number goes to a registry lookup that the officer is allowed to use (NFR-002) |
 
 Not legal advice: FAA Part 107 does not apply to a ground robot. FCC rules generally do not allow marketing or selling a radio device before it is authorized, with limited exceptions for development and demonstration. Check the current FCC rules before demoing to agencies as a product or selling kits.

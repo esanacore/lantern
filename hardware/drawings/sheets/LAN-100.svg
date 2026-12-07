@@ -69,11 +69,11 @@
 <text x="285.00" y="22.00" font-size="3.40" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">PARTS LIST</text>
 <text x="285.00" y="27.00" font-size="2.80" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">ITEM  QTY  PART</text>
 <text x="285.00" y="31.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1     2    Wheel, LAN-110 (TPU 95A)</text>
-<text x="285.00" y="35.80" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2     1    Body tube, LAN-120 (PETG)</text>
-<text x="285.00" y="40.20" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">3     2    End cap, LAN-130 (PETG)</text>
-<text x="285.00" y="44.60" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">4     1    Tail collar, LAN-140 (PETG)</text>
-<text x="285.00" y="49.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">5     1    Tail boom, LAN-150 (PETG)</text>
-<text x="285.00" y="53.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">6     2    Coil paddle half (print 2, bond face to face), LAN-160 (PETG)</text>
+<text x="285.00" y="35.80" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2     1    Body tube, LAN-120 (ASA (PETG for bench prototypes))</text>
+<text x="285.00" y="40.20" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">3     2    End cap, LAN-130 (ASA (PETG for bench prototypes))</text>
+<text x="285.00" y="44.60" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">4     1    Tail collar, LAN-140 (ASA (PETG for bench prototypes))</text>
+<text x="285.00" y="49.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">5     1    Tail boom, LAN-150 (ASA (PETG for bench prototypes))</text>
+<text x="285.00" y="53.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">6     2    Coil paddle half (print 2, bond face to face), LAN-160 (ASA (PETG for bench prototypes))</text>
 <text x="285.00" y="57.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-01  1    134.2 kHz FDX-B reader module with antenna coil</text>
 <text x="285.00" y="61.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-02  1    ISO FDX-B test microchips 2.12 x 12 mm (20 pack)</text>
 <text x="285.00" y="65.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-03  1    ISO FDX-B mini microchips 1.4 x 8 mm (20 pack)</text>

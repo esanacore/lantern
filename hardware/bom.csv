@@ -19,7 +19,7 @@ B-17,Hardware,M3 x 35 PEEK screw and PEEK nut,generic PEEK,1,3.50,estimate,any,2
 B-18,Hardware,M3 set screw,generic,1,0.20,estimate,any,2026-12-07,Collar to tube
 B-19,Hardware,Small zip ties,generic,6,0.05,estimate,any,2026-12-07,Coil leads along the boom; nylon ages with bleach so treat as replaceable
 B-20,Consumable,Epoxy (5 minute or marine),generic,1,8.00,estimate,any,2026-12-07,Bonds the two paddle halves and pots the coil between them
-B-21,Filament,PETG for body parts (about 165 g solid),generic PETG 1.75 mm,1,4.00,estimate,share of a 1 kg spool at about USD 20,2026-12-07,Solid volume from scripts/part_mass.py; never PLA
+B-21,Filament,ASA for body parts (about 140 g solid),generic ASA 1.75 mm,1,4.00,estimate,share of a 1 kg spool at about USD 25,2026-12-07,Solid volume from scripts/part_mass.py; never PLA
 B-22,Filament,"TPU 95A for closed wheels (about 615 g solid, about 200 g printed)",generic TPU 95A 1.75 mm,1,8.00,estimate,share of a 1 kg spool at about USD 30,2026-12-07,Closed wheels at 3 walls and 10 to 15% gyroid; check the TPU is rated for dilute bleach (B-006)
 B-23,Transport,"Weatherproof hard case, interior at least 260 x 215 x 120 mm",Apache 3800 (Harbor Freight) or Pelican 1450 class,1,40.00,verified,"Slickdeals post of Harbor Freight listing (USD 40 regular, 24.99 member sale)",2026-11-29,IP65; confirm interior size fits the 249 x 202 x 109 mm robot; shell is bleach safe
 B-24,Transport,Closed-cell polyethylene foam sheet for the case insert,generic PE foam (Minicel or similar) 1 in,1,20.00,estimate,foam suppliers,2026-12-07,"Replaces the open-cell pluck foam, which soaks up fluids; washable and bleach safe"

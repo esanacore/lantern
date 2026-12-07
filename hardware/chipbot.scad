@@ -14,7 +14,8 @@
 // (motor reaction torque) and it lands as a mirror image of itself. See
 // docs/adr/0005-symmetric-tail-self-righting.md.
 //
-// Materials: PETG and TPU only, never PLA (bleach cleaning, heat in a vehicle).
+// Materials: ASA body parts and TPU wheels (PETG is fine for bench prototypes).
+// Never PLA: bleach cleaning, sun, and heat in a parked vehicle.
 // Units are mm. Untested geometry: print one of each, check fits, then tune
 // the values in the "Fit" and "Hardware" sections.
 
@@ -25,7 +26,7 @@ $fn = 96;
 
 // ---------- Fit ----------
 fit        = 0.25;  // general sliding clearance per side
-shaft_fit  = 0.0;   // extra on the D-shaft hole (TPU press fit, raise for PETG)
+shaft_fit  = 0.0;   // extra on the D-shaft hole (TPU press fit, raise for ASA or PETG)
 hinge_gap  = 0.8;   // loose on purpose: grit and mud must not jam the hinge
 
 // ---------- Hardware: N20 micro gearmotor ----------
@@ -136,7 +137,7 @@ module wheel() {
 }
 
 // =====================================================================
-// Body tube (print 1, PETG, standing up)
+// Body tube (print 1, ASA, standing up)
 // =====================================================================
 module body_tube() {
     difference() {
@@ -149,7 +150,7 @@ module body_tube() {
 }
 
 // =====================================================================
-// End cap (print 2, PETG, flange down). Holds one N20 with 2x M1.6 screws.
+// End cap (print 2, ASA, flange down). Holds one N20 with 2x M1.6 screws.
 // =====================================================================
 module end_cap() {
     h = cap_flange + cap_plug;
@@ -178,7 +179,7 @@ module end_cap() {
 }
 
 // =====================================================================
-// Tail collar (print 1, PETG, standing up). Slides onto the middle of the
+// Tail collar (print 1, ASA, standing up). Slides onto the middle of the
 // tube. A clevis holds the boom on its mid-plane.
 // =====================================================================
 module tail_collar() {
@@ -203,7 +204,7 @@ module tail_collar() {
 }
 
 // =====================================================================
-// Tail boom (print 1, PETG, standing on its long edge so the hinge knuckle
+// Tail boom (print 1, ASA, standing on its long edge so the hinge knuckle
 // prints as an upright cylinder). Frame: X along the boom, Y through the
 // thickness (centered), Z across the width (0 to boom_w).
 // =====================================================================

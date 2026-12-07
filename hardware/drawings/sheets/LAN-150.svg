@@ -70,7 +70,7 @@
 <path d="M166.24 95.00 L163.64 95.80 L163.64 94.20 Z" fill="#1b1b1b"/>
 <text x="162.24" y="94.00" font-size="3.20" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1b1b1b">8</text>
 <text x="16.00" y="247.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">NOTES</text>
-<text x="16.00" y="251.40" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1. Material: PETG.</text>
+<text x="16.00" y="251.40" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1. Material: ASA (PETG for bench prototypes).</text>
 <text x="16.00" y="255.80" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2. Process: FDM, standing on its long edge.</text>
 <text x="16.00" y="260.20" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">3. Quantity per robot: 1.</text>
 <text x="16.00" y="264.60" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">4. Values are model values, not inspection limits.</text>

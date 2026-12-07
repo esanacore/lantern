@@ -22,13 +22,13 @@ All parts are in `chipbot.scad`. Build the STLs with `bash scripts/build_stl.sh`
 | Part | Qty | Material | Orientation | Notes |
 |---|---|---|---|---|
 | wheel | 2 | TPU 95A | inner face down | closed wheel, 3 walls, 10 to 15% gyroid; D-shaft press fit, tune `shaft_fit` |
-| body_tube | 1 | PETG | standing | 52 mm OD, 130 mm long |
-| end_cap | 2 | PETG | flange down | holds one N20, aux hole for switch or charge port |
-| tail_collar | 1 | PETG | standing | slides to the middle of the tube; clevis holds the boom centered |
-| tail_boom | 1 | PETG | on its long edge | knuckle prints upright; zip-tie slots for the coil leads |
-| paddle_half | 2 | PETG | mating face down | identical halves; coil sits between them with 1.2 mm skin on each face |
+| body_tube | 1 | ASA | standing | 52 mm OD, 130 mm long |
+| end_cap | 2 | ASA | flange down | holds one N20, aux hole for switch or charge port |
+| tail_collar | 1 | ASA | standing | slides to the middle of the tube; clevis holds the boom centered |
+| tail_boom | 1 | ASA | on its long edge | knuckle prints upright; zip-tie slots for the coil leads |
+| paddle_half | 2 | ASA | mating face down | identical halves; coil sits between them with 1.2 mm skin on each face |
 
-Suggested settings: 0.2 mm layers, 4 walls, 30% gyroid. For the TPU wheels use 3 walls and slow down.
+Body parts are ASA: it handles sun, heat in a parked vehicle, and bleach. Print ASA in an enclosed printer with no part-cooling fan or a low one, 0.2 mm layers, 4 walls, 30% gyroid. PETG is fine for quick bench prototypes. The closed TPU wheels use 3 walls, 10 to 15% gyroid, printed slowly.
 
 ## Bill of materials
 

@@ -11,17 +11,17 @@ Everything needed to build one ChipBot v0.2 prototype, run the bench tests, and 
 | Part | Drawing | Qty | Material | Solid volume each | Solid mass, all |
 | --- | --- | --- | --- | --- | --- |
 | Wheel (closed, paddle tread) | LAN-110 | 2 | TPU 95A | 254.2 cm³ | 615 g |
-| Body tube | LAN-120 | 1 | PETG | 48.5 cm³ | 62 g |
-| End cap | LAN-130 | 2 | PETG | 11.2 cm³ | 28 g |
-| Tail collar (clevis) | LAN-140 | 1 | PETG | 13.1 cm³ | 17 g |
-| Tail boom | LAN-150 | 1 | PETG | 6.9 cm³ | 9 g |
-| Coil paddle half | LAN-160 | 2 | PETG | 19.0 cm³ | 48 g |
+| Body tube | LAN-120 | 1 | ASA | 48.5 cm³ | 52 g |
+| End cap | LAN-130 | 2 | ASA | 11.2 cm³ | 24 g |
+| Tail collar (clevis) | LAN-140 | 1 | ASA | 13.1 cm³ | 14 g |
+| Tail boom | LAN-150 | 1 | ASA | 6.9 cm³ | 7 g |
+| Coil paddle half | LAN-160 | 2 | ASA | 19.0 cm³ | 41 g |
 
-Solid mass is an upper bound. The PETG parts at 4 walls and 30% gyroid come out around 50 to 70% of it (about 100 g). The closed TPU wheels at 3 walls and 10 to 15% gyroid come out around 30 to 40% (about 200 g for the pair). Closed wheels are heavier than the v0.1 spoked ones but have nowhere for mud to pack.
+Solid mass is an upper bound. The ASA parts at 4 walls and 30% gyroid come out around 50 to 70% of it (about 85 g). The closed TPU wheels at 3 walls and 10 to 15% gyroid come out around 30 to 40% (about 200 g for the pair). Closed wheels are heavier than the v0.1 spoked ones but have nowhere for mud to pack.
 
 ### Materials policy
 
-PETG and TPU only. No PLA anywhere: it softens in a hot vehicle and does not hold up to repeated bleach cleaning. If a part needs more heat or chemical resistance later, step up to ASA or PETG-CF, not down.
+ASA for the body parts and TPU 95A for the wheels. ASA holds up to sun, heat in a parked vehicle, and bleach; it needs an enclosed printer. PETG is fine for quick bench prototypes but softens around 70 to 80 °C, which a closed trunk in summer can reach. No PLA anywhere. Bench test B-006 confirms the bleach resistance of what we actually print.
 
 ## Bought parts
 
@@ -86,7 +86,7 @@ PETG and TPU only. No PLA anywhere: it softens in a hot vehicle and does not hol
 
 | ID | Item | Part number | Qty | Unit | Ext | Price | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-21 | PETG for body parts (about 165 g solid) | generic PETG 1.75 mm | 1 | $4.00 | $4.00 | estimate, 2026-12-07 | Solid volume from scripts/part_mass.py; never PLA |
+| B-21 | ASA for body parts (about 140 g solid) | generic ASA 1.75 mm | 1 | $4.00 | $4.00 | estimate, 2026-12-07 | Solid volume from scripts/part_mass.py; never PLA |
 | B-22 | TPU 95A for closed wheels (about 615 g solid, about 200 g printed) | generic TPU 95A 1.75 mm | 1 | $8.00 | $8.00 | estimate, 2026-12-07 | Closed wheels at 3 walls and 10 to 15% gyroid; check the TPU is rated for dilute bleach (B-006) |
 
 ### Transport
@@ -127,11 +127,11 @@ Rough budget: motors about 0.2 A each while driving, ESP32 about 0.1 A average w
 
 | Group | Mass |
 | --- | --- |
-| Printed parts | about 300 g |
+| Printed parts | about 285 g |
 | 2S LiPo | about 50 g |
 | 9 V battery | about 45 g |
 | Motors, boards, reader, wiring, screws | about 60 g |
-| **Total** | **about 455 g** |
+| **Total** | **about 440 g** |
 
 These are estimates; weigh the first build. If it throws badly, the wheel infill is the first place to save weight.
 

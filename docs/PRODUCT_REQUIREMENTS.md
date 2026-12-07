@@ -109,7 +109,7 @@ Target users: animal control officers and shelter staff. Current release goal (v
 
 - Level: `MUST`
 - Acceptance criteria:
-  - `NFR-007-AC-1`: every printed part is PETG or TPU (or a tougher engineering material) per the drawing set.
+  - `NFR-007-AC-1`: every printed part for field use is ASA or TPU (or a tougher engineering material) per the drawing set; PETG only for bench prototypes.
   - `NFR-007-AC-2`: bench test B-006 coupons show no cracking, softening, or loss of bond after a week in dilute bleach.
 
 ### Environment

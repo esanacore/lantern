@@ -31,6 +31,7 @@ This project follows semantic versioning.
 - Hardware design files are now licensed CERN-OHL-S-2.0; software and documentation stay Apache-2.0.
 - Hinge pin changed from a nylon screw to a PEEK screw (nylon degrades with bleach); boom bolts are now M3 x 16 for the clevis.
 - Part `coil_paddle` replaced by `paddle_half` (print 2).
+- Body parts are now ASA (sun, vehicle heat, bleach); TPU stays for the wheels; PETG only for bench prototypes.
 
 ### Fixed
 

@@ -43,3 +43,7 @@ Eric decided several things by voice while driving: switch the hardware to CERN-
 - Does the reaction-torque flip work in practice with this mass and tail length? The toss test decides.
 - TPU and epoxy bleach resistance needs the B-006 soak to confirm.
 - Exact case model: confirm the Apache 3800 interior fits before buying.
+
+## Corrections
+
+- 2026-12-07: Body material changed from PETG to ASA after a voice discussion (Eric agreed): ASA holds up to UV, heat in a parked vehicle, and bleach. TPU stays for the wheels; PETG is only for bench prototypes. Requires an enclosed printer.

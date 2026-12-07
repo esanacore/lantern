@@ -20,11 +20,11 @@ STL_DIR = os.path.join(ROOT, "build", "stl")
 # part: (material, density g/cm3, quantity per robot)
 PARTS = {
     "wheel": ("TPU 95A", 1.21, 2),
-    "body_tube": ("PETG", 1.27, 1),
-    "end_cap": ("PETG", 1.27, 2),
-    "tail_collar": ("PETG", 1.27, 1),
-    "tail_boom": ("PETG", 1.27, 1),
-    "paddle_half": ("PETG", 1.27, 2),
+    "body_tube": ("ASA", 1.07, 1),
+    "end_cap": ("ASA", 1.07, 2),
+    "tail_collar": ("ASA", 1.07, 1),
+    "tail_boom": ("ASA", 1.07, 1),
+    "paddle_half": ("ASA", 1.07, 2),
 }
 
 
