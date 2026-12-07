@@ -66,20 +66,19 @@ PARTS = [
                 "coil_groove_w", "coil_floor", "knuckle_d", "pk_w", "pin_d"]},
 ]
 
-# Bought parts: listed on the assembly sheet, not drawn.
-BOUGHT = [
-    ("N20 gearmotor, 3 mm D-shaft, 9 mm or longer", 2),
-    ("DRV8833 dual motor driver board", 1),
-    ("ESP32-C3 SuperMini or similar", 1),
-    ("WL-134 134.2 kHz FDX-B reader module with coil", 1),
-    ("1S LiPo, about 1000 mAh", 1),
-    ("TP4056 USB-C charger board", 1),
-    ("Slide switch", 1),
-    ("M1.6 x 3 screw", 4),
-    ("M3 x 12 screw and nut", 2),
-    ("M3 x 30 nylon screw and nylon nut (hinge pin)", 1),
-    ("M3 set screw", 1),
-]
+# Bought parts: listed on the assembly sheet, not drawn. Read from the BOM
+# (hardware/bom.csv) so the sheet and the BOM cannot disagree. Filament and
+# consumables are left off the sheet.
+BOM_CSV = os.path.join(ROOT, "hardware", "bom.csv")
+SHEET_SKIP_CATEGORIES = {"Filament", "Consumable"}
+
+
+def bought_parts():
+    import csv
+    with open(BOM_CSV, newline="") as f:
+        return [(r["item"], int(r["qty"]), r["id"]) for r in csv.DictReader(f)
+                if r["category"] not in SHEET_SKIP_CATEGORIES]
+
 
 # Plate numerals (key lives in docs/drawings/README.md). Index = model part index.
 PLATE_NUMERALS = {0: 10, 2: 12, 3: 14, 5: 16, 6: 18, 7: 20}
@@ -377,11 +376,11 @@ def assembly_sheet(params, rev, date, sheet_count):
     for k, p in enumerate(PARTS):
         py += 4.4
         out.append(text(px, py, "%-4d  %d    %s, %s (%s)" % (k + 1, p["qty"], p["title"], p["dwg"], p["material"]), 2.8))
-    for name, qty in BOUGHT:
-        py += 4.4
-        out.append(text(px, py, "--    %d    %s" % (qty, name), 2.6))
+    for name, qty, bom_id in bought_parts():
+        py += 4.0
+        out.append(text(px, py, "%s  %d    %s" % (bom_id, qty, name), 2.4))
     py += 5.5
-    out.append(text(px, py, "Bought parts are not drawn.", 2.6, style="italic"))
+    out.append(text(px, py, "Bought parts (B-xx, see hardware/BOM.md) are not drawn.", 2.6, style="italic"))
 
     notes = [
         "ASSEMBLY NOTES",

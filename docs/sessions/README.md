@@ -32,4 +32,5 @@ Newest first.
 
 | Date | Session | Topics |
 | --- | --- | --- |
+| 2026-12-07 | [Bill of materials and project plan](2026-12-07-bom-and-project-plan.md) | bom, bill of materials, project plan, power architecture, wl-134, 9 V supply, risk register, decision points, fcc, 125 kHz chips |
 | 2026-12-07 | [Repository setup and ChipBot v0.1 CAD](2026-12-07-repo-setup-and-chipbot-cad.md) | repository setup, constitution bootstrap, chipbot, openscad, drawing set, plate, microchip reader, rfid, coil paddle, naming |

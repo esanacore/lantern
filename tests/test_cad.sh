@@ -11,8 +11,11 @@
 #   T-004  every drawing sheet and the plate carry the model's revision, so
 #          the drawing set cannot fall behind the model unnoticed
 #   T-005  every made part has a drawing sheet, and the PDF exists
+#   T-006  hardware/BOM.md tables and totals match hardware/bom.csv
+#   T-007  every bought part in hardware/bom.csv (except filament and
+#          consumables) is on the assembly sheet's parts list
 #
-# Needs openscad on PATH.
+# Needs openscad and python3 on PATH.
 
 set -euo pipefail
 
@@ -92,6 +95,24 @@ if [ -s "$ROOT/hardware/drawings/lantern-drawing-set.pdf" ]; then
 else
   fail "T-005 drawing set PDF missing"
 fi
+
+# T-006
+if python3 "$ROOT/scripts/bom_report.py" --check >/dev/null; then
+  pass "T-006 BOM.md matches bom.csv"
+else
+  fail "T-006 BOM.md is out of date; run python3 scripts/bom_report.py"
+fi
+
+# T-007
+while IFS=, read -r id category _; do
+  [ "$id" = "id" ] && continue
+  case "$category" in Filament|Consumable) continue ;; esac
+  if grep -q ">$id " "$SHEETS/LAN-100.svg"; then
+    pass "T-007 $id is on the assembly parts list"
+  else
+    fail "T-007 $id is missing from LAN-100; run python3 hardware/drawings/make_drawings.py"
+  fi
+done < "$ROOT/hardware/bom.csv"
 
 echo
 if [ "$fails" -eq 0 ]; then

@@ -28,26 +28,14 @@ All parts are in `chipbot.scad`. Build the STLs with `bash scripts/build_stl.sh`
 
 Suggested settings: 0.2 mm layers, 4 walls, 30% gyroid. For the TPU wheels use 3 walls and slow down.
 
-## Bill of materials (electronics and hardware)
+## Bill of materials
 
-| Item | Qty | Notes |
-|---|---|---|
-| N20 gearmotor, 6 V, about 100 to 300 RPM, 3 mm D-shaft at least 9 mm long | 2 | lower RPM gives more torque on grass |
-| DRV8833 dual motor driver | 1 | |
-| ESP32-C3 SuperMini (or similar small ESP32) | 1 | Wi-Fi or ESP-NOW link to the officer's phone or handheld |
-| WL-134 FDX-B 134.2 kHz reader module with its coil | 1 | serial output with the chip ID |
-| 1S LiPo, about 1000 mAh, plus TP4056 USB-C charger board | 1 | must fit within about 80 mm of free tube length |
-| Small slide switch | 1 | goes in a cap aux hole |
-| Small camera (ESP32-CAM or an FPV cam), optional for v0.1 | 1 | for the visual ID part later |
-| M1.6 x 3 screws | 4 | motor to cap |
-| M3 x 12 screws and nuts | 2 | boom to collar |
-| M3 x 30 **nylon** screw and nylon nut | 1 | hinge pin. Nylon so there is no metal near the coil. |
-| M3 set screw | 1 | collar to tube |
+The full bill of materials, with part numbers, prices, the power plan, and gotchas, is in [`BOM.md`](BOM.md). Its source is [`bom.csv`](bom.csv).
 
 ## Assembly
 
 1. Screw each N20 into an end cap from the inside with two M1.6 screws.
-2. Wire motors, driver, ESP32, reader module, battery, and switch. Electronics go in the middle of the tube.
+2. Wire motors, driver, ESP32, buck regulator, reader module, both batteries, and the switch per the power plan in `BOM.md`. Put the 10 k / 20 k divider on the reader TX line. Electronics go in the middle of the tube.
 3. Slide the tail collar onto the middle of the tube, line the tab up with the coil lead hole, and lock it with the set screw.
 4. Press the caps into the tube. Add a drop of CA once everything works.
 5. Press the wheels onto the shafts.

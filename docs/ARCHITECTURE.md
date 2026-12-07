@@ -14,13 +14,19 @@ flowchart LR
         ESP[ESP32-C3] --> DRV[DRV8833 driver] --> M[2x N20 motors]
         ESP <-- UART --> RDR[WL-134 reader]
         RDR --- COIL[Coil in tail paddle]
-        BAT[1S LiPo + TP4056] --> ESP
+        BAT[2S LiPo 7.4 V] --> DRV
+        BAT --> BUCK[5 V buck] --> ESP
+        B9[9 V battery] --> RDR
         CAM[Camera, planned] -.-> ESP
     end
     COIL -. "134.2 kHz, a few inches" .- CHIP[Pet microchip]
     PHONE[Officer's phone, planned] <-- "Wi-Fi / ESP-NOW" --> ESP
     PHONE -. planned .-> REG[Registry lookup]
 ```
+
+## Power
+
+Two isolated supplies: a 2S LiPo runs the motors (through the DRV8833) and the ESP32 (through a 5 V buck), and a separate 9 V battery runs the reader so motor and switching noise stay off it. The reader's 5 V TX line reaches the 3.3 V ESP32 through a resistor divider. Details and the reasoning are in `hardware/BOM.md`.
 
 ## Data Flow
 

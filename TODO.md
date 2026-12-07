@@ -11,7 +11,11 @@ Living roadmap for Lantern.
 - [ ] Camera feed for driving and visual ID (FR-009)
 - [ ] Registry lookup from the chip number (FR-010)
 - [ ] Self-righting: tail or firmware routine for landing upside down (FR-003)
-- [ ] Mount for the electronics inside the body tube
+- [ ] CAD v0.2: mounts inside the tube for the 2S pack, 9 V battery, buck, DRV8833, ESP32, reader board (project plan, Phase 2)
+- [ ] CAD v0.2: resize the paddle and coil groove after decision D-2
+- [ ] Officer UI: failed read says "no ISO chip found", never "no chip" (FR-011)
+- [ ] Evaluate a multi-frequency (125 and 134.2 kHz) reader module (decision D-4)
+- [ ] Lighter wheel spokes if the toss test says the robot is too heavy
 
 ## Technical Debt
 
@@ -25,7 +29,8 @@ Living roadmap for Lantern.
 
 ## Testing
 
-- [ ] Bench tests B-001 to B-003: reader range in air, through tissue, and with motors running (GAP-003)
+- [ ] Bench tests B-001 to B-005: reader range in air, through tissue, with motors running, per 9 V supply, per coil size (GAP-003)
+- [ ] Firmware unit tests for the reader frame parser and the link-loss failsafe (project plan, Phase 3)
 - [ ] Print and fit-check every part, record results (GAP-005)
 - [ ] Toss test, 10 tosses onto grass (GAP-002)
 - [ ] Field drive test on grass, gravel, asphalt (GAP-001)
@@ -34,9 +39,10 @@ Living roadmap for Lantern.
 
 - [ ] Paddle cleaning and disinfection procedure
 - [ ] Agency use policy template (shoulder only, officer position)
+- [ ] Replace estimated BOM prices with checked ones when ordering (hardware/bom.csv price_status)
 - [ ] Bench test write-up with photos once run
 
 ## Nice-to-Have
 
-- [ ] Compare against a reader on an extension pole as the baseline (ADR-0002)
+- [ ] Build the long-wand-on-a-pole baseline and time it against the rover (decision D-1)
 - [ ] Bigger custom-wound coil for more range, if the bench test says it helps

@@ -66,6 +66,13 @@ Target users: animal control officers and shelter staff. Current release goal (v
 
 **FR-010** `COULD` look the chip up through a universal registry lookup and show the result.
 
+**FR-011** `MUST` report a failed read as "no ISO chip found", never as "no chip" or "not a pet".
+
+- Level: `MUST`
+- Rationale: the v0.1 reader reads ISO FDX-B only; some US pets carry 125 kHz chips (project plan, risk R-2).
+- Acceptance criteria:
+  - `FR-011-AC-1`: the officer interface shows that wording after a sweep with no read.
+
 ## Non-Functional Requirements
 
 ### Security and privacy

@@ -15,7 +15,8 @@ It is part of the Overwatch animal control work. The first robot is called ChipB
 - Parametric OpenSCAD model of ChipBot v0.1: wheels, body tube, end caps, tail collar, tail boom, and coil paddle (`hardware/chipbot.scad`).
 - One command builds printable STLs for every part.
 - A dimensioned drawing set and the plate are generated from the model, never drawn by hand.
-- Automated CAD checks: every part renders as a closed solid, the tail geometry keeps the paddle flat and clear of the wheel, and the drawings match the model revision.
+- A bill of materials with part numbers and prices, generated from one CSV, and a phased project plan with decision points and a risk register.
+- Automated checks: every part renders as a closed solid, the tail geometry keeps the paddle flat and clear of the wheel, the drawings match the model revision, and the BOM and parts list stay in sync.
 
 Not built yet: firmware, the phone app, the chip lookup, and any physical prototype. See `TODO.md`.
 
@@ -104,9 +105,10 @@ Open [`demo.html`](demo.html) for a one-page walkthrough of how the robot is mea
 lantern/
 ├── hardware/
 │   ├── chipbot.scad        ← the whole robot, parametric, one file
-│   ├── README.md           ← print settings, BOM, assembly
+│   ├── README.md           ← print settings, assembly
+│   ├── BOM.md, bom.csv     ← bill of materials (CSV is the source)
 │   └── drawings/           ← drawing generator, sheets, PDF
-├── scripts/                ← STL build scripts (bash and PowerShell)
+├── scripts/                ← STL build, BOM report, part mass
 ├── tests/                  ← automated CAD checks
 ├── docs/                   ← requirements, ADRs, architecture, drawings, sessions
 ├── wiki/                   ← wiki landing page
@@ -132,6 +134,8 @@ The plate and the full drawing set are in [`docs/drawings/`](docs/drawings/READM
 ## Documentation
 
 - Setup, per platform: `docs/SETUP.md`
+- Project plan (phases, decisions, risks, budget): `docs/PROJECT_PLAN.md`
+- Bill of materials: `hardware/BOM.md`
 - Hardware build: `hardware/README.md`
 - Roadmap: `TODO.md`
 - Changelog: `CHANGELOG.md`

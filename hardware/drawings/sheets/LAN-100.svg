@@ -74,18 +74,26 @@
 <text x="285.00" y="44.60" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">4     1    Tail collar, LAN-140 (PETG)</text>
 <text x="285.00" y="49.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">5     1    Tail boom, LAN-150 (PETG (TPU 95A optional))</text>
 <text x="285.00" y="53.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">6     1    Coil paddle, LAN-160 (PETG)</text>
-<text x="285.00" y="57.80" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    2    N20 gearmotor, 3 mm D-shaft, 9 mm or longer</text>
-<text x="285.00" y="62.20" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    DRV8833 dual motor driver board</text>
-<text x="285.00" y="66.60" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    ESP32-C3 SuperMini or similar</text>
-<text x="285.00" y="71.00" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    WL-134 134.2 kHz FDX-B reader module with coil</text>
-<text x="285.00" y="75.40" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    1S LiPo, about 1000 mAh</text>
-<text x="285.00" y="79.80" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    TP4056 USB-C charger board</text>
-<text x="285.00" y="84.20" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    Slide switch</text>
-<text x="285.00" y="88.60" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    4    M1.6 x 3 screw</text>
-<text x="285.00" y="93.00" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    2    M3 x 12 screw and nut</text>
-<text x="285.00" y="97.40" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    M3 x 30 nylon screw and nylon nut (hinge pin)</text>
-<text x="285.00" y="101.80" font-size="2.60" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">--    1    M3 set screw</text>
-<text x="285.00" y="107.30" font-size="2.60" text-anchor="start" font-weight="normal" font-style="italic" fill="#1b1b1b">Bought parts are not drawn.</text>
+<text x="285.00" y="57.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-01  1    134.2 kHz FDX-B reader module with antenna coil</text>
+<text x="285.00" y="61.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-02  1    ISO FDX-B test microchips 2.12 x 12 mm (20 pack)</text>
+<text x="285.00" y="65.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-03  1    ISO FDX-B mini microchips 1.4 x 8 mm (20 pack)</text>
+<text x="285.00" y="69.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-04  2    Micro metal gearmotor 150:1 MP 6 V (N20 size)</text>
+<text x="285.00" y="73.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-05  1    Dual motor driver carrier</text>
+<text x="285.00" y="77.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-06  1    ESP32-C3 SuperMini dev board</text>
+<text x="285.00" y="81.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-07  1    2S 7.4 V 1000 mAh LiPo</text>
+<text x="285.00" y="85.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-08  1    5 V 500 mA step-down regulator for the ESP32</text>
+<text x="285.00" y="89.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-09  2    Reader supply: 9 V battery for the bench (alkaline)</text>
+<text x="285.00" y="93.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-10  1    Reader supply candidate: USB-C rechargeable 9 V Li-ion (2 pack)</text>
+<text x="285.00" y="97.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-11  1    2S balance charger (skip if you own one)</text>
+<text x="285.00" y="101.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-12  1    Slide or toggle power switch</text>
+<text x="285.00" y="105.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-13  2    Level-shift resistors for reader TX (10 k and 20 k)</text>
+<text x="285.00" y="109.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-14  1    26 AWG silicone wire and heat shrink</text>
+<text x="285.00" y="113.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-15  4    M1.6 x 3 machine screw</text>
+<text x="285.00" y="117.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-16  2    M3 x 12 screw and nut</text>
+<text x="285.00" y="121.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-17  1    M3 x 30 nylon screw and nylon nut</text>
+<text x="285.00" y="125.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-18  1    M3 set screw</text>
+<text x="285.00" y="129.40" font-size="2.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">B-19  6    Small zip ties</text>
+<text x="285.00" y="134.90" font-size="2.60" text-anchor="start" font-weight="normal" font-style="italic" fill="#1b1b1b">Bought parts (B-xx, see hardware/BOM.md) are not drawn.</text>
 <text x="16.00" y="243.00" font-size="2.70" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">ASSEMBLY NOTES</text>
 <text x="16.00" y="247.20" font-size="2.70" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1. Screw each N20 into an end cap (3) from the inside, 2x M1.6.</text>
 <text x="16.00" y="251.40" font-size="2.70" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2. Wire motors, driver, ESP32, reader, battery, switch; electronics fill the middle of the tube (2).</text>

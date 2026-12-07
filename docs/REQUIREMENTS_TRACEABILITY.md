@@ -16,6 +16,7 @@ Links each requirement in `docs/PRODUCT_REQUIREMENTS.md` to the tests that verif
 | FR-008 | MUST | Chip number on the officer's phone | n/a | none, GAP-004 | Not Started |
 | FR-009 | SHOULD | Live camera view | n/a | none | Not Started |
 | FR-010 | COULD | Registry lookup | n/a | none | Not Started |
+| FR-011 | MUST | Failed read says "no ISO chip found" | FR-011-AC-1 wording in the UI | none, GAP-006 | Not Started |
 
 ## Non-Functional Requirements
 
@@ -32,8 +33,8 @@ Links each requirement in `docs/PRODUCT_REQUIREMENTS.md` to the tests that verif
 
 | Metric | Count |
 | --- | --- |
-| Total requirements | 16 |
+| Total requirements | 17 |
 | Verified | 3 |
 | In progress | 1 |
-| Not started | 12 |
-| Requirements without a verifying test (gaps) | 11 |
+| Not started | 13 |
+| Requirements without a verifying test (gaps) | 13 |
