@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern demo</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1f21; --muted: #5d6166;
+    --accent: #c77700; --ok: #2f7d4f; --line: #d9d5cc; --ground: #6f8f4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191b; --panel: #212427; --ink: #eceae6; --muted: #a3a7ab;
+            --accent: #f0a33a; --ok: #6cc28f; --line: #34383c; --ground: #50693a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .note { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--panel);
+          color: var(--muted); font-size: .92rem; margin-bottom: 20px; }
+  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  svg { width: 100%; height: auto; display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--bg); color: var(--ink); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .phone { margin-top: 14px; padding: 12px; border-radius: 8px; border: 1px solid var(--line);
+           font-family: ui-monospace, Consolas, monospace; font-size: .95rem; min-height: 3.2em; }
+  .phone b { color: var(--ok); }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  ol, ul { padding-left: 1.2em; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body data-demo-state="simulated">
+<main>
+  <h1>Lantern</h1>
+  <p class="sub">A throwable rover that checks animals on the road shoulder for a pet microchip, so the officer does not have to walk into traffic.</p>
+
+  <div class="note"><strong>Simulation.</strong> This page acts out how ChipBot is meant to work. The CAD model and drawings exist; the firmware, the phone app, and a printed robot do not yet. The chip number below is made up.</div>
+
+  <section class="stage" aria-labelledby="stage-title">
+    <h2 id="stage-title" style="margin-top:0">Try it</h2>
+    <svg viewBox="0 0 800 260" role="img" aria-label="Side view of the road shoulder with the rover and an animal">
+      <rect x="0" y="210" width="800" height="50" fill="var(--ground)"/>
+      <rect x="0" y="206" width="800" height="4" fill="#9a9a9a"/>
+      <!-- animal stand-in -->
+      <ellipse cx="160" cy="196" rx="70" ry="18" fill="#8a7a66"/>
+      <circle cx="210" cy="190" r="4" fill="#3a2" id="chip" opacity="0"/>
+      <!-- rover group -->
+      <g id="rover" transform="translate(640 0)">
+        <circle cx="0" cy="155" r="55" fill="#2b2b2b"/>
+        <circle cx="0" cy="155" r="22" fill="#5a6470"/>
+        <line x1="-18" y1="168" x2="-80" y2="200" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+        <rect id="paddle" x="-160" y="198" width="80" height="7" rx="3" fill="#d6b400"/>
+      </g>
+      <text id="status" x="400" y="34" text-anchor="middle" fill="var(--ink)" font-size="18">Rover dropped on the shoulder.</text>
+    </svg>
+    <div class="controls">
+      <button id="drive">1. Drive toward the animal</button>
+      <button id="reverse" disabled>2. Reverse onto it</button>
+      <button id="read" disabled>3. Stop motors and read</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="phone" id="phone" aria-live="polite">Officer's phone: waiting.</div>
+  </section>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>The officer throws or sets the rover down on the shoulder and drives it from a phone.</li>
+    <li>At the animal, the rover turns and backs up. The hinged paddle on its tail rides up onto the body.</li>
+    <li>The rover stops its motors and the 134.2 kHz reader listens. Pet chips only read from a few inches, which is why the coil has to touch the animal.</li>
+    <li>A chip number goes to the phone. A chipped animal is somebody's pet, and the owner can be found through a registry.</li>
+  </ol>
+
+  <h2>What exists today</h2>
+  <ul>
+    <li>A parametric OpenSCAD model of every printed part, with STL build scripts.</li>
+    <li>A drawing set and plate generated from the model.</li>
+    <li>Automated checks on the CAD.</li>
+  </ul>
+  <p class="muted">See README.md, docs/drawings/, and TODO.md in the repository.</p>
+</main>
+<script>
+  (function () {
+    var rover = document.getElementById("rover");
+    var status = document.getElementById("status");
+    var phone = document.getElementById("phone");
+    var chip = document.getElementById("chip");
+    var bDrive = document.getElementById("drive");
+    var bRev = document.getElementById("reverse");
+    var bRead = document.getElementById("read");
+    var x = 640, timer = null;
+
+    function draw() {
+      rover.setAttribute("transform", "translate(" + x + " 0)");
+    }
+    function animateTo(target, done) {
+      clearInterval(timer);
+      timer = setInterval(function () {
+        var step = target > x ? 4 : -4;
+        if (Math.abs(target - x) <= 4) { x = target; draw(); clearInterval(timer); done(); return; }
+        x += step; draw();
+      }, 16);
+    }
+    bDrive.onclick = function () {
+      bDrive.disabled = true;
+      status.textContent = "Driving along the shoulder...";
+      phone.textContent = "Officer's phone: driving.";
+      animateTo(430, function () {
+        status.textContent = "Next to the animal, tail toward it.";
+        bRev.disabled = false;
+      });
+    };
+    bRev.onclick = function () {
+      bRev.disabled = true;
+      status.textContent = "Reversing so the paddle rides up onto it...";
+      animateTo(310, function () {
+        status.textContent = "Paddle is on the shoulders.";
+        bRead.disabled = false;
+      });
+    };
+    bRead.onclick = function () {
+      bRead.disabled = true;
+      status.textContent = "Motors stopped. Reader listening...";
+      setTimeout(function () {
+        chip.setAttribute("opacity", "1");
+        status.textContent = "Chip found.";
+        phone.innerHTML = "Officer's phone: chip <b>985 112 004 512 377</b> (simulated). Look it up in a registry to find the owner.";
+      }, 900);
+    };
+    document.getElementById("reset").onclick = function () {
+      clearInterval(timer); x = 640; draw();
+      chip.setAttribute("opacity", "0");
+      status.textContent = "Rover dropped on the shoulder.";
+      phone.textContent = "Officer's phone: waiting.";
+      bDrive.disabled = false; bRev.disabled = true; bRead.disabled = true;
+    };
+  })();
+</script>
+</body>
+</html>

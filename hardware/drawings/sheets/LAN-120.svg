@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" data-drawing="LAN-120" data-model-rev="0.1.0">
+<rect width="420" height="297" fill="#ffffff"/>
+<defs>
+<pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="2" height="2" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="2" stroke="#1b1b1b" stroke-width="0.25"/>
+</pattern></defs>
+<line x1="10.00" y1="10.00" x2="410.00" y2="10.00" stroke="#1b1b1b" stroke-width="0.50"/>
+<line x1="10.00" y1="287.00" x2="410.00" y2="287.00" stroke="#1b1b1b" stroke-width="0.50"/>
+<line x1="10.00" y1="10.00" x2="10.00" y2="287.00" stroke="#1b1b1b" stroke-width="0.50"/>
+<line x1="410.00" y1="10.00" x2="410.00" y2="287.00" stroke="#1b1b1b" stroke-width="0.50"/>
+<rect x="230.0" y="245.0" width="180.0" height="42.0" fill="#fff" stroke="#1b1b1b" stroke-width="0.4"/>
+<line x1="230.00" y1="259.00" x2="410.00" y2="259.00" stroke="#1b1b1b" stroke-width="0.20"/>
+<line x1="230.00" y1="269.00" x2="410.00" y2="269.00" stroke="#1b1b1b" stroke-width="0.20"/>
+<line x1="230.00" y1="278.00" x2="410.00" y2="278.00" stroke="#1b1b1b" stroke-width="0.20"/>
+<line x1="320.00" y1="259.00" x2="320.00" y2="287.00" stroke="#1b1b1b" stroke-width="0.20"/>
+<line x1="365.00" y1="259.00" x2="365.00" y2="287.00" stroke="#1b1b1b" stroke-width="0.20"/>
+<text x="233.00" y="251.00" font-size="3.40" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">LANTERN  /  ChipBot roadside microchip rover</text>
+<text x="233.00" y="256.50" font-size="4.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">Body tube</text>
+<text x="233.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">DRAWING NO.</text>
+<text x="233.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">LAN-120</text>
+<text x="323.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">REVISION (MODEL)</text>
+<text x="323.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">0.1.0</text>
+<text x="368.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">SHEET</text>
+<text x="368.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">3 of 7</text>
+<text x="233.00" y="272.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">STATUS</text>
+<text x="233.00" y="276.50" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">PROTOTYPE, UNRELEASED</text>
+<text x="323.00" y="272.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">SCALE</text>
+<text x="323.00" y="276.50" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1:2</text>
+<text x="368.00" y="272.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">UNITS</text>
+<text x="368.00" y="276.50" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">mm</text>
+<text x="233.00" y="281.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">SOURCE</text>
+<text x="233.00" y="285.50" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">hardware/chipbot.scad</text>
+<text x="323.00" y="281.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">DATE</text>
+<text x="323.00" y="285.50" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2026-12-07</text>
+<text x="368.00" y="281.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">PROJECTION</text>
+<text x="368.00" y="285.50" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">Third angle</text>
+<g transform="translate(35.000 30.000) scale(0.5000) translate(26.000 26.000)"><path d=" M 1.70047,25.9443 L 3.39368,25.7776 L 5.07234,25.5004 L 6.72929,25.1141 L 8.35742,24.6202 L 9.94977,24.0209  L 11.4995,23.3187 L 13,22.5166 L 14.4448,21.6182 L 15.8278,20.6272 L 17.143,19.5478 L 18.3848,18.3848  L 19.5478,17.143 L 20.6272,15.8278 L 21.6182,14.4448 L 22.5166,13 L 23.3187,11.4995 L 24.0209,9.94977  L 24.6202,8.35742 L 25.1141,6.72929 L 25.5004,5.07234 L 25.7776,3.39368 L 25.9443,1.70047 L 26,-0  L 25.9443,-1.70047 L 25.7776,-3.39368 L 25.5004,-5.07234 L 25.1141,-6.72929 L 24.6202,-8.35742 L 24.0209,-9.94977  L 23.3187,-11.4995 L 22.5166,-13 L 21.6182,-14.4448 L 20.6272,-15.8278 L 19.5478,-17.143 L 18.3848,-18.3848  L 17.143,-19.5478 L 15.8278,-20.6272 L 14.4448,-21.6182 L 13,-22.5166 L 11.4995,-23.3187 L 9.94977,-24.0209  L 8.35742,-24.6202 L 6.72929,-25.1141 L 5.07234,-25.5004 L 3.39368,-25.7776 L 1.70047,-25.9443 L 0,-26  L -1.70047,-25.9443 L -3.39368,-25.7776 L -5.07234,-25.5004 L -6.72929,-25.1141 L -8.35742,-24.6202 L -9.94977,-24.0209  L -11.4995,-23.3187 L -13,-22.5166 L -14.4448,-21.6182 L -15.8278,-20.6272 L -17.143,-19.5478 L -18.3848,-18.3848  L -19.5478,-17.143 L -20.6272,-15.8278 L -21.6182,-14.4448 L -22.5166,-13 L -23.3187,-11.4995 L -24.0209,-9.94977  L -24.6202,-8.35742 L -25.1141,-6.72929 L -25.5004,-5.07234 L -25.7776,-3.39368 L -25.9443,-1.70047 L -26,-0  L -25.9443,1.70047 L -25.7776,3.39368 L -25.5004,5.07234 L -25.1141,6.72929 L -24.6202,8.35742 L -24.0209,9.94977  L -23.3187,11.4995 L -22.5166,13 L -21.6182,14.4448 L -20.6272,15.8278 L -19.5478,17.143 L -18.3848,18.3848  L -17.143,19.5478 L -15.8278,20.6272 L -14.4448,21.6182 L -13,22.5166 L -11.4995,23.3187 L -9.94977,24.0209  L -8.35742,24.6202 L -6.72929,25.1141 L -5.07234,25.5004 L -3.39368,25.7776 L -1.70047,25.9443 L 0,26  z M -1.5435,23.5495 L -3.08041,23.3981 L -4.60413,23.1465 L -6.10812,22.7958 L -7.58597,22.3475 L -9.03133,21.8035  L -10.438,21.1662 L -11.8,20.4382 L -13.1115,19.6227 L -14.3668,18.7231 L -15.5605,17.7434 L -16.6877,16.6877  L -17.7434,15.5605 L -18.7231,14.3668 L -19.6227,13.1115 L -20.4382,11.8 L -21.1662,10.438 L -21.8035,9.03133  L -22.3475,7.58597 L -22.7958,6.10812 L -23.1465,4.60413 L -23.3981,3.08041 L -23.5495,1.5435 L -23.6,-0  L -23.5495,-1.5435 L -23.3981,-3.08041 L -23.1465,-4.60413 L -22.7958,-6.10812 L -22.3475,-7.58597 L -21.8035,-9.03133  L -21.1662,-10.438 L -20.4382,-11.8 L -19.6227,-13.1115 L -18.7231,-14.3668 L -17.7434,-15.5605 L -16.6877,-16.6877  L -15.5605,-17.7434 L -14.3668,-18.7231 L -13.1115,-19.6227 L -11.8,-20.4382 L -10.438,-21.1662 L -9.03133,-21.8035  L -7.58597,-22.3475 L -6.10812,-22.7958 L -4.60413,-23.1465 L -3.08041,-23.3981 L -1.5435,-23.5495 L 0,-23.6  L 1.5435,-23.5495 L 3.08041,-23.3981 L 4.60413,-23.1465 L 6.10812,-22.7958 L 7.58597,-22.3475 L 9.03133,-21.8035  L 10.438,-21.1662 L 11.8,-20.4382 L 13.1115,-19.6227 L 14.3668,-18.7231 L 15.5605,-17.7434 L 16.6877,-16.6877  L 17.7434,-15.5605 L 18.7231,-14.3668 L 19.6227,-13.1115 L 20.4382,-11.8 L 21.1662,-10.438 L 21.8035,-9.03133  L 22.3475,-7.58597 L 22.7958,-6.10812 L 23.1465,-4.60413 L 23.3981,-3.08041 L 23.5495,-1.5435 L 23.6,-0  L 23.5495,1.5435 L 23.3981,3.08041 L 23.1465,4.60413 L 22.7958,6.10812 L 22.3475,7.58597 L 21.8035,9.03133  L 21.1662,10.438 L 20.4382,11.8 L 19.6227,13.1115 L 18.7231,14.3668 L 17.7434,15.5605 L 16.6877,16.6877  L 15.5605,17.7434 L 14.3668,18.7231 L 13.1115,19.6227 L 11.8,20.4382 L 10.438,21.1662 L 9.03133,21.8035  L 7.58597,22.3475 L 6.10812,22.7958 L 4.60413,23.1465 L 3.08041,23.3981 L 1.5435,23.5495 L 0,23.6  z " fill="none" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
+<g transform="translate(35.000 84.000) scale(0.5000) translate(26.000 130.000)"><path d=" M 26,-130 L -26,-130 L -26,-0 L 26,-0 z " fill="none" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
+<g transform="translate(91.000 84.000) scale(0.5000) translate(26.000 130.000)"><path d=" M 26,-130 L -26,-130 L -26,-0 L 26,-0 z " fill="none" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
+<g transform="translate(157.000 84.000) scale(0.5000) translate(26.000 130.000)"><path d=" M -23.6,-130 L -26,-130 L -26,-0 L -23.6,-0 z M 26,-130 L 23.6,-130 L 23.6,-0 L 26,-0 z " fill="url(#hatch)" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
+<text x="35.00" y="26.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">TOP VIEW</text>
+<text x="35.00" y="80.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">FRONT VIEW</text>
+<text x="91.00" y="80.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">RIGHT VIEW</text>
+<text x="157.00" y="80.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">SECTION A-A</text>
+<line x1="29.00" y1="43.00" x2="67.00" y2="43.00" stroke="#1b1b1b" stroke-width="0.30" stroke-dasharray="6 1.5 1 1.5"/>
+<text x="27.00" y="44.20" font-size="3.40" text-anchor="end" font-weight="bold" font-style="normal" fill="#1b1b1b">A</text>
+<text x="69.00" y="44.20" font-size="3.40" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">A</text>
+<line x1="35.00" y1="149.00" x2="35.00" y2="159.50" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="61.00" y1="149.00" x2="61.00" y2="159.50" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="35.00" y1="158.00" x2="61.00" y2="158.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<path d="M35.00 158.00 L37.60 157.20 L37.60 158.80 Z" fill="#1b1b1b"/>
+<path d="M61.00 158.00 L58.40 158.80 L58.40 157.20 Z" fill="#1b1b1b"/>
+<text x="48.00" y="157.00" font-size="3.20" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1b1b1b">52</text>
+<line x1="35.00" y1="84.00" x2="24.50" y2="84.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="35.00" y1="149.00" x2="24.50" y2="149.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="26.00" y1="84.00" x2="26.00" y2="149.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<path d="M26.00 84.00 L26.80 86.60 L25.20 86.60 Z" fill="#1b1b1b"/>
+<path d="M26.00 149.00 L25.20 146.40 L26.80 146.40 Z" fill="#1b1b1b"/>
+<text x="25.00" y="116.50" font-size="3.2" text-anchor="middle" fill="#1b1b1b" transform="rotate(-90 25.00 116.50)">130</text>
+<line x1="35.00" y1="30.00" x2="17.50" y2="30.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="35.00" y1="56.00" x2="17.50" y2="56.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="19.00" y1="30.00" x2="19.00" y2="56.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<path d="M19.00 30.00 L19.80 32.60 L18.20 32.60 Z" fill="#1b1b1b"/>
+<path d="M19.00 56.00 L18.20 53.40 L19.80 53.40 Z" fill="#1b1b1b"/>
+<text x="18.00" y="43.00" font-size="3.2" text-anchor="middle" fill="#1b1b1b" transform="rotate(-90 18.00 43.00)">52</text>
+<line x1="91.00" y1="149.00" x2="91.00" y2="159.50" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="117.00" y1="149.00" x2="117.00" y2="159.50" stroke="#1b1b1b" stroke-width="0.18"/>
+<line x1="91.00" y1="158.00" x2="117.00" y2="158.00" stroke="#1b1b1b" stroke-width="0.18"/>
+<path d="M91.00 158.00 L93.60 157.20 L93.60 158.80 Z" fill="#1b1b1b"/>
+<path d="M117.00 158.00 L114.40 158.80 L114.40 157.20 Z" fill="#1b1b1b"/>
+<text x="104.00" y="157.00" font-size="3.20" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1b1b1b">52</text>
+<text x="16.00" y="247.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">NOTES</text>
+<text x="16.00" y="251.40" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1. Material: PETG.</text>
+<text x="16.00" y="255.80" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2. Process: FDM, standing on one end.</text>
+<text x="16.00" y="260.20" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">3. Quantity per robot: 1.</text>
+<text x="16.00" y="264.60" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">4. Values are model values, not inspection limits.</text>
+<text x="16.00" y="269.00" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">   No tolerances have been measured yet.</text>
+<text x="16.00" y="273.40" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">5. Hidden lines omitted. Section A-A cuts the model's Y = 0 plane.</text>
+<text x="16.00" y="277.80" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">6. Overall sizes are measured from the projections; feature sizes</text>
+<text x="16.00" y="282.20" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">   are the model parameters in the table.</text>
+<text x="140.00" y="247.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">FEATURE PARAMETERS (from the model)</text>
+<text x="140.00" y="252.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">tube_od = 52</text>
+<text x="140.00" y="256.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">tube_wall = 2.4</text>
+<text x="140.00" y="260.80" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">tube_len = 130</text>
+</svg>

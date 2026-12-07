@@ -1,0 +1,112 @@
+# Product Requirements
+
+This document translates product intent into concrete implementation requirements. The mapping from requirement to verifying test is in `docs/REQUIREMENTS_TRACEABILITY.md`.
+
+## Requirement Levels
+
+- `MUST`: Required for the current release or MVP.
+- `SHOULD`: Important, but can be deferred if needed.
+- `COULD`: Useful future enhancement.
+- `WON'T`: Explicitly out of scope for the current release or MVP.
+
+## Requirement Identifiers
+
+- Functional requirements use the prefix `FR-`, non-functional `NFR-`.
+- Acceptance criteria carry sub-identifiers (for example, `FR-001-AC-1`).
+- IDs are stable and never reused.
+
+## Product Summary
+
+Lantern lets an animal control officer find out whether an animal on the road shoulder carries a pet microchip, without walking up to it in traffic. The officer throws or sets down a small rover, drives it to the animal, and the rover sweeps a reader coil across the body. The chip number appears on the officer's phone so the owner can be found through a registry.
+
+Target users: animal control officers and shelter staff. Current release goal (v0.1): a printable, testable hardware prototype and a bench-tested reader.
+
+## Functional Requirements
+
+### Mobility
+
+**FR-001** `MUST` drive to an animal on a road shoulder under remote control.
+
+- Acceptance criteria:
+  - `FR-001-AC-1`: the rover drives forward, reverses, and turns on grass, gravel, and asphalt at walking pace.
+  - `FR-001-AC-2`: the model's wheels are larger than the body tube so the body never drags (checked in CAD).
+
+**FR-002** `SHOULD` survive being tossed underhand about 3 m onto grass.
+
+- Acceptance criteria:
+  - `FR-002-AC-1`: after 10 tosses, no part is cracked and it still drives.
+
+**FR-003** `COULD` right itself when it lands upside down.
+
+### Chip reading
+
+**FR-004** `MUST` read an ISO 11784/11785 FDX-B 134.2 kHz microchip and report its 15-digit number.
+
+- Acceptance criteria:
+  - `FR-004-AC-1`: the reader returns the correct number for every test chip in a 10-chip set.
+
+**FR-005** `MUST` hold the reader coil flat against the animal, far from the motors.
+
+- Acceptance criteria:
+  - `FR-005-AC-1`: with the rover level, the paddle hinge sits within 10 mm of the ground and the paddle clears the wheels (checked in CAD).
+  - `FR-005-AC-2`: the paddle hinge is at least 80 mm behind the axle (placeholder floor until the bench test sets one).
+
+**FR-006** `MUST` read a chip through tissue at the paddle's working distance.
+
+- Acceptance criteria:
+  - `FR-006-AC-1`: the bench test reads a test chip through a water bag or meat with the coil in a printed paddle, motors running; the distance is recorded.
+
+**FR-007** `SHOULD` sweep the paddle across the animal automatically and stop the motors during each read.
+
+### Officer interface
+
+**FR-008** `MUST` show the chip number on the officer's phone.
+
+**FR-009** `SHOULD` show a live camera view so the officer can drive and identify the animal.
+
+**FR-010** `COULD` look the chip up through a universal registry lookup and show the result.
+
+## Non-Functional Requirements
+
+### Security and privacy
+
+**NFR-001** `MUST` keep the robot's control link private to the officer's device.
+
+- Acceptance criteria:
+  - `NFR-001-AC-1`: the rover only accepts commands from a paired device.
+
+**NFR-002** `MUST` not store owner data on the robot.
+
+### Reliability
+
+**NFR-003** `MUST` stop the motors if the control link drops for more than 1 second.
+
+### Hygiene
+
+**NFR-004** `MUST` have a cleanable paddle with no open crevices on the contact face.
+
+### Testability
+
+**NFR-005** `MUST` have automated checks that every printable part renders as a closed solid and that the drawings match the model revision.
+
+- Acceptance criteria:
+  - `NFR-005-AC-1`: `bash tests/test_cad.sh` passes in CI.
+
+### Maintainability
+
+**NFR-006** `MUST` keep all geometry in one parametric source, with drawings generated from it.
+
+## Explicit Non-Goals
+
+- `WON'T` fly (see ADR-0002).
+- `WON'T` operate in live traffic lanes.
+- `WON'T` identify species or breed automatically in v0.1.
+
+## Acceptance Criteria Summary
+
+- [ ] All `MUST` requirements have verifying tests and are marked `Verified` in `docs/REQUIREMENTS_TRACEABILITY.md`.
+- [ ] Bench test results recorded in `docs/TEST_PLAN.md`.
+
+## Traceability
+
+See `docs/REQUIREMENTS_TRACEABILITY.md`.

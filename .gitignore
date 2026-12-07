@@ -1,0 +1,22 @@
+# Generated STLs (rebuild with scripts/build_stl.sh)
+build/
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+__pycache__/
+# Secrets (firmware Wi-Fi credentials will live in an untracked file)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+*service-account*.json
+.netrc
+terraform.tfstate*
+secrets.h

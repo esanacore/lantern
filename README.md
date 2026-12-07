@@ -1,1 +1,162 @@
 # Lantern
+
+<!-- CONSTITUTION_START -->
+[![Eric's Engineering Constitution](https://img.shields.io/badge/Eric's%20Engineering%20Constitution-Adopted-blue)](https://github.com/esanacore/engineering-constitution)
+<!-- CONSTITUTION_END -->
+
+Lantern is a small throwable rover that lets an animal control officer check an animal on the side of the road for a pet microchip without walking into traffic. The officer tosses it toward the animal and drives it over. A reader coil in a hinged paddle on its tail slides across the animal's shoulders, and the chip number comes back to the officer's phone. A chipped animal is somebody's pet, and its family can be told.
+
+It is part of the Overwatch animal control work. The first robot is called ChipBot.
+
+![Lantern ChipBot side view](docs/images/assembly_side.png)
+
+## Current Capabilities
+
+- Parametric OpenSCAD model of ChipBot v0.1: wheels, body tube, end caps, tail collar, tail boom, and coil paddle (`hardware/chipbot.scad`).
+- One command builds printable STLs for every part.
+- A dimensioned drawing set and the plate are generated from the model, never drawn by hand.
+- Automated CAD checks: every part renders as a closed solid, the tail geometry keeps the paddle flat and clear of the wheel, and the drawings match the model revision.
+
+Not built yet: firmware, the phone app, the chip lookup, and any physical prototype. See `TODO.md`.
+
+## Why a rover and not a drone
+
+Pet microchips are passive 134.2 kHz ISO FDX-B tags. A reader has to be within a few inches of the chip, so something has to physically touch the animal. A ground robot does that without FAA Part 107 questions, and it can sit still while it reads. See `docs/adr/0002-ground-rover-not-drone.md`.
+
+## Quick Start
+
+**Supported platforms:** Windows 11 (PowerShell 7), Ubuntu 22.04+, and macOS 14+ for the CAD and scripts. CI runs on Ubuntu.
+
+You need [OpenSCAD](https://openscad.org) 2021.01 or newer. To regenerate the drawings you also need Python 3 and `rsvg-convert`.
+
+```bash
+git clone --recurse-submodules https://github.com/esanacore/lantern.git
+cd lantern
+```
+
+<details>
+<summary>Windows (PowerShell)</summary>
+
+```powershell
+winget install --id OpenSCAD.OpenSCAD -e
+.\scripts\build_stl.ps1
+```
+
+The drawing generator and the tests are bash and Python; run them from Git Bash or WSL.
+
+</details>
+
+<details>
+<summary>macOS (zsh)</summary>
+
+```bash
+brew install --cask openscad
+brew install librsvg bash
+bash scripts/build_stl.sh
+```
+
+</details>
+
+<details>
+<summary>Linux (bash)</summary>
+
+```bash
+sudo apt install openscad librsvg2-bin python3
+bash scripts/build_stl.sh
+```
+
+</details>
+
+STLs land in `build/stl/`. Print settings and the bill of materials are in `hardware/README.md`.
+
+## Run
+
+Open the model and pick a part from the `part` variable at the top, or render one from the command line:
+
+```bash
+openscad -o build/stl/wheel.stl -D 'part="wheel"' hardware/chipbot.scad
+```
+
+Regenerate the drawing set and the plate after any change to the model:
+
+```bash
+python3 hardware/drawings/make_drawings.py
+```
+
+## Test
+
+Same on every platform (Git Bash or WSL on Windows):
+
+```bash
+bash tests/test_cad.sh
+```
+
+## Demo
+
+Open [`demo.html`](demo.html) for a one-page walkthrough of how the robot is meant to work.
+
+## Project Structure
+
+<details>
+<summary>Full project structure</summary>
+
+```text
+lantern/
+├── hardware/
+│   ├── chipbot.scad        ← the whole robot, parametric, one file
+│   ├── README.md           ← print settings, BOM, assembly
+│   └── drawings/           ← drawing generator, sheets, PDF
+├── scripts/                ← STL build scripts (bash and PowerShell)
+├── tests/                  ← automated CAD checks
+├── docs/                   ← requirements, ADRs, architecture, drawings, sessions
+├── wiki/                   ← wiki landing page
+└── constitution/           ← Eric's Engineering Constitution (git submodule)
+```
+
+</details>
+
+```mermaid
+flowchart LR
+    Officer[Officer's phone] <-- Wi-Fi / ESP-NOW --> ESP[ESP32 on the rover]
+    ESP --> Motors[2x N20 motors]
+    ESP <-- serial --> Reader[WL-134 reader]
+    Reader --- Coil[Coil in tail paddle]
+    Coil -. a few inches .- Chip[Pet microchip]
+    Officer --> Lookup[Chip registry lookup]
+```
+
+## Drawings
+
+The plate and the full drawing set are in [`docs/drawings/`](docs/drawings/README.md).
+
+## Documentation
+
+- Setup, per platform: `docs/SETUP.md`
+- Hardware build: `hardware/README.md`
+- Roadmap: `TODO.md`
+- Changelog: `CHANGELOG.md`
+- Architecture: `docs/ARCHITECTURE.md`
+- Architecture decisions: `docs/adr/`
+- Product requirements: `docs/PRODUCT_REQUIREMENTS.md`
+- MVP backlog: `docs/MVP_BACKLOG.md`
+
+## Safety and legal notes
+
+- The rover is meant for the road shoulder, never a live lane. Each agency sets its own policy.
+- The paddle touches dead animals. It needs a cleaning and disinfection plan before field use.
+- Chip numbers link to owner records through registries. The app should only show what the officer is allowed to see.
+
+## License
+
+Apache 2.0. See `LICENSE`.
+
+## Contributing
+
+Before completing work:
+
+- Update tests.
+- Update documentation, including the per-platform instructions above for every platform the change touches.
+- Regenerate the drawings when the model changes.
+- Update TODO.md.
+- Update CHANGELOG.md for user-facing changes.
+- Review security impact.
