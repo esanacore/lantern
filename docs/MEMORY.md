@@ -15,7 +15,8 @@ This file contains durable memories, codebase learnings, user preferences, and k
   - "Avoid verbose inline comments; document code using JSDoc type definitions."
 -->
 
-- 
+- Eric avoids PLA anywhere he can and prefers engineering-grade materials (ASA, PETG, TPU, PEEK, and up). Stated 2026-12-07.
+- Everything that touches an animal or rides in the vehicle must be washable and safe with the agency's disinfectants, bleach included. Stated 2026-12-07.
 
 ## Codebase Learnings & Gotchas
 
