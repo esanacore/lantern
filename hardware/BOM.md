@@ -145,7 +145,7 @@ The assembled robot is about 249 x 202 x 109 mm (from the model). It rides in a 
 
 ## Cleaning
 
-Robot and case are cleaned with soap and water, then a dilute bleach solution (the agency's usual disinfectant dilution), then a water rinse. Bench test B-006 soaks PETG, TPU, PEEK, and the epoxy in dilute bleach for a week to confirm they hold up before any field use. The body is not yet sealed against immersion, so wipe it, do not dunk it, until the v0.3 gaskets exist.
+Robot and case are cleaned with soap and water, then a dilute bleach solution (the agency's usual disinfectant dilution), then a water rinse. Agencies use different disinfectants, so bench test B-006 soaks ASA, PETG, TPU, PEEK, the epoxy, and the case foam for a week each in dilute bleach, a quaternary ammonium product, and accelerated hydrogen peroxide before any field use. The body is not yet sealed against immersion, so wipe it, do not dunk it, until the v0.3 gaskets exist.
 
 ## Gotchas
 

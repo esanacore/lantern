@@ -105,12 +105,12 @@ Target users: animal control officers and shelter staff. Current release goal (v
 
 **NFR-004** `MUST` have a cleanable paddle with no open crevices on the contact face.
 
-**NFR-007** `MUST` use only materials that survive repeated cleaning with dilute bleach, and never PLA.
+**NFR-007** `MUST` use only materials that survive repeated cleaning with the disinfectants agencies use (dilute bleach, quaternary ammonium, accelerated hydrogen peroxide), and never PLA.
 
 - Level: `MUST`
 - Acceptance criteria:
   - `NFR-007-AC-1`: every printed part for field use is ASA or TPU (or a tougher engineering material) per the drawing set; PETG only for bench prototypes.
-  - `NFR-007-AC-2`: bench test B-006 coupons show no cracking, softening, or loss of bond after a week in dilute bleach.
+  - `NFR-007-AC-2`: bench test B-006 coupons show no cracking, softening, or loss of bond after a week in each disinfectant.
 
 ### Environment
 
