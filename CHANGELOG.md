@@ -31,6 +31,7 @@ This project follows semantic versioning.
 
 - Rendered images of ChipBot from the CAD model: a hero shot, a turntable GIF, both resting poses side by side, a labeled exploded view, and a parts gallery (`docs/images/`).
 - `scripts/render/render_images.mjs`: OpenSCAD exports the meshes, three.js renders them in headless Chromium with soft shadows, and Pillow and FFmpeg compose the captions and GIF. Test T-013 fails if the renders fall behind the model revision.
+- `demo.html` embeds its renders as data URIs (`scripts/render/inline_demo.py`), so it works when downloaded on its own; T-013 checks they are current.
 - Redesigned demo page: hero render, the real side render driving in the simulation, a phone panel, reader field animation, and light and dark themes.
 
 ### Changed

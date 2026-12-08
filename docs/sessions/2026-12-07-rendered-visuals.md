@@ -32,6 +32,10 @@ Eric asked for major improvements to the visuals and to push them to main.
 - README leads with the hero and turntable; the demo page was redesigned around the renders with a phone panel and light and dark themes, checked by screenshot in both.
 - OTS inventory gained three.js, Playwright, Node.js, Pillow, and FFmpeg.
 
+## Corrections
+
+- 2026-12-07: Eric opened demo.html downloaded on its own and the images were broken, because they were relative links to docs/images/. The renders are now embedded as data URIs by scripts/render/inline_demo.py (run by the render script), and T-013 checks they are current.
+
 ## Open Questions
 
 - Body color for the real build: orange is only a suggestion.

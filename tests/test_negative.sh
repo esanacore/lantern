@@ -28,6 +28,7 @@ fresh_copy() {
   cp -R "$ROOT/hardware/drawings" "$d/hardware/"
   cp "$ROOT/docs/drawings/plate.svg" "$d/docs/drawings/"
   cp -R "$ROOT/docs/images" "$d/docs/"
+  cp "$ROOT/demo.html" "$d/"
   echo "$d"
 }
 
@@ -140,6 +141,10 @@ expect_fail "the renders are from an older model" "$D" T-013 "revision"
 D="$(fresh_copy missing_render)"
 rm "$D/docs/images/hero.png"
 expect_fail "a listed render is missing" "$D" T-013 "hero.png"
+
+D="$(fresh_copy stale_demo)"
+printf "x" >> "$D/docs/images/hero.png"  # any change to the render makes the embedded copy stale
+expect_fail "the demo embeds an older render" "$D" T-013 "demo.html"
 
 D="$(fresh_copy t011a)"; edit "$D/$M" "screw_relief = 1.2;" "screw_relief = 0;"
 expect_fail "the wheel has no screw head relief" "$D" T-011 "screw heads"

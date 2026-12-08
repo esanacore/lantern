@@ -28,7 +28,8 @@
 #   T-012  negative cases: each check above fails on a broken copy of the
 #          repository (tests/test_negative.sh)
 #   T-013  the README and demo renders were made from the current model
-#          revision and every image they list exists
+#          revision, every image they list exists, and demo.html embeds
+#          the current renders so it works as a single downloaded file
 #
 # Needs openscad and python3 on PATH.
 
@@ -269,6 +270,11 @@ if want T-013; then
     imgs="$(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["images"]))' "$manifest" 2>/dev/null || true)"
     if [ -z "$imgs" ]; then
       fail "T-013 renders.json lists no images"
+    fi
+    if python3 "$ROOT/scripts/render/inline_demo.py" --check >/dev/null 2>&1; then
+      pass "T-013 demo.html embeds the current renders, so it works as a single file"
+    else
+      fail "T-013 demo.html images are missing or stale; run python3 scripts/render/inline_demo.py"
     fi
     for img in $imgs; do
       if [ -s "$ROOT/docs/images/$img" ]; then

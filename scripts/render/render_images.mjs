@@ -196,6 +196,9 @@ execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "16", "-i", pa
   "-loop", "0", path.join(OUT, "turntable.gif")]);
 console.log("render docs/images/turntable.gif");
 
+// The demo page must work as a single downloaded file: embed the renders
+execFileSync("python3", [path.join(HERE, "inline_demo.py")], { stdio: "inherit" });
+
 // Manifest: tests check the renders match the model revision
 const manifest = { model_rev: modelRev, generator: "scripts/render/render_images.mjs", images: [...new Set(written)].sort() };
 fs.writeFileSync(path.join(OUT, "renders.json"), JSON.stringify(manifest, null, 2) + "\n");
