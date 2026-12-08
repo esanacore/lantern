@@ -6,6 +6,7 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 
 - **Unit tests (CAD)**: every printable part renders as a closed solid; derived tail and body geometry stays in bounds; the paddle's contact faces are closed; the wheel clears the motor screws. `bash tests/test_cad.sh` (T-001 to T-003, T-009, T-011).
 - **Integration tests (docs from CAD and BOM)**: the drawing set and plate carry the current `model_rev`, every part has a sheet, BOM.md matches bom.csv, and the assembly parts list carries every bought part. Same script (T-004 to T-007, and T-010 for the part list).
+- **Render freshness**: the README and demo images carry the model revision they were rendered from, and every listed image exists (T-013).
 - **Pose tests (CAD)**: the paddle lies flat both as built and after a flip (T-008, ADR-0005). This checks the resting pose only, not whether the tail really swings over.
 - **Negative cases**: `tests/test_negative.sh` breaks a copy of the repository one way at a time (wrong revision, missing sheet, bad BOM row, lead channel through the face, and so on) and confirms the matching check fails. The full suite runs it as T-012. Any new or changed check gets a negative case here.
 - **Bench tests (manual, hardware)**: reader range and interference, listed below. Results are recorded here.

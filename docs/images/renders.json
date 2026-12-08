@@ -1,0 +1,12 @@
+{
+  "model_rev": "0.2.1",
+  "generator": "scripts/render/render_images.mjs",
+  "images": [
+    "demo_rover.png",
+    "exploded.png",
+    "hero.png",
+    "parts.png",
+    "poses.png",
+    "turntable.gif"
+  ]
+}

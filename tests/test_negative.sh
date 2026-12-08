@@ -27,6 +27,7 @@ fresh_copy() {
   cp "$ROOT/hardware/chipbot.scad" "$ROOT/hardware/bom.csv" "$ROOT/hardware/BOM.md" "$d/hardware/"
   cp -R "$ROOT/hardware/drawings" "$d/hardware/"
   cp "$ROOT/docs/drawings/plate.svg" "$d/docs/drawings/"
+  cp -R "$ROOT/docs/images" "$d/docs/"
   echo "$d"
 }
 
@@ -58,7 +59,7 @@ expect_fail() {
 # Control: an untouched copy passes, so a failure below comes from the
 # mutation and not from the copy.
 C="$(fresh_copy control)"
-if out="$(LANTERN_SKIP_NEGATIVE=1 bash "$C/tests/test_cad.sh" --only T-002,T-003,T-004,T-005,T-006,T-007,T-008,T-009,T-010,T-011 2>&1)"; then
+if out="$(LANTERN_SKIP_NEGATIVE=1 bash "$C/tests/test_cad.sh" --only T-002,T-003,T-004,T-005,T-006,T-007,T-008,T-009,T-010,T-011,T-013 2>&1)"; then
   pass "control copy passes"
 else
   fail "control copy does not pass, so the cases below prove nothing"
@@ -131,6 +132,14 @@ expect_fail "a lead channel breaks through the paddle face" "$D" T-009
 
 D="$(fresh_copy t010)"; edit "$D/scripts/build_stl.ps1" '"tail_boom", ' ''
 expect_fail "a build script drops a part" "$D" T-010 "tail_boom"
+
+D="$(fresh_copy stale_renders)"
+edit "$D/docs/images/renders.json" '"model_rev": "' '"model_rev": "stale-'
+expect_fail "the renders are from an older model" "$D" T-013 "revision"
+
+D="$(fresh_copy missing_render)"
+rm "$D/docs/images/hero.png"
+expect_fail "a listed render is missing" "$D" T-013 "hero.png"
 
 D="$(fresh_copy t011a)"; edit "$D/$M" "screw_relief = 1.2;" "screw_relief = 0;"
 expect_fail "the wheel has no screw head relief" "$D" T-011 "screw heads"

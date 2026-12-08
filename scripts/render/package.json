@@ -1,0 +1,14 @@
+{
+  "name": "lantern-render",
+  "private": true,
+  "description": "Renders the README and demo images of ChipBot from the OpenSCAD model with three.js in headless Chromium.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "render": "node render_images.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "three": "0.170.0"
+  }
+}

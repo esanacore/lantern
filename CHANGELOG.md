@@ -27,6 +27,12 @@ This project follows semantic versioning.
 - Tests T-009 (closed paddle faces), T-010 (one part list everywhere), T-011 (wheel to cap fit), and T-012, a negative suite (`tests/test_negative.sh`) that proves each check fails on a broken copy. `tests/test_cad.sh --only` runs a subset.
 - Torque check for the swing-over in ADR-0005, and risks R-12 to R-15 (resting on end, wheel hub and shaft loads, electronics fit, collar slip).
 
+### Added (visuals)
+
+- Rendered images of ChipBot from the CAD model: a hero shot, a turntable GIF, both resting poses side by side, a labeled exploded view, and a parts gallery (`docs/images/`).
+- `scripts/render/render_images.mjs`: OpenSCAD exports the meshes, three.js renders them in headless Chromium with soft shadows, and Pillow and FFmpeg compose the captions and GIF. Test T-013 fails if the renders fall behind the model revision.
+- Redesigned demo page: hero render, the real side render driving in the simulation, a phone panel, reader field animation, and light and dark themes.
+
 ### Changed
 
 - Power plan moved from a 1S LiPo with a TP4056 charger to a 2S LiPo for motors and logic plus a separate 9 V supply for the reader, because the WL-134 needs 9 V and is sensitive to switching noise.

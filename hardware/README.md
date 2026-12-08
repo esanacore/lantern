@@ -6,7 +6,7 @@ Status: concept geometry, not printed or tested yet. Expect to tune fits after t
 
 v0.2 works whichever way it lands: the tail is symmetric about the axle and the paddle reads from both faces (see `docs/adr/0005-symmetric-tail-self-righting.md`). Wheels are closed with paddle tread for mud, and every material is bleach washable. No PLA.
 
-![side view](../docs/images/assembly_side.png)
+![ChipBot rendering](../docs/images/hero.png)
 
 ## Why it looks like this
 

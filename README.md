@@ -1,5 +1,7 @@
 # Lantern
 
+<p align="center"><img src="docs/images/hero.png" alt="ChipBot rendering: two black mud-tread wheels, an orange body tube, and a dark tail boom ending in a yellow hinged coil paddle" width="760"></p>
+
 <!-- CONSTITUTION_START -->
 [![Eric's Engineering Constitution](https://img.shields.io/badge/Eric's%20Engineering%20Constitution-Adopted-blue)](https://github.com/esanacore/engineering-constitution)
 <!-- CONSTITUTION_END -->
@@ -8,11 +10,22 @@ Lantern is a small throwable rover that lets an animal control officer check an 
 
 It is part of the Overwatch animal control work. The first robot is called ChipBot.
 
-![Lantern ChipBot side view](docs/images/assembly_side.png)
+<p align="center"><img src="docs/images/turntable.gif" alt="ChipBot turning on a turntable" width="560"></p>
 
-It works whichever way it lands. Same robot after a flip: the tail has swung over the top and the paddle reads from its other face.
+It is designed to work whichever way it lands. The tail is symmetric about the axle and the coil paddle reads from both faces, so a bad throw still leaves the paddle flat on the ground:
 
-![ChipBot after landing the other way](docs/images/assembly_flipped.png)
+![ChipBot resting both ways: tail behind with the paddle flat on one face, and tail in front with the paddle flat on its other face](docs/images/poses.png)
+
+<details>
+<summary>Exploded view and the six printed parts</summary>
+
+![Exploded view of ChipBot with every part labeled](docs/images/exploded.png)
+
+![The six printed parts with their materials](docs/images/parts.png)
+
+</details>
+
+Every image here is rendered from the CAD model by `scripts/render/render_images.mjs`, so it always shows the current design. The orange is a suggestion: a high-visibility color makes the robot easy to spot on a road shoulder.
 
 ## Current Capabilities
 
@@ -87,6 +100,12 @@ Regenerate the drawing set and the plate after any change to the model:
 
 ```bash
 python3 hardware/drawings/make_drawings.py
+```
+
+Regenerate the README and demo renders (needs Node 18+, Python with Pillow, and ffmpeg; first run `npm install` in `scripts/render`):
+
+```bash
+node scripts/render/render_images.mjs
 ```
 
 ## Test

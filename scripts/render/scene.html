@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Render scene for scripts/render/render_images.mjs. Served from a local
+     http server; never opened by people. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  #stage { position: relative; }
+  canvas { display: block; }
+  .label {
+    position: absolute; transform: translate(-50%, -50%);
+    font: 600 15px/1.2 "DejaVu Sans", Arial, sans-serif; color: #1d1f21;
+    background: rgba(255,255,255,0.92); border: 1.5px solid #1d1f21; border-radius: 999px;
+    padding: 4px 10px; white-space: nowrap;
+  }
+  .leader { position: absolute; height: 1.5px; background: #1d1f21; transform-origin: 0 50%; }
+  .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #1d1f21; transform: translate(-50%, -50%); }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from "three";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const loader = new STLLoader();
+const cache = new Map();
+
+async function loadGeometry(url) {
+  if (!cache.has(url)) {
+    const g = await loader.loadAsync(url);
+    g.computeVertexNormals();
+    cache.set(url, g);
+  }
+  return cache.get(url);
+}
+
+// cfg: { width, height, meshes: [{url, color, roughness, metalness, id}],
+//        camera: {position:[x,y,z], target:[x,y,z], fov, ortho, zoom},
+//        background: null | "#rrggbb", ground: bool, labels: [{id, text, offset:[dx,dy]}] }
+// Coordinates are the model's (Z up, mm).
+window.renderShot = async (cfg) => {
+  const stage = document.getElementById("stage");
+  stage.innerHTML = "";
+  stage.style.width = cfg.width + "px";
+  stage.style.height = cfg.height + "px";
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(cfg.pixelRatio || 2);
+  renderer.setSize(cfg.width, cfg.height);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = cfg.background ? new THREE.Color(cfg.background) : null;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.35;
+
+  // Model frame is Z up; three.js is Y up.
+  const model = new THREE.Group();
+  model.rotation.x = -Math.PI / 2;
+  scene.add(model);
+
+  const objects = {};
+  for (const m of cfg.meshes) {
+    const geo = await loadGeometry(m.url);
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(m.color),
+      roughness: m.roughness ?? 0.55,
+      metalness: m.metalness ?? 0.0,
+      clearcoat: m.clearcoat ?? 0.15,
+      clearcoatRoughness: 0.6,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    model.add(mesh);
+    if (m.id !== undefined) objects[m.id] = mesh;
+  }
+
+  // Fit bounds
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+
+  // Lights: soft key from above, fill, rim
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 0.35));
+  const key = new THREE.DirectionalLight(0xfff6ea, 2.6);
+  const kd = Math.max(size.x, size.y, size.z) * 2;
+  key.position.set(center.x + kd * 0.35, center.y + kd, center.z + kd * 0.55);
+  key.target.position.copy(center);
+  key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096);
+  key.shadow.radius = 6;
+  key.shadow.blurSamples = 16;
+  const sc = key.shadow.camera;
+  sc.left = sc.bottom = -kd; sc.right = sc.top = kd; sc.near = 1; sc.far = kd * 4;
+  key.shadow.bias = -0.0004;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0xdfe8ff, 0.9);
+  rim.position.set(center.x - kd, center.y + kd * 0.4, center.z - kd * 0.6);
+  scene.add(rim);
+
+  if (cfg.ground) {
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(4000, 4000),
+      new THREE.ShadowMaterial({ opacity: cfg.groundShadowOpacity ?? 0.28 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = box.min.y - 0.05;
+    ground.receiveShadow = true;
+    scene.add(ground);
+  }
+
+  // Camera (model coordinates converted to three.js: x, z, -y)
+  const toThree = (p) => new THREE.Vector3(p[0], p[2], -p[1]);
+  const target = cfg.camera.target ? toThree(cfg.camera.target) : center.clone();
+  let camera;
+  const aspect = cfg.width / cfg.height;
+  if (cfg.camera.ortho) {
+    const half = cfg.camera.halfHeight;
+    camera = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 1, 10000);
+  } else {
+    camera = new THREE.PerspectiveCamera(cfg.camera.fov ?? 30, aspect, 1, 20000);
+  }
+  camera.position.copy(toThree(cfg.camera.position));
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+
+  renderer.render(scene, camera);
+
+  // Labels: leader from the part's centre to an offset pill
+  for (const l of cfg.labels || []) {
+    const obj = objects[l.id];
+    if (!obj) continue;
+    const b = new THREE.Box3().setFromObject(obj);
+    const c = b.getCenter(new THREE.Vector3()).project(camera);
+    const x = (c.x + 1) / 2 * cfg.width, y = (1 - c.y) / 2 * cfg.height;
+    const lx = x + l.offset[0], ly = y + l.offset[1];
+    const len = Math.hypot(lx - x, ly - y), ang = Math.atan2(ly - y, lx - x);
+    const leader = document.createElement("div");
+    leader.className = "leader";
+    Object.assign(leader.style, { left: x + "px", top: y + "px", width: len + "px", transform: `rotate(${ang}rad)` });
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    Object.assign(dot.style, { left: x + "px", top: y + "px" });
+    const pill = document.createElement("div");
+    pill.className = "label";
+    pill.textContent = l.text;
+    Object.assign(pill.style, { left: lx + "px", top: ly + "px" });
+    stage.append(leader, dot, pill);
+  }
+  pmrem.dispose();
+  return true;
+};
+window.sceneReady = true;
+</script>
+</body>
+</html>

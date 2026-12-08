@@ -7,6 +7,7 @@
 | `openscad -o out.stl -D 'part="wheel"' hardware/chipbot.scad` | Build one part (`wheel`, `body_tube`, `end_cap`, `tail_collar`, `tail_boom`, `paddle_half`, `assembly`, `assembly_flipped`, `exploded`) |
 | `python3 hardware/drawings/make_drawings.py` | Regenerate the drawing sheets, PDF, and plate from the model |
 | `python3 hardware/drawings/make_drawings.py --no-pdf` | Same, without rsvg-convert |
+| `node scripts/render/render_images.mjs` | Render the README and demo images from the model (run `npm install` in `scripts/render` first; needs Pillow and ffmpeg) |
 | `bash tests/test_cad.sh` | Run the full suite: CAD checks, then the negative cases |
 | `bash tests/test_cad.sh --only T-004,T-006` | Run a subset |
 | `bash tests/test_negative.sh` | Run only the negative cases |

@@ -20,3 +20,5 @@ credentials.json
 .netrc
 terraform.tfstate*
 secrets.h
+# Render tooling dependencies (npm install in scripts/render)
+node_modules/

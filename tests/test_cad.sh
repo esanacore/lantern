@@ -27,6 +27,8 @@
 #          reaches far enough into the hub
 #   T-012  negative cases: each check above fails on a broken copy of the
 #          repository (tests/test_negative.sh)
+#   T-013  the README and demo renders were made from the current model
+#          revision and every image they list exists
 #
 # Needs openscad and python3 on PATH.
 
@@ -248,6 +250,33 @@ if want T-011; then
     pass "T-011 motor shaft reaches $engage mm into the hub (floor 4.5 mm)"
   else
     fail "T-011 motor shaft reaches only $engage mm into the hub (floor 4.5 mm)"
+  fi
+fi
+
+# T-013: renders match the model. render_images.mjs stamps model_rev into
+# docs/images/renders.json; a geometry change without a re-render fails here.
+if want T-013; then
+  manifest="$ROOT/docs/images/renders.json"
+  if [ ! -s "$manifest" ]; then
+    fail "T-013 docs/images/renders.json is missing; run node scripts/render/render_images.mjs"
+  else
+    rrev="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["model_rev"])' "$manifest" 2>/dev/null || true)"
+    if [ -n "$rev" ] && [ "$rrev" = "$rev" ]; then
+      pass "T-013 renders are at model revision $rev"
+    else
+      fail "T-013 renders are at model revision '${rrev}' but the model is '${rev}'; run node scripts/render/render_images.mjs"
+    fi
+    imgs="$(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["images"]))' "$manifest" 2>/dev/null || true)"
+    if [ -z "$imgs" ]; then
+      fail "T-013 renders.json lists no images"
+    fi
+    for img in $imgs; do
+      if [ -s "$ROOT/docs/images/$img" ]; then
+        pass "T-013 docs/images/$img exists"
+      else
+        fail "T-013 docs/images/$img is listed but missing"
+      fi
+    done
   fi
 fi
 

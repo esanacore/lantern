@@ -28,7 +28,7 @@ Links each requirement in `docs/PRODUCT_REQUIREMENTS.md` to the tests that verif
 | NFR-003 | MUST | Motor stop on link loss | n/a | FW-006 | Not Started |
 | NFR-004 | MUST | Cleanable paddle | NFR-004-AC-1 lead channels leave through the edge; NFR-004-AC-2 printed paddle inspection | T-009 (AC-1); I-002 (AC-2) | In Progress |
 | NFR-005 | MUST | CAD renders and drawings match the model | NFR-005-AC-1 test suite passes | T-001, T-004, T-005, T-010, T-012 | Verified |
-| NFR-006 | MUST | Single parametric geometry source | n/a | T-004 (drawings regenerate from it) | Verified |
+| NFR-006 | MUST | Single parametric geometry source | n/a | T-004 (drawings regenerate from it), T-013 (renders regenerate from it) | Verified |
 | NFR-007 | MUST | Bleach-safe materials, no PLA | NFR-007-AC-1 materials on drawings; NFR-007-AC-2 soak test | I-003 (AC-1); B-006 (AC-2) | In Progress |
 | NFR-008 | MUST | Works on wet mud | NFR-008-AC-1 mud drive | B-007 | Not Started |
 

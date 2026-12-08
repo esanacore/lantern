@@ -7,82 +7,153 @@
 <style>
   :root {
     --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1f21; --muted: #5d6166;
-    --accent: #c77700; --ok: #2f7d4f; --line: #d9d5cc; --ground: #6f8f4e;
+    --accent: #e8620f; --ok: #2f7d4f; --line: #e2ddd2; --paper: #f4f2ee;
+    --sky1: #dfeaf2; --sky2: #f4f2ee; --grass: #7f9a5a; --grass2: #6c8749;
+    --asphalt: #4a4d52; --gravel: #a49f94; --field: rgba(242, 194, 48, .55);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17191b; --panel: #212427; --ink: #eceae6; --muted: #a3a7ab;
-            --accent: #f0a33a; --ok: #6cc28f; --line: #34383c; --ground: #50693a; }
+    :root { --bg: #141618; --panel: #1d2023; --ink: #eceae6; --muted: #a3a7ab;
+            --accent: #ff8a3d; --ok: #6cc28f; --line: #2d3135;
+            --sky1: #1b2630; --sky2: #20262b; --grass: #4c6236; --grass2: #41552e;
+            --asphalt: #2c2f33; --gravel: #6e6a62; --shadow: 0 1px 2px rgba(0,0,0,.4); }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 1.7rem; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 20px; }
-  .note { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--panel);
-          color: var(--muted); font-size: .92rem; margin-bottom: 20px; }
-  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  svg { width: 100%; height: auto; display: block; }
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 16px 56px; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; font-size: .78rem; text-transform: uppercase; margin: 0; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 6px 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 46em; font-size: 1.05rem; }
+  .hero { border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow); }
+  .hero img, .card img { display: block; width: 100%; height: auto; }
+  .note { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--panel); border-radius: 0 8px 8px 0;
+          color: var(--muted); font-size: .93rem; margin: 20px 0; box-shadow: var(--shadow); }
+  h2 { font-size: 1.25rem; margin: 36px 0 10px; }
+  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+  .stage-grid { display: grid; grid-template-columns: 1fr 220px; gap: 16px; align-items: start; }
+  @media (max-width: 720px) { .stage-grid { grid-template-columns: 1fr; } }
+  svg.scene { width: 100%; height: auto; display: block; border-radius: 10px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
-           background: var(--bg); color: var(--ink); cursor: pointer; }
+  button { font: inherit; font-weight: 600; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--line);
+           background: var(--bg); color: var(--ink); cursor: pointer; transition: border-color .15s, transform .05s; }
   button:hover:not(:disabled) { border-color: var(--accent); }
-  button:disabled { opacity: .45; cursor: default; }
-  .phone { margin-top: 14px; padding: 12px; border-radius: 8px; border: 1px solid var(--line);
-           font-family: ui-monospace, Consolas, monospace; font-size: .95rem; min-height: 3.2em; }
-  .phone b { color: var(--ok); }
-  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
-  ol, ul { padding-left: 1.2em; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button.primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  .phone { border: 2px solid var(--line); border-radius: 26px; padding: 16px 14px 18px; background: var(--bg); min-height: 300px; position: relative; }
+  .phone::before { content: ""; display: block; width: 56px; height: 6px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+  .phone .app { font-weight: 700; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .phone .state { font-size: 1.05rem; margin: 10px 0; }
+  .phone .chipno { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; font-weight: 700; color: var(--ok);
+                   background: var(--panel); border-radius: 8px; padding: 8px; text-align: center; letter-spacing: .04em; }
+  .phone .hint { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 10px; }
+  .steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 52px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 14px; top: 11px; width: 26px; height: 26px; border-radius: 50%;
+                      background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+  .gallery { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .card { background: var(--paper); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .card figcaption { background: var(--panel); padding: 10px 14px; font-size: .92rem; color: var(--muted); }
+  figure { margin: 0; }
   .muted { color: var(--muted); }
+  @keyframes pulse { from { r: 6; opacity: .9; } to { r: 34; opacity: 0; } }
+  .ring { fill: none; stroke: var(--ok); stroke-width: 2; animation: pulse 1.4s ease-out infinite; }
+  @keyframes field { 0% { opacity: .15; } 50% { opacity: .7; } 100% { opacity: .15; } }
+  .field { fill: none; stroke: #f2c230; stroke-width: 2; animation: field 1.1s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .ring, .field { animation: none; } }
 </style>
 </head>
 <body data-demo-state="simulated">
 <main>
-  <h1>Lantern</h1>
-  <p class="sub">A throwable rover that checks animals on the road shoulder for a pet microchip, so the officer does not have to walk into traffic.</p>
+  <p class="eyebrow">Lantern / ChipBot v0.2</p>
+  <h1>Is it somebody's pet?</h1>
+  <p class="sub">A small throwable rover that checks animals on the road shoulder for a pet microchip, so the officer does not have to walk into traffic to find out.</p>
 
-  <div class="note"><strong>Simulation.</strong> This page acts out how ChipBot is meant to work. The CAD model and drawings exist; the firmware, the phone app, and a printed robot do not yet. The chip number below is made up.</div>
+  <div class="hero"><img src="docs/images/hero.png" alt="Rendering of ChipBot: two black mud-tread wheels, an orange body tube, and a dark tail boom ending in a yellow hinged coil paddle"></div>
 
+  <div class="note"><strong>Simulation.</strong> This page acts out how ChipBot is meant to work. The CAD model, renders, and drawings exist; the firmware, the phone app, and a printed robot do not yet. The chip number below is made up.</div>
+
+  <h2 id="stage-title">Try it</h2>
   <section class="stage" aria-labelledby="stage-title">
-    <h2 id="stage-title" style="margin-top:0">Try it</h2>
-    <svg viewBox="0 0 800 260" role="img" aria-label="Side view of the road shoulder with the rover and an animal">
-      <rect x="0" y="210" width="800" height="50" fill="var(--ground)"/>
-      <rect x="0" y="206" width="800" height="4" fill="#9a9a9a"/>
-      <!-- animal stand-in -->
-      <ellipse cx="160" cy="196" rx="70" ry="18" fill="#8a7a66"/>
-      <circle cx="210" cy="190" r="4" fill="#3a2" id="chip" opacity="0"/>
-      <!-- rover group -->
-      <g id="rover" transform="translate(640 0)">
-        <circle cx="0" cy="155" r="55" fill="#2b2b2b"/>
-        <circle cx="0" cy="155" r="22" fill="#5a6470"/>
-        <line x1="-18" y1="168" x2="-80" y2="200" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
-        <rect id="paddle" x="-160" y="198" width="80" height="7" rx="3" fill="#d6b400"/>
-      </g>
-      <text id="status" x="400" y="34" text-anchor="middle" fill="var(--ink)" font-size="18">Rover dropped on the shoulder.</text>
-    </svg>
-    <div class="controls">
-      <button id="drive">1. Drive toward the animal</button>
-      <button id="reverse" disabled>2. Reverse onto it</button>
-      <button id="read" disabled>3. Stop motors and read</button>
-      <button id="reset">Reset</button>
+    <div class="stage-grid">
+      <div>
+        <svg class="scene" viewBox="0 0 800 300" role="img" aria-label="Side view of a road shoulder with the rover and an animal">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/>
+            </linearGradient>
+            <pattern id="grass" width="12" height="10" patternUnits="userSpaceOnUse">
+              <rect width="12" height="10" fill="var(--grass)"/>
+              <path d="M2 10 L3 4 M7 10 L8 3 M10 10 L11 6" stroke="var(--grass2)" stroke-width="1.4"/>
+            </pattern>
+            <pattern id="gravel" width="10" height="8" patternUnits="userSpaceOnUse">
+              <rect width="10" height="8" fill="var(--gravel)"/>
+              <circle cx="2" cy="3" r="1" fill="rgba(0,0,0,.15)"/><circle cx="7" cy="6" r="1.2" fill="rgba(255,255,255,.18)"/>
+            </pattern>
+            <radialGradient id="soft" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="rgba(0,0,0,.28)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="300" fill="url(#sky)"/>
+          <!-- far grass, shoulder, road -->
+          <rect x="0" y="150" width="800" height="56" fill="url(#grass)" opacity=".85"/>
+          <rect x="0" y="206" width="800" height="40" fill="url(#gravel)"/>
+          <rect x="0" y="246" width="800" height="54" fill="var(--asphalt)"/>
+          <rect x="0" y="252" width="800" height="5" fill="#f3f1ea"/>
+          <g fill="#e9c547"><rect x="40" y="284" width="70" height="5"/><rect x="200" y="284" width="70" height="5"/><rect x="360" y="284" width="70" height="5"/><rect x="520" y="284" width="70" height="5"/><rect x="680" y="284" width="70" height="5"/></g>
+          <!-- animal stand-in, lying on its side -->
+          <ellipse cx="170" cy="210" rx="80" ry="7" fill="url(#soft)"/>
+          <path d="M95 206 C95 186 125 178 165 180 C205 182 235 186 245 196 C252 200 252 206 245 206 Z" fill="#8a7462"/>
+          <path d="M238 196 C250 190 262 192 266 199 C268 204 262 206 255 206 L242 206 Z" fill="#7a6555"/>
+          <path d="M98 200 C86 198 80 202 78 206 L96 206 Z" fill="#7a6555"/>
+          <g id="chipmark" opacity="0"><circle cx="205" cy="190" r="4" fill="var(--ok)"/><circle class="ring" cx="205" cy="190" r="6"/></g>
+          <!-- rover: the real side render from the CAD model -->
+          <g id="rover" transform="translate(660 0)">
+            <ellipse cx="-50" cy="207" rx="140" ry="6" fill="url(#soft)"/>
+            <g id="fieldlines" opacity="0">
+              <path class="field" d="M-170 196 Q-120 170 -70 196"/><path class="field" d="M-180 196 Q-120 155 -60 196" style="animation-delay:.25s"/>
+            </g>
+            <image href="docs/images/demo_rover.png" x="-208.5" y="81" width="327" height="140"/>
+          </g>
+          <text id="status" x="400" y="40" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="600">Rover dropped on the shoulder.</text>
+        </svg>
+        <div class="controls">
+          <button id="drive" class="primary">1. Drive toward the animal</button>
+          <button id="reverse" disabled>2. Reverse onto it</button>
+          <button id="read" disabled>3. Stop motors and read</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="app">Lantern</div>
+        <div class="state" id="phonestate">Connected. Waiting.</div>
+        <div id="phonechip"></div>
+        <div class="hint" id="phonehint">Drive with the buttons. The robot reads only when it is stopped.</div>
+      </div>
     </div>
-    <div class="phone" id="phone" aria-live="polite">Officer's phone: waiting.</div>
   </section>
 
   <h2>How it works</h2>
-  <ol>
+  <ol class="steps">
     <li>The officer throws or sets the rover down on the shoulder and drives it from a phone.</li>
-    <li>At the animal, the rover turns and backs up. The hinged paddle on its tail rides up onto the body.</li>
+    <li>At the animal, the rover backs up. The hinged paddle on its tail rides up onto the body.</li>
     <li>The rover stops its motors and the 134.2 kHz reader listens. Pet chips only read from a few inches, which is why the coil has to touch the animal.</li>
     <li>A chip number goes to the phone. A chipped animal is somebody's pet, and the owner can be found through a registry.</li>
     <li>If nothing reads, the phone says "no ISO chip found". That is not proof there is no chip: some pets carry chips this reader cannot see.</li>
   </ol>
 
+  <h2>It lands either way</h2>
+  <div class="gallery">
+    <figure class="card"><img src="docs/images/poses.png" alt="Side views of the robot resting with the tail behind and with the tail in front; the paddle lies flat both times"><figcaption>The tail is symmetric about the axle and the paddle reads from both faces, so a bad throw still ends with the paddle flat on the ground. Checked in CAD; the toss test will confirm it.</figcaption></figure>
+    <figure class="card"><img src="docs/images/exploded.png" alt="Exploded view of ChipBot with each part labeled"><figcaption>Six printed parts: ASA body parts, TPU wheels, and a coil paddle printed as two identical halves.</figcaption></figure>
+  </div>
+
   <h2>What exists today</h2>
   <ul>
     <li>A parametric OpenSCAD model of every printed part, with STL build scripts.</li>
-    <li>A drawing set and plate generated from the model.</li>
-    <li>Automated checks on the CAD.</li>
+    <li>Renders, a drawing set, and a plate, all generated from the model.</li>
+    <li>Automated checks on the CAD, the drawings, the renders, and the bill of materials.</li>
   </ul>
   <p class="muted">See README.md, docs/drawings/, and TODO.md in the repository.</p>
 </main>
@@ -90,56 +161,71 @@
   (function () {
     var rover = document.getElementById("rover");
     var status = document.getElementById("status");
-    var phone = document.getElementById("phone");
-    var chip = document.getElementById("chip");
+    var chip = document.getElementById("chipmark");
+    var field = document.getElementById("fieldlines");
+    var pState = document.getElementById("phonestate");
+    var pChip = document.getElementById("phonechip");
+    var pHint = document.getElementById("phonehint");
     var bDrive = document.getElementById("drive");
     var bRev = document.getElementById("reverse");
     var bRead = document.getElementById("read");
-    var x = 640, timer = null;
+    var x = 660, timer = null;
 
-    function draw() {
-      rover.setAttribute("transform", "translate(" + x + " 0)");
+    function draw() { rover.setAttribute("transform", "translate(" + x + " 0)"); }
+    function focus(btn) {
+      [bDrive, bRev, bRead].forEach(function (b) { b.classList.remove("primary"); });
+      if (btn) btn.classList.add("primary");
     }
     function animateTo(target, done) {
       clearInterval(timer);
       timer = setInterval(function () {
-        var step = target > x ? 4 : -4;
-        if (Math.abs(target - x) <= 4) { x = target; draw(); clearInterval(timer); done(); return; }
+        var step = target > x ? 3 : -3;
+        if (Math.abs(target - x) <= 3) { x = target; draw(); clearInterval(timer); done(); return; }
         x += step; draw();
       }, 16);
     }
     bDrive.onclick = function () {
-      bDrive.disabled = true;
+      bDrive.disabled = true; focus(null);
       status.textContent = "Driving along the shoulder...";
-      phone.textContent = "Officer's phone: driving.";
-      animateTo(430, function () {
+      pState.textContent = "Driving.";
+      animateTo(470, function () {
         status.textContent = "Next to the animal, tail toward it.";
-        bRev.disabled = false;
+        pState.textContent = "Stopped near the animal.";
+        bRev.disabled = false; focus(bRev);
       });
     };
     bRev.onclick = function () {
-      bRev.disabled = true;
+      bRev.disabled = true; focus(null);
       status.textContent = "Reversing so the paddle rides up onto it...";
-      animateTo(310, function () {
+      pState.textContent = "Reversing.";
+      animateTo(360, function () {
         status.textContent = "Paddle is on the shoulders.";
-        bRead.disabled = false;
+        pState.textContent = "Paddle in place.";
+        bRead.disabled = false; focus(bRead);
       });
     };
     bRead.onclick = function () {
-      bRead.disabled = true;
+      bRead.disabled = true; focus(null);
       status.textContent = "Motors stopped. Reader listening...";
+      pState.textContent = "Motors off. Listening for a chip...";
+      field.setAttribute("opacity", "1");
       setTimeout(function () {
+        field.setAttribute("opacity", "0");
         chip.setAttribute("opacity", "1");
         status.textContent = "Chip found.";
-        phone.innerHTML = "Officer's phone: chip <b>985 112 004 512 377</b> (simulated). Look it up in a registry to find the owner.";
-      }, 900);
+        pState.textContent = "ISO chip read.";
+        pChip.innerHTML = '<div class="chipno">985 112 004 512 377</div>';
+        pHint.textContent = "Simulated number. Look it up in a registry to find the owner.";
+      }, 1400);
     };
     document.getElementById("reset").onclick = function () {
-      clearInterval(timer); x = 640; draw();
-      chip.setAttribute("opacity", "0");
+      clearInterval(timer); x = 660; draw();
+      chip.setAttribute("opacity", "0"); field.setAttribute("opacity", "0");
       status.textContent = "Rover dropped on the shoulder.";
-      phone.textContent = "Officer's phone: waiting.";
-      bDrive.disabled = false; bRev.disabled = true; bRead.disabled = true;
+      pState.textContent = "Connected. Waiting.";
+      pChip.innerHTML = "";
+      pHint.textContent = "Drive with the buttons. The robot reads only when it is stopped.";
+      bDrive.disabled = false; bRev.disabled = true; bRead.disabled = true; focus(bDrive);
     };
   })();
 </script>
