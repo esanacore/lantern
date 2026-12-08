@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" data-drawing="LAN-110" data-model-rev="0.2.0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" data-drawing="LAN-110" data-model-rev="0.2.1">
+<!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->
 <rect width="420" height="297" fill="#ffffff"/>
 <defs>
 <pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -19,7 +20,7 @@
 <text x="233.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">DRAWING NO.</text>
 <text x="233.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">LAN-110</text>
 <text x="323.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">REVISION (MODEL)</text>
-<text x="323.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">0.2.0</text>
+<text x="323.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">0.2.1</text>
 <text x="368.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">SHEET</text>
 <text x="368.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2 of 7</text>
 <text x="233.00" y="272.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">STATUS</text>
@@ -37,7 +38,7 @@
 <g transform="translate(35.000 30.000) scale(0.5000) translate(55.000 54.289)"><path d=" M 15.1634,52.9535 L 13.8024,46.9905 L 15.7505,46.3996 L 18.7515,45.2701 L 21.6721,43.9468 L 24.5,42.4352  L 27.2229,40.742 L 28.1333,40.0897 L 31.9464,44.8712 L 36.6374,41.1302 L 32.8279,36.3532 L 34.6482,34.6482  L 36.8401,32.3079 L 38.8743,29.8293 L 40.742,27.2229 L 42.4352,24.5 L 42.7475,23.9158 L 48.2516,26.5665  L 50.8549,21.1607 L 45.3594,18.5142 L 46.3996,15.7505 L 47.3304,12.6821 L 48.0585,9.55942 L 48.5808,6.39578  L 48.8951,3.20474 L 48.9018,3 L 55,3 L 55,-3 L 48.9018,-3 L 48.8951,-3.20474  L 48.5808,-6.39578 L 48.0585,-9.55942 L 47.3304,-12.6821 L 46.3996,-15.7505 L 45.3594,-18.5142 L 50.8549,-21.1607  L 48.2516,-26.5665 L 42.7475,-23.9158 L 42.4352,-24.5 L 40.742,-27.2229 L 38.8743,-29.8293 L 36.8401,-32.3079  L 34.6482,-34.6482 L 32.8279,-36.3532 L 36.6374,-41.1302 L 31.9464,-44.8712 L 28.1333,-40.0897 L 27.2229,-40.742  L 24.5,-42.4352 L 21.6721,-43.9468 L 18.7515,-45.2701 L 15.7505,-46.3996 L 13.8024,-46.9905 L 15.1634,-52.9535  L 9.31386,-54.2886 L 7.95244,-48.3238 L 6.39578,-48.5808 L 3.20474,-48.8951 L 0,-49 L -3.20474,-48.8951  L -6.39578,-48.5808 L -7.95244,-48.3238 L -9.31386,-54.2886 L -15.1634,-52.9535 L -13.8024,-46.9905 L -15.7505,-46.3996  L -18.7515,-45.2701 L -21.6721,-43.9468 L -24.5,-42.4352 L -27.2229,-40.742 L -28.1333,-40.0897 L -31.9464,-44.8712  L -36.6374,-41.1302 L -32.8279,-36.3532 L -34.6482,-34.6482 L -36.8401,-32.3079 L -38.8743,-29.8293 L -40.742,-27.2229  L -42.4352,-24.5 L -42.7475,-23.9158 L -48.2516,-26.5665 L -50.8549,-21.1607 L -45.3594,-18.5142 L -46.3996,-15.7505  L -47.3304,-12.6821 L -48.0585,-9.55942 L -48.5808,-6.39578 L -48.8951,-3.20474 L -48.9018,-3 L -55,-3  L -55,3 L -48.9018,3 L -48.8951,3.20474 L -48.5808,6.39578 L -48.0585,9.55942 L -47.3304,12.6821  L -46.3996,15.7505 L -45.3594,18.5142 L -50.8549,21.1607 L -48.2516,26.5665 L -42.7475,23.9158 L -42.4352,24.5  L -40.742,27.2229 L -38.8743,29.8293 L -36.8401,32.3079 L -34.6482,34.6482 L -32.8279,36.3532 L -36.6374,41.1302  L -31.9464,44.8712 L -28.1333,40.0897 L -27.2229,40.742 L -24.5,42.4352 L -21.6721,43.9468 L -18.7515,45.2701  L -15.7505,46.3996 L -13.8024,46.9905 L -15.1634,52.9535 L -9.31386,54.2886 L -7.95244,48.3238 L -6.39578,48.5808  L -3.20474,48.8951 L 0,49 L 3.20474,48.8951 L 6.39578,48.5808 L 7.95244,48.3238 L 9.31386,54.2886  z " fill="none" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
 <g transform="translate(35.000 112.289) scale(0.5000) translate(55.000 32.000)"><path d=" M 49,-2 L 55,-2 L 55,-30 L 49,-30 L 47,-32 L -47,-32  L -49,-30 L -55,-30 L -55,-2 L -49,-2 L -47,-0 L 47,-0  z " fill="none" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
 <g transform="translate(120.000 112.289) scale(0.5000) translate(54.289 32.000)"><path d=" M 49,-2 L 54.2886,-2 L 54.2886,-30 L 49,-30 L 47,-32 L -47,-32  L -49,-30 L -54.2886,-30 L -54.2886,-1.99998 L -49,-1.99998 L -47,-0 L 47,-0  z " fill="none" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
-<g transform="translate(214.289 112.289) scale(0.5000) translate(55.000 32.000)"><path d=" M -1.5,-7 L 1.5,-7 L 1.5,-0 L 47,-0 L 49,-2 L 55,-2  L 55,-30 L 49,-30 L 47,-32 L -47,-32 L -49,-30 L -55,-30  L -55,-2 L -49,-2 L -47,-0 L -1.5,-0 z " fill="url(#hatch)" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
+<g transform="translate(214.289 112.289) scale(0.5000) translate(55.000 32.000)"><path d=" M -7.59999,-1.2 L -1.5,-1.2 L -1.5,-7 L 1.5,-7 L 1.5,-1.2 L 7.59999,-1.2  L 7.59999,-0 L 47,-0 L 49,-2 L 55,-2 L 55,-30 L 49,-30  L 47,-32 L -47,-32 L -49,-30 L -55,-30 L -55,-2 L -49,-2  L -47,-0 L -7.59999,-0 z " fill="url(#hatch)" fill-rule="evenodd" stroke="#1b1b1b" stroke-width="0.700" stroke-linejoin="round"/></g>
 <text x="35.00" y="26.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">TOP VIEW</text>
 <text x="35.00" y="108.29" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">FRONT VIEW</text>
 <text x="120.00" y="108.29" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">RIGHT VIEW</text>
@@ -71,7 +72,7 @@
 <text x="147.14" y="136.29" font-size="3.20" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1b1b1b">108.6</text>
 <text x="16.00" y="247.00" font-size="3.00" text-anchor="start" font-weight="bold" font-style="normal" fill="#1b1b1b">NOTES</text>
 <text x="16.00" y="251.40" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">1. Material: TPU 95A.</text>
-<text x="16.00" y="255.80" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2. Process: FDM, inner face (hub side) on the bed, 3 walls, 10 to 15% gyroid.</text>
+<text x="16.00" y="255.80" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">2. Process: FDM, hub face up, 3 walls, 10 to 15% gyroid; support the lug ends.</text>
 <text x="16.00" y="260.20" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">3. Quantity per robot: 2.</text>
 <text x="16.00" y="264.60" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">4. Values are model values, not inspection limits.</text>
 <text x="16.00" y="269.00" font-size="3.00" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">   No tolerances have been measured yet.</text>
@@ -85,7 +86,8 @@
 <text x="140.00" y="265.20" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">lug_h = 6</text>
 <text x="140.00" y="269.60" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">lug_w = 6</text>
 <text x="140.00" y="274.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">side_chamfer = 2</text>
-<text x="190.00" y="252.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">hub_depth = 7</text>
+<text x="140.00" y="278.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">hub_depth = 7</text>
+<text x="190.00" y="252.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">screw_relief = 1.2</text>
 <text x="190.00" y="256.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">n20_shaft_d = 3</text>
 <text x="190.00" y="260.80" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">n20_flat = 2.5</text>
 <text x="190.00" y="265.20" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">shaft_fit = 0</text>

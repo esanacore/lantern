@@ -19,6 +19,7 @@ Writes:
 """
 
 import argparse
+import atexit
 import functools
 import math
 import datetime
@@ -44,9 +45,9 @@ SHEET_W, SHEET_H = 420.0, 297.0  # A3 landscape, mm
 # ---------------------------------------------------------------------------
 PARTS = [
     {"name": "wheel", "dwg": "LAN-110", "title": "Wheel", "qty": 2,
-     "material": "TPU 95A", "process": "FDM, inner face (hub side) on the bed, 3 walls, 10 to 15% gyroid",
+     "material": "TPU 95A", "process": "FDM, hub face up, 3 walls, 10 to 15% gyroid; support the lug ends",
      "params": ["wheel_d", "wheel_w", "lugs", "lug_h", "lug_w", "side_chamfer",
-                "hub_depth", "n20_shaft_d", "n20_flat", "shaft_fit"]},
+                "hub_depth", "screw_relief", "n20_shaft_d", "n20_flat", "shaft_fit"]},
     {"name": "body_tube", "dwg": "LAN-120", "title": "Body tube", "qty": 1,
      "material": "ASA (PETG for bench prototypes)", "process": "FDM, standing on one end",
      "params": ["tube_od", "tube_wall", "tube_len"]},
@@ -59,12 +60,13 @@ PARTS = [
      "params": ["tube_od", "collar_h", "collar_wall", "tab_len", "cheek_th",
                 "boom_th", "tail_angle", "fit"]},
     {"name": "tail_boom", "dwg": "LAN-150", "title": "Tail boom", "qty": 1,
-     "material": "ASA (PETG for bench prototypes)", "process": "FDM, standing on its long edge",
+     "material": "ASA (PETG for bench prototypes)", "process": "FDM, standing on its long edge; support under the knuckle and neck",
      "params": ["boom_len", "boom_w", "boom_th", "knuckle_d", "knuckle_w", "pin_d", "tail_angle"]},
     {"name": "paddle_half", "dwg": "LAN-160", "title": "Coil paddle half (print 2, bond face to face)", "qty": 2,
      "material": "ASA (PETG for bench prototypes)", "process": "FDM, mating face (coil groove side) on the bed",
      "params": ["paddle_l", "paddle_w", "paddle_th", "ramp_len", "ramp_h", "coil_od",
-                "coil_groove_w", "coil_skin", "knuckle_d", "pk_w", "pin_d", "hinge_gap"]},
+                "coil_groove_w", "coil_skin", "lead_w", "lead_exit_h", "knuckle_d", "pk_w",
+                "pin_d", "hinge_gap"]},
 ]
 
 # Bought parts: listed on the assembly sheet, not drawn. Read from the BOM
@@ -76,7 +78,7 @@ SHEET_SKIP_CATEGORIES = {"Filament", "Consumable", "Transport"}
 
 def bought_parts():
     import csv
-    with open(BOM_CSV, newline="") as f:
+    with open(BOM_CSV, newline="", encoding="utf-8") as f:
         return [(r["item"], int(r["qty"]), r["id"]) for r in csv.DictReader(f)
                 if r["category"] not in SHEET_SKIP_CATEGORIES]
 
@@ -97,13 +99,26 @@ OBLIQUE = "rotate([%g,0,0]) rotate([0,0,%g])" % (TILT, SPIN)
 # ---------------------------------------------------------------------------
 # OpenSCAD helpers
 # ---------------------------------------------------------------------------
+@functools.lru_cache(maxsize=None)
+def _tmp_root():
+    """One scratch folder per run, removed on exit."""
+    root = tempfile.mkdtemp(prefix="lantern-dwg-")
+    atexit.register(shutil.rmtree, root, ignore_errors=True)
+    return root
+
+
+def write_text(path, content):
+    """Same bytes on every platform: UTF-8, LF line endings."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+
+
 def openscad(body, defines=None, out_ext="svg"):
     """Run OpenSCAD on a wrapper that includes the model. Returns (stdout+stderr, out_path)."""
-    tmp = tempfile.mkdtemp(prefix="lantern-dwg-")
+    tmp = tempfile.mkdtemp(dir=_tmp_root())
     src = os.path.join(tmp, "wrap.scad")
     out = os.path.join(tmp, "out." + out_ext)
-    with open(src, "w") as f:
-        f.write('include <%s>\n%s\n' % (MODEL.replace("\\", "/"), body))
+    write_text(src, 'include <%s>\n%s\n' % (MODEL.replace("\\", "/"), body))
     cmd = ["openscad", "-D", 'part="none"', "-o", out, src]
     for k, v in (defines or {}).items():
         cmd[1:1] = ["-D", "%s=%s" % (k, v)]
@@ -118,7 +133,8 @@ class Shape:
     """A 2D projection: SVG path data plus its bounding box (SVG coords, Y down)."""
 
     def __init__(self, svg_file):
-        text = open(svg_file).read()
+        with open(svg_file, encoding="utf-8") as f:
+            text = f.read()
         self.d = " ".join(re.findall(r'<path d="([^"]*)"', text, re.S)).replace("\n", " ")
         nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?(?:e-?\d+)?", self.d)]
         xs, ys = nums[0::2], nums[1::2]
@@ -150,7 +166,8 @@ def project_oblique(i):
 
 def read_params():
     """Top-level numeric parameters from the model, plus the echoed derived values."""
-    src = open(MODEL).read()
+    with open(MODEL, encoding="utf-8") as f:
+        src = f.read()
     params = {}
     for m in re.finditer(r"^(\w+)\s*=\s*(-?[\d.]+)\s*;", src, re.M):
         params[m.group(1)] = float(m.group(2))
@@ -333,7 +350,7 @@ def part_sheet(part, params, rev, date, sheet_no, sheet_count):
     tx = 140
     out.append(text(tx, ny + 2, "FEATURE PARAMETERS (from the model)", 3.0, weight="bold"))
     for k, p in enumerate(part["params"]):
-        col, row = divmod(k, 6)
+        col, row = divmod(k, 7)
         v = params.get(p, "?")
         vs = fmt(v) if isinstance(v, float) else str(v)
         out.append(text(tx + col * 50, ny + 7 + row * 4.4, "%s = %s" % (p, vs), 2.8))
@@ -376,7 +393,9 @@ def assembly_sheet(params, rev, date, sheet_count):
     out.append(text(px, py, "ITEM  QTY  PART", 2.8, weight="bold"))
     for k, p in enumerate(PARTS):
         py += 4.4
-        out.append(text(px, py, "%-4d  %d    %s, %s (%s)" % (k + 1, p["qty"], p["title"], p["dwg"], p["material"]), 2.8))
+        # short title and a smaller face so the longest row stays inside the border
+        out.append(text(px, py, "%-4d  %d    %s, %s, %s" % (k + 1, p["qty"], p["title"].split(" (")[0],
+                                                         p["dwg"], p["material"]), 2.6))
     for name, qty, bom_id in bought_parts():
         py += 4.0
         out.append(text(px, py, "%s  %d    %s" % (bom_id, qty, name), 2.4))
@@ -385,12 +404,12 @@ def assembly_sheet(params, rev, date, sheet_count):
 
     notes = [
         "ASSEMBLY NOTES",
-        "1. Screw each N20 into an end cap (3) from the inside, 2x M1.6.",
-        "2. Wire motors, driver, ESP32, reader, battery, switch; electronics fill the middle of the tube (2).",
+        "1. Slide each N20 into its end cap (3) from the inside; 2x M1.6 screws go in from the outside face.",
+        "2. Wire motors, driver, ESP32, reader, batteries, fuse, switch; electronics go in the middle of the tube (2).",
         "3. Slide the tail collar (4) to the middle of the tube, tab toward the lead hole; lock with the set screw.",
         "4. Press the caps (3) into the tube. CA glue only after everything works.",
         "5. Press the wheels (1) onto the D-shafts.",
-        "6. Lay the coil in one paddle half (6), leads out a side channel; epoxy the second half on top.",
+        "6. Lay the coil in one paddle half (6), leads out a side channel; epoxy the second half on top, pot both lead exits.",
         "7. Bolt the boom (5) into the collar clevis, 2x M3 x 16. Pin the paddle with the PEEK screw.",
         "8. Zip-tie the twisted coil leads along the boom and into the tube.",
         "Exploded view: parts moved along their assembly axes. Hinge sits %s mm behind the axle." % fmt(params.get("hinge_behind_axle", 0)),
@@ -460,6 +479,7 @@ def label_positions(shapes, keys, to_xy, push):
 def wrap_sheet(parts, dwg, rev):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%dmm" height="%dmm" '
             'font-family="DejaVu Sans, Arial, Helvetica, sans-serif" data-drawing="%s" data-model-rev="%s">\n'
+            '<!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->\n'
             '<rect width="%d" height="%d" fill="#ffffff"/>\n%s\n</svg>\n'
             % (SHEET_W, SHEET_H, SHEET_W, SHEET_H, dwg, rev, SHEET_W, SHEET_H, "\n".join(parts)))
 
@@ -468,6 +488,7 @@ def wrap_sheet(parts, dwg, rev):
 # Plate: the exploded figure in the manner of an antique patent drawing
 # ---------------------------------------------------------------------------
 PLATE_HEAD = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.0 300.0" width="216.0mm" height="300.0mm" font-family="'IM Fell English', 'Libre Caslon Text', Baskerville, 'Times New Roman', 'DejaVu Serif', serif" data-model-rev="{rev}">
+<!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->
 <!-- Generated by hardware/drawings/make_drawings.py from hardware/chipbot.scad. Do not edit by hand. -->
 <defs>
 <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 -0.55 0.34"/></filter>
@@ -546,17 +567,17 @@ def main():
     files = []
 
     path = os.path.join(SHEET_DIR, "LAN-100.svg")
-    open(path, "w").write(assembly_sheet(params, rev, args.date, count))
+    write_text(path, assembly_sheet(params, rev, args.date, count))
     files.append(path)
     print("wrote", os.path.relpath(path, ROOT))
 
     for k, p in enumerate(PARTS):
         path = os.path.join(SHEET_DIR, p["dwg"] + ".svg")
-        open(path, "w").write(part_sheet(p, params, rev, args.date, k + 2, count))
+        write_text(path, part_sheet(p, params, rev, args.date, k + 2, count))
         files.append(path)
         print("wrote", os.path.relpath(path, ROOT))
 
-    open(PLATE_PATH, "w").write(plate(params, rev))
+    write_text(PLATE_PATH, plate(params, rev))
     print("wrote", os.path.relpath(PLATE_PATH, ROOT))
 
     if not args.no_pdf:
