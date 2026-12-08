@@ -28,6 +28,26 @@ How Lantern is tested, what it targets, and where the gaps are. Update it whenev
 | B-006 | Bleach soak | printed ASA, PETG, and TPU coupons, a PEEK screw, a bonded epoxy joint, a case foam sample; one week each in dilute bleach, a quaternary ammonium disinfectant, and accelerated hydrogen peroxide (the common shelter and animal control disinfectants) | no cracking, softening, swelling, or bond failure | not run |
 | B-007 | Mud drive | wet mud after rain; drive 5 m out and back, flip it and repeat | no bogging down; hinge still swings freely; reads a chip after | not run |
 
+## Verification Test Cases
+
+Every requirement traces to at least one test case. Automated CAD tests are `T-0xx` (in `tests/test_cad.sh`) and bench tests are `B-0xx` (above). The rest are defined here so each requirement has a written procedure and pass criterion before the hardware or firmware exists. "Not run" means the case is defined and waiting; the Coverage Gap Log below tracks what has not been executed.
+
+| ID | Verifies | Method | Procedure | Pass when | Result |
+| --- | --- | --- | --- | --- | --- |
+| F-001 | FR-001-AC-1 | Field | Drive forward, reverse, and turn on grass, gravel, and asphalt, 10 m each | Holds walking pace (about 1 m/s) on each surface and turns in place | not run |
+| F-002 | FR-002-AC-1, FR-003-AC-2 | Field | 10 underhand tosses of about 3 m onto grass; after each, drive (flipping over if it landed tail up) and read a test chip in a bag | No cracked parts; drives and reads after all 10 | not run |
+| FW-001 | FR-007 | Bench, firmware | Sweep routine over a test chip in a bag; log motor PWM and reader activity | Motors at zero whenever the reader is listening; chip read within 3 sweeps | not run |
+| FW-002 | FR-008 | Bench, firmware | Read each of the 10 test chips | Phone shows the same 15-digit number as a reference scanner, every time | not run |
+| FW-003 | FR-009 | Bench | Stream the camera to the phone at 10 m line of sight | At least 10 fps, under 500 ms delay | not run |
+| FW-004 | FR-010 | Bench | Tap the lookup link after a read | Opens the universal registry lookup with the number filled in | not run |
+| FW-005 | FR-011-AC-1 | Bench, firmware | Sweep with no chip present; also search the UI strings | Shows "no ISO chip found"; the phrases "no chip" and "not a pet" appear nowhere | not run |
+| FW-006 | NFR-003 | Bench, firmware | Drive, then cut the Wi-Fi link (power off the phone radio) | Motors stop within 1 s, measured on video or a log | not run |
+| SEC-001 | NFR-001-AC-1 | Bench, security | Send drive commands from an unpaired device | Every command ignored; robot does not move | not run |
+| SEC-002 | NFR-002 | Review and inspection | Review the firmware data model; dump flash after 10 reads | No owner names, phones, or addresses stored, only chip numbers if anything | not run |
+| I-001 | FR-012-AC-1 | Inspection | Fit the robot in the case; wash case and foam with dilute bleach, rinse, dry | Robot fits with the lid closed; no fabric; no damage after washing | not run |
+| I-002 | NFR-004 | Inspection | Check paddle drawing LAN-160 and a printed paddle face | Contact faces are closed (no holes, grooves, or seams open to the face) | not run |
+| I-003 | NFR-007-AC-1 | Inspection | Check the material note on every drawing sheet | Every printed part is ASA or TPU (PETG only on bench prototypes); no PLA | not run |
+
 ## Coverage Targets
 
 | Scope | Metric | Floor |

@@ -23,6 +23,7 @@ This project follows semantic versioning.
 - Carry case and cleaning plan: washable IP65 hard case with closed-cell foam (BOM B-23, B-24), requirement FR-012.
 - Materials requirement NFR-007 (bleach safe, never PLA), mud requirement NFR-008, bench tests B-006 (bleach soak) and B-007 (mud drive).
 - `LICENSE.md` and `LICENSES/` with SPDX identifiers on source files.
+- Verification test cases (field, firmware, security, inspection) in `docs/TEST_PLAN.md`, so every requirement traces to a defined test; unrun tests stay in the Coverage Gap Log.
 
 ### Changed
 

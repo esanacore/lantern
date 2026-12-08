@@ -22,17 +22,17 @@ format.
 ### Session: 2026-12-07
 - **Accomplishments**: Repository created locally with the constitution submodule; ChipBot v0.1 CAD, STL build scripts, generated drawing set and plate, CAD tests, requirements, ADRs 0002 to 0004, demo page. Second session: full BOM (CSV source, generated BOM.md), project plan with gates, decisions, and risks, BOM consistency tests. Third session: CAD v0.2 (lands either way, mud wheels, two-face paddle), carry case and cleaning plan, no-PLA materials rule, hardware license switched to CERN-OHL-S-2.0.
 - **Verification Run**: `bash tests/test_cad.sh` all pass; constitution compliance, drawings, demo, session, and next-steps checks run (see the session summary).
-- **Known Blockers**: The GitHub repository does not exist yet; the agent session could not create it. No hardware on hand for bench tests.
+- **Known Blockers**: No hardware on hand for bench tests.
 - **Context Hints**: `docs/sessions/` (three summaries from 2026-12-07), `docs/adr/0002` to `0005`, `docs/PROJECT_PLAN.md`, `hardware/BOM.md`.
 
 #### Next Steps
 
-**Human action required:** steps 1, 3, 4, 5.
+**Human action required:** steps 3, 4, 5.
 
-1. [ ] **HUMAN** — Create the empty GitHub repository `esanacore/lantern`
+1. [x] **HUMAN** — Create the empty GitHub repository `esanacore/lantern` (done 2026-12-07)
    - **Why a human:** the agent's GitHub access cannot create repositories.
    - **Done when:** the repository exists with no README, license, or .gitignore (so the first push is clean), private or public as you prefer.
-2. [ ] **AGENT** — Push `main` to the new repository and confirm CI runs.
+2. [x] **AGENT** — Push `main` to the new repository and confirm CI runs (done 2026-12-07; all workflows green after the traceability fix)
 3. [ ] **HUMAN** — Order the Phase 1 parts from `hardware/BOM.md` (at least B-01, B-02, B-04, B-07, B-09, B-17); confirm the estimated prices while ordering.
    - **Why a human:** purchasing.
    - **Done when:** parts are in hand.

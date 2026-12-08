@@ -46,4 +46,5 @@ Eric decided several things by voice while driving: switch the hardware to CERN-
 
 ## Corrections
 
+- 2026-12-07: Pushed to github.com/esanacore/lantern after Eric created it. CI flagged 16 requirements with no verifying test; added a defined test case (F-, FW-, SEC-, I-) for each in docs/TEST_PLAN.md and traced to them. Requirements stay Not Started until those tests actually run.
 - 2026-12-07: Body material changed from PETG to ASA after a voice discussion (Eric agreed): ASA holds up to UV, heat in a parked vehicle, and bleach. TPU stays for the wheels; PETG is only for bench prototypes. Requires an enclosed printer.
