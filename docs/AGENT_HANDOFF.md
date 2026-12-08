@@ -20,29 +20,25 @@ format.
 ## Latest Handoff
 
 ### Session: 2026-12-07
-- **Accomplishments**: Repository created locally with the constitution submodule; ChipBot v0.1 CAD, STL build scripts, generated drawing set and plate, CAD tests, requirements, ADRs 0002 to 0004, demo page. Second session: full BOM (CSV source, generated BOM.md), project plan with gates, decisions, and risks, BOM consistency tests. Third session: CAD v0.2 (lands either way, mud wheels, two-face paddle), carry case and cleaning plan, no-PLA materials rule, hardware license switched to CERN-OHL-S-2.0.
+- **Accomplishments**: Repository live at github.com/esanacore/lantern with CI green. Created locally with the constitution submodule; ChipBot v0.1 CAD, STL build scripts, generated drawing set and plate, CAD tests, requirements, ADRs 0002 to 0004, demo page. Second session: full BOM (CSV source, generated BOM.md), project plan with gates, decisions, and risks, BOM consistency tests. Third session: CAD v0.2 (lands either way, mud wheels, two-face paddle), carry case and cleaning plan, no-PLA materials rule, hardware license switched to CERN-OHL-S-2.0.
 - **Verification Run**: `bash tests/test_cad.sh` all pass; constitution compliance, drawings, demo, session, and next-steps checks run (see the session summary).
 - **Known Blockers**: No hardware on hand for bench tests.
 - **Context Hints**: `docs/sessions/` (three summaries from 2026-12-07), `docs/adr/0002` to `0005`, `docs/PROJECT_PLAN.md`, `hardware/BOM.md`.
 
 #### Next Steps
 
-**Human action required:** steps 3, 4, 5.
+**Human action required:** steps 1, 2, 3.
 
-1. [x] **HUMAN** — Create the empty GitHub repository `esanacore/lantern` (done 2026-12-07)
-   - **Why a human:** the agent's GitHub access cannot create repositories.
-   - **Done when:** the repository exists with no README, license, or .gitignore (so the first push is clean), private or public as you prefer.
-2. [x] **AGENT** — Push `main` to the new repository and confirm CI runs (done 2026-12-07; all workflows green after the traceability fix)
-3. [ ] **HUMAN** — Order the Phase 1 parts from `hardware/BOM.md` (at least B-01, B-02, B-04, B-07, B-09, B-17); confirm the estimated prices while ordering.
+1. [ ] **HUMAN** — Order the Phase 1 parts from `hardware/BOM.md` (at least B-01, B-02, B-04, B-07, B-09, B-17); confirm the estimated prices while ordering.
    - **Why a human:** purchasing.
    - **Done when:** parts are in hand.
-4. [ ] **HUMAN** — Run bench tests B-001 to B-006 in `docs/TEST_PLAN.md` and record the results; they settle decisions D-1 to D-3 in `docs/PROJECT_PLAN.md` and the material choices.
+2. [ ] **HUMAN** — Run bench tests B-001 to B-006 in `docs/TEST_PLAN.md` and record the results; they settle decisions D-1 to D-3 in `docs/PROJECT_PLAN.md` and the material choices.
    - **Why a human:** needs the hardware and a tissue stand-in on your bench.
    - **Done when:** the Result column has distances.
-5. [ ] **HUMAN** — Print one of each part, check fits, and note what was tight or loose.
+3. [ ] **HUMAN** — Print one of each part, check fits, and note what was tight or loose.
    - **Why a human:** your printers.
    - **Done when:** fit notes are back so `fit`, `shaft_fit`, and `coil_od` can be tuned.
-6. [ ] **AGENT** _(suggestion)_ — Start firmware v0: drive over Wi-Fi with motor stop on link loss, then the UART reader.
+4. [ ] **AGENT** _(suggestion)_ — Start firmware v0: drive over Wi-Fi with motor stop on link loss, then the UART reader.
 
 ## Handoff Template
 
