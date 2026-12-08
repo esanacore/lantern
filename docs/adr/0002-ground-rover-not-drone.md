@@ -27,7 +27,7 @@ We also ruled out a self-balancing (two-wheel inverted pendulum) chassis and cho
 - No FAA Part 107 questions for the robot itself. Agencies still need a policy for using it on road shoulders.
 - The robot has to cope with gravel, grass, curbs, and ditches. Wheel size and tread matter.
 - A two-wheel robot with a tail sits still when stopped, which the reader needs, and survives being thrown.
-- If it lands upside down the tail points up. Self-righting is open work.
+- If it lands upside down the tail points up. Self-righting is open work. (Update, 2026-12-07: ADR-0005 proposes the answer.)
 
 ## Alternatives Considered
 

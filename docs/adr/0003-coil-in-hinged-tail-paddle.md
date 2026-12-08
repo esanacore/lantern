@@ -26,6 +26,8 @@ Put the coil in a flat paddle at the end of a tail boom, hinged with a nylon pin
 
 The reader module stays in the body tube; the coil leads run along the boom as a twisted pair.
 
+Update, 2026-12-07 (v0.2): the hinge pin is now a PEEK screw, not nylon (bleach). With the symmetric tail of ADR-0005 the hinge sits about 108 mm behind the axle and the coil centre about 154 mm behind it, roughly 170 mm from each motor.
+
 ## Consequences
 
 - Read range is limited by the 1.2 mm plastic skin under the coil (parameter `coil_floor` in v0.1, `coil_skin` from v0.2).

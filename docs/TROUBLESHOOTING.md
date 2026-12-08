@@ -24,6 +24,12 @@
 
 - **Fix**: adjust `fit` (per-side clearance) and rebuild both parts.
 
+### T-006 fails: BOM.md is out of date or bom.csv is invalid
+
+- **Symptoms**: `tests/test_cad.sh` reports T-006.
+- **Cause**: `hardware/bom.csv` changed without regenerating, or a row is malformed (duplicate id, unknown `price_status`, a `|` in a field).
+- **Fix**: run `python3 scripts/bom_report.py`; it names the bad row. Then regenerate the drawings so the assembly sheet's parts list matches (T-007).
+
 ## Environment Reset
 
 ```bash

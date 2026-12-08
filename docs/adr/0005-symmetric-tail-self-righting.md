@@ -39,6 +39,17 @@ When the robot lands with the tail up, driving the motors swings the body and ta
 
 For mud: the hinge runs loose on purpose (0.8 mm clearance, 3.6 mm hole for a 3 mm pin), the wheels are closed with few, tall paddle lugs that end short of the faces so mud sheds sideways, and every material is bleach washable.
 
+## Torque check (review, 2026-12-07)
+
+Rough numbers, none measured yet:
+
+- Lifting the tail takes about 0.07 N m about the axle: roughly 55 g of paddle, coil, and epoxy hanging from the hinge 119 mm out, plus the boom. If mud jams the hinge so the paddle sticks straight out, about 0.09 N m.
+- Two Pololu 150:1 MP motors stall at about 1.3 kg-cm each at 6 V (Pololu's extrapolated figure), so about 0.25 N m together. That is around three times what the lift needs.
+- Grip is the tighter limit. The wheels can only push back with friction times weight times wheel radius, about 0.24 N m times the friction coefficient for a 440 g robot on 110 mm wheels. The lift needs a coefficient of about 0.3 (0.4 with a jammed hinge). Dry grass and asphalt should be fine. Wet grass and mud are marginal, and that is exactly where Eric wants it to work, so B-007 has to include a flip.
+- The hinge swings about 120 degrees each way before the paddle hits the boom (measured in the model), which is enough for both resting poses.
+
+Two resting poses the symmetric tail does not cover: standing on end on one wheel face (the center of mass sits inside the wheel face, so it is stable on flat ground), and the paddle folded under the boom. Both are logged as risk R-12 and watched for in the toss test.
+
 ## Consequences
 
 - No extra parts, springs, or actuators.

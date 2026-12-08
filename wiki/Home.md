@@ -1,6 +1,6 @@
 # Lantern
 
-Lantern is a small throwable rover that checks animals on the road shoulder for a pet microchip, so an animal control officer does not have to walk into traffic to find out whether an animal is somebody's pet. The first robot is ChipBot: two wheels, a sealed body tube, and a hinged paddle on its tail that carries a 134.2 kHz reader coil against the animal.
+Lantern is a small throwable rover that checks animals on the road shoulder for a pet microchip, so an animal control officer does not have to walk into traffic to find out whether an animal is somebody's pet. The first robot is ChipBot: two wheels, a body tube (not sealed yet), and a hinged paddle on its tail that carries a 134.2 kHz reader coil against the animal.
 
 ## Getting started
 

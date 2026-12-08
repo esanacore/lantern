@@ -50,8 +50,10 @@ Goal: know what the reader can really do before designing more robot around it.
 CAD v0.2 (done) already made the robot work whichever way it lands and hardened it for mud (ADR-0005). Phase 2 is the next revision:
 
 - Resize the paddle and coil groove from D-2.
-- Gaskets on the end caps so the body can be rinsed, and a charge port in a cap.
-- Add mounts inside the tube: 2S pack, 9 V battery, buck, DRV8833, ESP32, reader board.
+- Gaskets on the end caps so the body can be rinsed.
+- A reachable spot for the power switch and a charge port (the cap aux hole is behind the closed wheel).
+- Make the electronics fit: the 2S pack and a 9 V battery do not both fit the v0.2 tube (R-14, D-3). Then add mounts for the pack, reader supply, buck, DRV8833, ESP32, reader board, and fuse.
+- A wheel hub that holds on more than 5 mm of shaft in TPU, if the first prints slip or wobble (R-13).
 - Print one of each part, fit check, tune `fit`, `shaft_fit`, `coil_od`.
 - Weigh the robot.
 
@@ -102,7 +104,7 @@ The robot lives in a weatherproof hard case in the trunk, next to the catch pole
 | --- | --- | --- | --- | --- |
 | D-1 | Is a rover worth it over a long wand on a pole? | End of Phase 1 | Measured read distance; how close a wand gets the officer to traffic | Keep going with the rover, but build the pole version first as the baseline |
 | D-2 | Coil size: 60 mm in the current paddle, or a bigger paddle for the stock ~97 mm antenna | End of Phase 1 | B-002 and B-003 distances for both coils | Bigger paddle if it reads at least 50% farther |
-| D-3 | Reader power: alkaline 9 V, USB-C Li-ion 9 V, or a filtered boost from the 2S pack | End of Phase 1 | B-004 | USB-C Li-ion if it matches alkaline within 10% |
+| D-3 | Reader power: alkaline 9 V, USB-C Li-ion 9 V, or a filtered boost from the 2S pack | End of Phase 1 | B-004; and space, since a 9 V battery does not fit the v0.2 tube beside the 2S pack (R-14) | USB-C Li-ion if it matches alkaline within 10% |
 | D-4 | Add 125 kHz (FDX-A, AVID) reading | Before Phase 5 | How common 125 kHz chips are in the target area; module options | Show "no ISO chip found", never "no chip" (R-2) |
 | D-5 | Self-righting approach | Decided 2026-12-07 | Free-pivot tail would let the body spin instead of the wheels | Rigid, symmetric tail plus two-face paddle (ADR-0005); confirm with the toss test |
 
@@ -116,17 +118,21 @@ The robot lives in a weatherproof hard case in the trunk, next to the catch pole
 | R-4 | Traffic danger to the officer or other drivers | Low with policy | High | Shoulder only, never a live lane; officer stays behind the vehicle; agency policy template in Phase 6 |
 | R-5 | Regulatory: the ESP32-C3 SuperMini is a bare chip, not an FCC-certified module, and the 134.2 kHz reader is also an intentional radiator | Certain for a product | High for selling, low for a prototype | Prototype only for now; certified module (for example ESP32-C3-MINI-1 based) and a compliance review before any sale or agency deployment |
 | R-6 | Biohazard: the paddle touches dead animals | Certain | Medium | Smooth, sealed contact face; gloves; cleaning and disinfection procedure (NFR-004) |
-| R-7 | LiPo damage from throwing | Medium | Medium | Pack padded inside the tube; inspect after drops; charge in a fire-safe bag |
-| R-8 | Lands upside down after a throw | High | Low after v0.2 | Symmetric tail and two-face paddle (ADR-0005); T-008 checks it in CAD; toss test confirms |
+| R-7 | LiPo damage from throwing, a short, or over-discharge (the pack has no protection circuit) | Medium | High | Pack padded inside the tube; inline fuse at the pack (B-25); firmware low-voltage stop from a sense divider (B-28); inspect after drops; charge in a fire-safe bag |
+| R-8 | Lands upside down after a throw | High | Low after v0.2, if the swing-over works | Symmetric tail and two-face paddle (ADR-0005); T-008 checks the pose in CAD; the torque check in ADR-0005 says the motors have about 3x the torque needed but grip is marginal on slick ground; toss test F-002 and mud test B-007 confirm |
 | R-10 | Mud jams the hinge or packs the wheels | Medium | Medium | Loose hinge clearance, closed wheels with tall paddle lugs, B-007 mud test |
 | R-11 | Cleaning chemicals degrade parts | Medium | Medium | ASA, TPU, PEEK, epoxy only (PETG for bench prototypes); no PLA or nylon in wetted parts; B-006 soak test |
 | R-9 | Owner privacy | Low | Medium | The robot never stores owner data; the chip number goes to a registry lookup that the officer is allowed to use (NFR-002) |
+| R-12 | Comes to rest standing on one wheel face, or with the paddle folded under the boom, and cannot recover | Low to medium, unknown until tossed | Medium | Record the resting pose of every toss in F-002; if it happens, dome the outer wheel faces so it cannot balance on end, and add a hinge stop |
+| R-13 | Wheels slip, wobble, or come off: 5 mm of a 3 mm D-shaft in soft TPU carries a 110 mm wheel, and the motor shafts and gearboxes take the landing load | High | High | First prints and F-002 will show it; fallback is a rigid printed or metal hub and an outboard support so the shaft only carries torque |
+| R-14 | The electronics do not fit: the 2S pack and a 9 V battery cannot both go in the v0.2 tube | Certain for v0.2 | Medium | Settle the reader supply (D-3), then size the tube in CAD v0.3; a fit check in CAD before printing |
+| R-15 | Tail collar turns on the tube when the tail takes a hit (one set screw on a smooth tube), twisting the coil leads | Medium | Low | Leave slack in the leads; watch in F-002; add a flat or key in v0.3 if it creeps |
 
 Not legal advice: FAA Part 107 does not apply to a ground robot. FCC rules generally do not allow marketing or selling a radio device before it is authorized, with limited exceptions for development and demonstration. Check the current FCC rules before demoing to agencies as a product or selling kits.
 
 ## Budget
 
-Prototype parts come to about USD 336 with every line in `hardware/BOM.md`, about USD 196 without the optional lines (mini chips, Li-ion 9 V, charger, carry case, foam). About USD 160 of the total is from prices checked on seller pages; the rest are estimates to confirm when ordering.
+Prototype parts come to about USD 342 with every line in `hardware/BOM.md`, about USD 202 without the optional lines (mini chips, Li-ion 9 V, charger, carry case, foam). About USD 160 of the total is from prices checked on seller pages; the rest are estimates to confirm when ordering.
 
 ## How this plan stays current
 

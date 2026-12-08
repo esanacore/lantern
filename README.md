@@ -17,11 +17,11 @@ It works whichever way it lands. Same robot after a flip: the tail has swung ove
 ## Current Capabilities
 
 - Parametric OpenSCAD model of ChipBot v0.2: closed mud wheels, body tube, end caps, clevis tail collar, tail boom, and a two-face coil paddle printed as two identical halves (`hardware/chipbot.scad`).
-- Works whichever way it lands, checked in CAD for both poses (ADR-0005).
+- Designed to work whichever way it lands. The paddle pose is checked in CAD both ways up (ADR-0005); whether the tail really swings over is for the toss test.
 - One command builds printable STLs for every part.
 - A dimensioned drawing set and the plate are generated from the model, never drawn by hand.
 - A bill of materials with part numbers and prices, generated from one CSV, and a phased project plan with decision points and a risk register.
-- Automated checks: every part renders as a closed solid, the tail geometry keeps the paddle flat and clear of the wheel in both poses, the drawings match the model revision, and the BOM and parts list stay in sync.
+- Automated checks: every part renders as a closed solid, the paddle lies flat in both poses with closed contact faces, the wheels clear the motor screws, the drawings match the model revision, and the BOM and parts list stay in sync. Each check has a negative case that proves it can fail.
 
 Not built yet: firmware, the phone app, the chip lookup, and any physical prototype. See `TODO.md`.
 
@@ -114,7 +114,7 @@ lantern/
 │   ├── BOM.md, bom.csv     ← bill of materials (CSV is the source)
 │   └── drawings/           ← drawing generator, sheets, PDF
 ├── scripts/                ← STL build, BOM report, part mass
-├── tests/                  ← automated CAD checks
+├── tests/                  ← automated CAD checks and their negative cases
 ├── docs/                   ← requirements, ADRs, architecture, drawings, sessions
 ├── wiki/                   ← wiki landing page
 └── constitution/           ← Eric's Engineering Constitution (git submodule)
@@ -152,8 +152,10 @@ The plate and the full drawing set are in [`docs/drawings/`](docs/drawings/READM
 ## Safety and legal notes
 
 - The rover is meant for the road shoulder, never a live lane. Each agency sets its own policy.
+- A missed read never proves there is no chip. The reader only sees ISO FDX-B chips, chips migrate, and range is short. The interface must say "no ISO chip found".
 - The paddle touches dead animals. It needs a cleaning and disinfection plan before field use.
 - Chip numbers link to owner records through registries. The app should only show what the officer is allowed to see.
+- Prototype only. The radio board and the reader are not FCC certified, and the 2S LiPo has no built-in protection (see `docs/PROJECT_PLAN.md`, risks).
 
 ## License
 
