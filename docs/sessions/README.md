@@ -33,5 +33,6 @@ Newest first.
 | Date | Session | Topics |
 | --- | --- | --- |
 | 2026-12-07 | [Bill of materials and project plan](2026-12-07-bom-and-project-plan.md) | bom, bill of materials, project plan, power architecture, wl-134, 9 V supply, risk register, decision points, fcc, 125 kHz chips |
+| 2026-12-07 | [Full repository review and model 0.2.1 fixes](2026-12-07-full-repo-review.md) | review, ultrareview, model 0.2.1, lead channel, contact face, screw head relief, wheel hub, negative tests, test_negative, bom validation, fuse, low-voltage stop, electronics fit, aux hole, torque check, self-righting, resting on end |
 | 2026-12-07 | [Repository setup and ChipBot v0.1 CAD](2026-12-07-repo-setup-and-chipbot-cad.md) | repository setup, constitution bootstrap, chipbot, openscad, drawing set, plate, microchip reader, rfid, coil paddle, naming |
 | 2026-12-07 | [ChipBot v0.2 (lands either way, mud, cleaning) and hardware license](2026-12-07-v0-2-flip-mud-license.md) | self-righting, flip, symmetric tail, clevis, paddle halves, mud, wheels, hinge, bleach, cleaning, carry case, materials, pla, license, cern-ohl |

@@ -8,7 +8,7 @@ This document records the current session's planned work before implementation b
 
 - **Date/Time**: none in progress
 - **Agent**: none
-- **Previous Session**: 2026-12-07 v0.2 (lands either way, mud, cleaning) and license, completed. See `docs/sessions/2026-12-07-v0-2-flip-mud-license.md` and `docs/AGENT_HANDOFF.md`.
+- **Previous Session**: 2026-12-07 full repository review and model 0.2.1 fixes, completed. See `docs/sessions/2026-12-07-full-repo-review.md` and `docs/AGENT_HANDOFF.md`.
 
 ## Goal
 
