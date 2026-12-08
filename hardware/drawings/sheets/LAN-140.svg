@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" data-drawing="LAN-140" data-model-rev="0.2.0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" data-drawing="LAN-140" data-model-rev="0.2.1">
+<!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->
 <rect width="420" height="297" fill="#ffffff"/>
 <defs>
 <pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -19,7 +20,7 @@
 <text x="233.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">DRAWING NO.</text>
 <text x="233.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">LAN-140</text>
 <text x="323.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">REVISION (MODEL)</text>
-<text x="323.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">0.2.0</text>
+<text x="323.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">0.2.1</text>
 <text x="368.00" y="262.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">SHEET</text>
 <text x="368.00" y="267.00" font-size="3.40" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">5 of 7</text>
 <text x="233.00" y="272.20" font-size="2.20" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">STATUS</text>
@@ -85,6 +86,6 @@
 <text x="140.00" y="265.20" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">tab_len = 22</text>
 <text x="140.00" y="269.60" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">cheek_th = 3</text>
 <text x="140.00" y="274.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">boom_th = 4</text>
-<text x="190.00" y="252.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">tail_angle = 25</text>
-<text x="190.00" y="256.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">fit = 0.2</text>
+<text x="140.00" y="278.40" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">tail_angle = 25</text>
+<text x="190.00" y="252.00" font-size="2.80" text-anchor="start" font-weight="normal" font-style="normal" fill="#1b1b1b">fit = 0.2</text>
 </svg>

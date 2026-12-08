@@ -14,8 +14,9 @@ flowchart LR
         ESP[ESP32-C3] --> DRV[DRV8833 driver] --> M[2x N20 motors]
         ESP <-- UART --> RDR[WL-134 reader]
         RDR --- COIL[Coil in tail paddle]
-        BAT[2S LiPo 7.4 V] --> DRV
-        BAT --> BUCK[5 V buck] --> ESP
+        BAT[2S LiPo 7.4 V] --> FUSE[Fuse and switch] --> DRV
+        FUSE --> BUCK[5 V buck] --> ESP
+        FUSE -. sense divider .-> ESP
         B9[9 V battery] --> RDR
         CAM[Camera, planned] -.-> ESP
     end
@@ -26,7 +27,7 @@ flowchart LR
 
 ## Power
 
-Two isolated supplies: a 2S LiPo runs the motors (through the DRV8833) and the ESP32 (through a 5 V buck), and a separate 9 V battery runs the reader so motor and switching noise stay off it. The reader's 5 V TX line reaches the 3.3 V ESP32 through a resistor divider. Details and the reasoning are in `hardware/BOM.md`.
+Two isolated supplies: a 2S LiPo runs the motors (through the DRV8833) and the ESP32 (through a 5 V buck), and a separate 9 V battery runs the reader so motor and switching noise stay off it. The reader's 5 V TX line reaches the 3.3 V ESP32 through a resistor divider (10 k in series, 20 k to ground). The pack has no protection circuit, so it gets an inline fuse, and the ESP32 watches its voltage through a second divider. Details and the reasoning are in `hardware/BOM.md`.
 
 ## Data Flow
 
@@ -45,8 +46,8 @@ Two isolated supplies: a 2S LiPo runs the motors (through the DRV8833) and the E
 ## Repository Structure
 
 - `hardware/`: the model, hardware README, drawing generator and sheets.
-- `scripts/`: STL build scripts.
-- `tests/`: automated CAD checks.
+- `scripts/`: STL build scripts, BOM report, part mass.
+- `tests/`: automated CAD checks and their negative cases.
 - `docs/`: requirements, ADRs, drawings, sessions.
 - `constitution/`: Eric's Engineering Constitution (submodule).
 

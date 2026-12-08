@@ -2,18 +2,18 @@ id,category,item,part_number,qty,unit_usd,price_status,source,checked,notes
 B-01,Reader,134.2 kHz FDX-B reader module with antenna coil,WL-134,1,42.00,estimate,UK listing seen at GBP 33.58; US eBay and Amazon listings vary,2026-12-07,Needs 9 V at about 140 mA; TX is 5 V TTL 9600 8N2; stock antenna 580 uH
 B-02,Reader,ISO FDX-B test microchips 2.12 x 12 mm (20 pack),generic ISO 11784/11785,1,25.00,estimate,Amazon or eBay animal ID sellers,2026-12-07,Standard pet chip size; use for B-001 to B-003
 B-03,Reader,ISO FDX-B mini microchips 1.4 x 8 mm (20 pack),generic ISO 11784/11785,1,34.98,verified,eBay listing 354516583109,2026-11-27,Worst case: small chips read shorter
-B-04,Drive,Micro metal gearmotor 150:1 MP 6 V (N20 size),Pololu 2368,2,23.95,verified,pololu.com/product/2368,2026-12-07,150 rpm and 0.67 A stall at 6 V; 9 mm D-shaft; generic N20 150 rpm is a cheaper alternate
+B-04,Drive,Micro metal gearmotor 150:1 MP 6 V (N20 size),Pololu 2368,2,23.95,verified,pololu.com/product/2368,2026-12-07,"150 rpm, 1.3 kg-cm stall (extrapolated), and 0.67 A stall at 6 V; 9 mm D-shaft; generic N20 150 rpm is a cheaper alternate"
 B-05,Drive,Dual motor driver carrier,Pololu 2130 (DRV8833),1,10.95,verified,pololu.com/product/2130,2026-12-07,2.7 to 10.8 V; 1.2 A per channel continuous
 B-06,Control,ESP32-C3 SuperMini dev board,ESP32-C3 SuperMini,1,5.00,estimate,Amazon or AliExpress multipacks,2026-12-07,Prototype only; bare-chip board is not FCC certified (see PROJECT_PLAN risks)
-B-07,Power,2S 7.4 V 1000 mAh LiPo,SparkFun PRT-11855,1,16.95,verified,sparkfun.com,2026-12-07,70 x 35 x 18 mm fits the tube; no protection circuit; JST-XH balance lead
-B-08,Power,5 V 500 mA step-down regulator for the ESP32,Pololu 2843 (D24V5F5),1,8.95,verified,pololu.com/product/2843,2026-12-07,5.1 to 36 V in; 13 x 10 x 3 mm
+B-07,Power,2S 7.4 V 1000 mAh LiPo,SparkFun PRT-11855,1,16.95,verified,sparkfun.com,2026-12-07,70 x 35 x 18 mm; fits the 47 mm bore on its own but not beside the 9 V battery (see Fit in BOM.md); no protection circuit; 25C; Deans discharge plug and JST-XH balance lead
+B-08,Power,5 V 500 mA step-down regulator for the ESP32,Pololu 2843 (D24V5F5),1,8.95,verified,pololu.com/product/2843,2026-12-07,5.1 to 36 V in; 13 x 10 x 3 mm; no reverse-voltage protection
 B-09,Power,Reader supply: 9 V battery for the bench (alkaline),generic 9 V alkaline,2,2.50,estimate,any store,2026-12-07,Datasheet baseline; switching supplies reduce read range
 B-10,Power,Reader supply candidate: USB-C rechargeable 9 V Li-ion (2 pack),Paleblue Voyager 9V or similar,1,25.00,estimate,music and hardware stores,2026-12-07,Contains a boost converter; bench test B-004 checks it does not cut read range
 B-11,Power,2S balance charger (skip if you own one),generic 2S JST-XH balance charger,1,20.00,estimate,hobby suppliers,2026-12-07,Required: the 2S pack cannot use a 1S USB charger
-B-12,Power,Slide or toggle power switch,generic SPDT mini toggle,1,1.00,estimate,any,2026-12-07,Fits the 7 mm cap aux hole
-B-13,Wiring,Level-shift resistors for reader TX (10 k and 20 k),generic 1/4 W,2,0.10,estimate,any,2026-12-07,5 V TX into 3.3 V ESP32 RX
-B-14,Wiring,26 AWG silicone wire and heat shrink,generic,1,8.00,estimate,any,2026-12-07,Twisted pair for the coil leads
-B-15,Hardware,M1.6 x 3 machine screw,generic,4,0.20,estimate,any,2026-12-07,Motor to end cap
+B-12,Power,"Power switch, DPDT (one pole per battery)",generic DPDT mini toggle or slide,1,1.00,estimate,any,2026-12-07,Switches the 2S pack and the 9 V battery together; mounting spot is open because the v0.2 cap aux hole sits behind the closed wheel
+B-13,Wiring,Level-shift resistors for reader TX (10 k and 20 k),generic 1/4 W,2,0.10,estimate,any,2026-12-07,5 V TX into 3.3 V ESP32 RX: 10 k in series from TX and 20 k from RX to ground (about 3.3 V at the pin)
+B-14,Wiring,26 AWG silicone wire and heat shrink,generic,1,8.00,estimate,any,2026-12-07,General wiring; the coil leads are a twisted pair and must be 1.2 mm or thinner where they leave the paddle edge (30 AWG silicone or the coil's own leads)
+B-15,Hardware,M1.6 x 3 machine screw,generic,4,0.20,estimate,any,2026-12-07,Motor to end cap from the outside face; pan or cheese head no taller than 1.6 mm so the wheel relief clears it
 B-16,Hardware,M3 x 16 screw and nut,generic,2,0.20,estimate,any,2026-12-07,Boom through the collar clevis
 B-17,Hardware,M3 x 35 PEEK screw and PEEK nut,generic PEEK,1,3.50,estimate,any,2026-12-07,Hinge pin; PEEK is non-metallic and bleach resistant (nylon is not)
 B-18,Hardware,M3 set screw,generic,1,0.20,estimate,any,2026-12-07,Collar to tube
@@ -23,3 +23,7 @@ B-21,Filament,ASA for body parts (about 140 g solid),generic ASA 1.75 mm,1,4.00,
 B-22,Filament,"TPU 95A for closed wheels (about 615 g solid, about 200 g printed)",generic TPU 95A 1.75 mm,1,8.00,estimate,share of a 1 kg spool at about USD 30,2026-12-07,Closed wheels at 3 walls and 10 to 15% gyroid; check the TPU is rated for dilute bleach (B-006)
 B-23,Transport,"Weatherproof hard case, interior at least 260 x 215 x 120 mm",Apache 3800 (Harbor Freight) or Pelican 1450 class,1,40.00,verified,"Slickdeals post of Harbor Freight listing (USD 40 regular, 24.99 member sale)",2026-11-29,IP65; confirm interior size fits the 249 x 202 x 109 mm robot; shell is bleach safe
 B-24,Transport,Closed-cell polyethylene foam sheet for the case insert,generic PE foam (Minicel or similar) 1 in,1,20.00,estimate,foam suppliers,2026-12-07,"Replaces the open-cell pluck foam, which soaks up fluids; washable and bleach safe"
+B-25,Power,Inline fuse holder with 3 A fuse for the 2S pack,generic mini blade or 5 x 20 mm,1,3.00,estimate,any,2026-12-07,The pack has no protection circuit and can push tens of amps into a short; fuse it right at the pack lead
+B-26,Wiring,Deans (T-plug) pigtail to mate with the 2S pack,generic Deans T-plug,1,2.00,estimate,hobby suppliers,2026-12-07,PRT-11855 has a Deans discharge plug; check the gender on the pack before ordering
+B-27,Wiring,9 V battery snap connector,generic,1,1.00,estimate,any,2026-12-07,Reader supply lead
+B-28,Wiring,Battery sense resistors (100 k and 33 k),generic 1/4 W,2,0.10,estimate,any,2026-12-07,Divides the 2S pack voltage for an ESP32 ADC pin (8.4 V reads about 2.1 V) so firmware can stop driving near 3.3 V per cell; the pack has no cutoff of its own

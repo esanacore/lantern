@@ -20,7 +20,7 @@
 // the values in the "Fit" and "Hardware" sections.
 
 part = "assembly";
-model_rev = "0.2.0";  // bump when geometry changes; drawings must match
+model_rev = "0.2.1";  // bump when geometry changes; drawings must match
 echo(str("model_rev = ", model_rev));
 $fn = 96;
 
@@ -35,6 +35,9 @@ n20_h       = 10;   // gearbox face, narrow side
 n20_hole_sp = 9;    // M1.6 mounting holes on the gearbox face
 n20_shaft_d = 3;    // D-shaft
 n20_flat    = 2.5;  // D-shaft across the flat
+n20_shaft_len = 9;  // shaft length past the gearbox face (Pololu MP: 9 mm)
+screw_head_h  = 1.6; // tallest M1.6 head allowed (pan 1.3, socket cap 1.6)
+screw_head_d  = 3.2; // M1.6 head diameter
 
 // ---------- Wheels (closed, paddle tread for mud) ----------
 wheel_d   = 110;    // over the tread
@@ -45,6 +48,7 @@ lug_w     = 6;
 hub_depth = 7;      // how far the shaft goes into the hub
 wheel_gap = 1.2;    // space between end cap and wheel
 side_chamfer = 2;   // softens the rim edge so it does not dig in sideways
+screw_relief = 1.2; // pocket in the hub face so the wheel clears the M1.6 heads
 
 // ---------- Body ----------
 tube_od    = 52;
@@ -79,6 +83,10 @@ coil_od        = 60;   // OUTER diameter of the reader coil. Measure yours.
 coil_groove_w  = 4;    // radial width of the coil bundle
 coil_skin      = 1.2;  // plastic between coil and animal on each face
 wire_y         = 18;   // where the coil leads exit toward the hinge (both sides)
+lead_w         = 3.2;  // lead channel width (two thin leads side by side)
+lead_exit_h    = 1.2;  // channel height where it leaves the front edge. Keep it
+                       // well under the edge thickness (paddle_th - 2*ramp_h)
+                       // so the leads exit the edge, never a contact face.
 
 // ---------- Derived ----------
 wheel_r   = wheel_d/2;
@@ -97,6 +105,15 @@ paddle_x0 = knuckle_d/2 + hinge_gap + 0.6; // paddle body starts here
 echo(str("boom_len = ", boom_len, " mm"));
 echo(str("hinge_behind_axle = ", r_end*cos(tail_angle)));
 echo(str("hinge_height = ", wheel_r - r_end*sin(tail_angle)));
+// Lowest fixed part of the body is the tail collar; the wheels must hold it
+// off the ground (FR-001-AC-2).
+echo(str("ground_clearance = ", wheel_r - collar_ro));
+// The M1.6 heads that hold each motor sit proud of the cap face, inside the
+// gap between cap and wheel. The wheel has a relief pocket so it clears them.
+echo(str("screw_head_clearance = ", wheel_gap + screw_relief - screw_head_h));
+// Shaft length actually inside the hub, past the cap wall, gap, and relief.
+echo(str("shaft_engagement = ", min(hub_depth, n20_shaft_len - front_wall - wheel_gap) - screw_relief));
+echo(str("paddle_x0 = ", paddle_x0));
 
 // =====================================================================
 // Helpers
@@ -114,9 +131,12 @@ module rrect(l, w, h, r) {
 }
 
 // =====================================================================
-// Wheel (print 2, TPU 95A, inner face down). Closed: no pockets for mud to
-// pack into. Print with 3 walls and 10 to 15% gyroid so it acts like a
-// semi-pneumatic tire.
+// Wheel (print 2, TPU 95A, hub face up). Closed: no pockets for mud to pack
+// into. Print with 3 walls and 10 to 15% gyroid so it acts like a
+// semi-pneumatic tire. Modeled with the hub face at Z = 0; flip it in the
+// slicer so the shaft hole and screw relief are open pockets on top and
+// nothing has to bridge. The lug ends start side_chamfer above the bed and
+// need support (or accept a little droop on the first lug layers).
 // =====================================================================
 module wheel() {
     rim_r = wheel_r - lug_h;
@@ -133,6 +153,8 @@ module wheel() {
                     cube([lug_h + 1, lug_w, wheel_w - 2*side_chamfer]);
         }
         translate([0, 0, -1]) d_shaft(hub_depth + 1);
+        // relief for the two M1.6 screw heads on the cap face
+        translate([0, 0, -1]) cylinder(d = n20_hole_sp + screw_head_d + 3, h = screw_relief + 1);
     }
 }
 
@@ -205,8 +227,11 @@ module tail_collar() {
 
 // =====================================================================
 // Tail boom (print 1, ASA, standing on its long edge so the hinge knuckle
-// prints as an upright cylinder). Frame: X along the boom, Y through the
-// thickness (centered), Z across the width (0 to boom_w).
+// prints as an upright cylinder and the layers run along the boom). The
+// knuckle and neck are narrower than the boom, so in that orientation they
+// start (boom_w - knuckle_w)/2 above the bed and need support under them.
+// Frame: X along the boom, Y through the thickness (centered), Z across the
+// width (0 to boom_w).
 // =====================================================================
 module tail_boom() {
     neck_start = boom_len - knuckle_d/2 - 2;
@@ -261,9 +286,21 @@ module paddle_full() {
             cylinder(r = groove_r, h = 2*gz);
             translate([0, 0, -1]) cylinder(r = groove_r - coil_groove_w, h = 2*gz + 2);
         }
-        // lead channels on both sides so the two halves are identical
+        // Lead channels on both sides so the two halves are identical. Each
+        // one is full height at the coil groove and tapers under the ski
+        // chamfer to lead_exit_h at the front edge, so it opens on the edge
+        // and never breaks through a contact face (NFR-004). Pot both exits
+        // with epoxy when bonding the halves.
         gx = cx - sqrt(groove_r * groove_r - wire_y * wire_y);
-        for (s = [-1, 1]) translate([-1, s*wire_y - 1.25, -gz]) cube([gx + 3, 2.5, 2*gz]);
+        flat_x = paddle_x0 + ramp_len;   // where the body reaches full thickness
+        for (s = [-1, 1]) hull() {
+            // thin slab right at the front edge (a longer one would move
+            // the start of the taper and thin the skin)
+            translate([paddle_x0 - 0.01, s*wire_y - lead_w/2, -lead_exit_h/2])
+                cube([0.02, lead_w, lead_exit_h]);
+            translate([flat_x, s*wire_y - lead_w/2, -gz])
+                cube([gx + 3 - flat_x, lead_w, 2*gz]);
+        }
     }
 }
 

@@ -13,6 +13,7 @@ Usage (from the repository root):
 
 import csv
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,13 +23,49 @@ START = "<!-- GENERATED:BOM START (scripts/bom_report.py) -->"
 END = "<!-- GENERATED:BOM END -->"
 
 
+COLUMNS = ["id", "category", "item", "part_number", "qty", "unit_usd",
+           "price_status", "source", "checked", "notes"]
+PRICE_STATUSES = ("verified", "estimate")
+
+
 def load_rows(path=CSV_PATH):
-    with open(path, newline="") as f:
-        rows = list(csv.DictReader(f))
-    for r in rows:
-        r["qty"] = int(r["qty"])
-        r["unit_usd"] = float(r["unit_usd"])
+    """Read and validate the CSV. Exits with a message on the first bad row,
+    so a typo cannot quietly change the totals or break the table."""
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != COLUMNS:
+            sys.exit("bom.csv: expected columns %s" % ",".join(COLUMNS))
+        rows = list(reader)
+    if not rows:
+        sys.exit("bom.csv: no rows")
+    seen = set()
+    for n, r in enumerate(rows, start=2):
+        where = "bom.csv line %d (%s)" % (n, r.get("id") or "no id")
+        if None in r or None in r.values():
+            sys.exit("%s: wrong number of fields" % where)
+        if not re.fullmatch(r"B-\d{2,}", r["id"]):
+            sys.exit("%s: id must look like B-01" % where)
+        if r["id"] in seen:
+            sys.exit("%s: duplicate id" % where)
+        seen.add(r["id"])
+        if r["price_status"] not in PRICE_STATUSES:
+            sys.exit("%s: price_status must be one of %s" % (where, ", ".join(PRICE_STATUSES)))
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["checked"]):
+            sys.exit("%s: checked must be a YYYY-MM-DD date" % where)
+        for k, v in r.items():
+            if "|" in v or "\n" in v:
+                sys.exit("%s: %s must not contain '|' or a line break" % (where, k))
+        try:
+            r["qty"] = int(r["qty"])
+            r["unit_usd"] = float(r["unit_usd"])
+        except ValueError:
+            sys.exit("%s: qty must be a whole number and unit_usd a number" % where)
+        if r["qty"] < 1 or r["unit_usd"] < 0:
+            sys.exit("%s: qty must be at least 1 and unit_usd not negative" % where)
         r["ext_usd"] = r["qty"] * r["unit_usd"]
+    missing = sorted(OPTIONAL_IDS - seen)
+    if missing:
+        sys.exit("bom.csv: optional ids not in the file: %s" % ", ".join(missing))
     return rows
 
 
@@ -72,7 +109,8 @@ OPTIONAL_IDS = {"B-03", "B-10", "B-11", "B-23", "B-24"}
 def main():
     check = "--check" in sys.argv
     block = render(load_rows())
-    md = open(MD_PATH).read()
+    with open(MD_PATH, encoding="utf-8", newline="") as f:
+        md = f.read()
     if START not in md or END not in md:
         sys.exit("BOM.md is missing the GENERATED markers")
     head, rest = md.split(START, 1)
@@ -84,7 +122,8 @@ def main():
             sys.exit(1)
         print("hardware/BOM.md matches hardware/bom.csv")
         return
-    open(MD_PATH, "w").write(new)
+    with open(MD_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(new)
     print("updated hardware/BOM.md")
 
 

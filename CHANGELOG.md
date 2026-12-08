@@ -15,7 +15,7 @@ This project follows semantic versioning.
 - Product requirements, traceability matrix, test plan, and ADRs 0002 to 0004.
 - Eric's Engineering Constitution as the `constitution/` submodule.
 - Bill of materials: `hardware/bom.csv` as the source, `hardware/BOM.md` generated from it with prices, totals, power plan, mass estimate, and gotchas.
-- Project plan (`docs/PROJECT_PLAN.md`): phases with exit gates, decision points D-1 to D-5, risk register R-1 to R-9, budget.
+- Project plan (`docs/PROJECT_PLAN.md`): phases with exit gates, decision points D-1 to D-5, risk register, budget.
 - `scripts/bom_report.py` and `scripts/part_mass.py`; CAD tests T-006 and T-007 keep the BOM and the assembly parts list in sync.
 - Requirement FR-011: a failed read says "no ISO chip found", never "no chip".
 - ChipBot v0.2 (model 0.2.0): works whichever way it lands. Symmetric tail with the boom in a collar clevis, two-face coil paddle printed as two identical halves, loose mud-tolerant hinge, closed paddle-tread wheels (ADR-0005).
@@ -24,6 +24,8 @@ This project follows semantic versioning.
 - Materials requirement NFR-007 (bleach safe, never PLA), mud requirement NFR-008, bench tests B-006 (bleach soak) and B-007 (mud drive).
 - `LICENSE.md` and `LICENSES/` with SPDX identifiers on source files.
 - Verification test cases (field, firmware, security, inspection) in `docs/TEST_PLAN.md`, so every requirement traces to a defined test; unrun tests stay in the Coverage Gap Log.
+- Tests T-009 (closed paddle faces), T-010 (one part list everywhere), T-011 (wheel to cap fit), and T-012, a negative suite (`tests/test_negative.sh`) that proves each check fails on a broken copy. `tests/test_cad.sh --only` runs a subset.
+- Torque check for the swing-over in ADR-0005, and risks R-12 to R-15 (resting on end, wheel hub and shaft loads, electronics fit, collar slip).
 
 ### Changed
 
@@ -35,6 +37,16 @@ This project follows semantic versioning.
 - Body parts are now ASA (sun, vehicle heat, bleach); TPU stays for the wheels; PETG only for bench prototypes.
 
 ### Fixed
+
+- Model 0.2.1: the paddle's coil lead channels cut clean through both contact faces at the front ramp. They now taper and leave through the front edge, so the faces are closed (NFR-004).
+- Model 0.2.1: the wheel sat 1.2 mm from the cap, closer than the M1.6 screw heads that hold the motor are tall. The hub face now has a 1.2 mm relief pocket; shaft engagement is about 5 mm.
+- Wheel print orientation is now hub face up, and the docs say where supports are needed (wheel lug ends, boom knuckle).
+- BOM: added an inline fuse, a pack connector, a 9 V snap, and battery sense resistors; the power switch is now DPDT so it turns off both batteries. Total is about USD 342.
+- Docs no longer claim the cap aux hole holds a switch or charge port (the closed wheel covers it) or that the electronics fit the tube (the two batteries do not). Both are open TODO items.
+- Stale v0.1 numbers: the hinge is about 108 mm behind the axle and the coil about 154 mm, not 90 and 140.
+- `scripts/bom_report.py` rejects malformed rows (duplicate id, unknown price status, a `|` in a field) and reads and writes UTF-8 on every platform.
+- `tests/test_cad.sh`: T-007 parses the CSV properly, numeric checks no longer pass on a missing value, and T-002 really checks ground clearance and hinge height.
+- The assembly sheet's parts list no longer runs off the sheet; the drawing generator cleans up its temp files.
 
 ### Removed
 

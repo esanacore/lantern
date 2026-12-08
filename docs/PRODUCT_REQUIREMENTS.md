@@ -29,7 +29,7 @@ Target users: animal control officers and shelter staff. Current release goal (v
 
 - Acceptance criteria:
   - `FR-001-AC-1`: the rover drives forward, reverses, and turns on grass, gravel, and asphalt at walking pace.
-  - `FR-001-AC-2`: the model's wheels are larger than the body tube so the body never drags (checked in CAD).
+  - `FR-001-AC-2`: the model's wheels hold the body at least 10 mm off the ground, and they clear the motor screw heads (checked in CAD).
 
 **FR-002** `SHOULD` survive being tossed underhand about 3 m onto grass.
 
@@ -104,6 +104,10 @@ Target users: animal control officers and shelter staff. Current release goal (v
 ### Hygiene and materials
 
 **NFR-004** `MUST` have a cleanable paddle with no open crevices on the contact face.
+
+- Acceptance criteria:
+  - `NFR-004-AC-1`: the coil lead channels leave through the paddle's front edge and never break through a contact face (checked in CAD).
+  - `NFR-004-AC-2`: a printed, bonded paddle has closed contact faces and filled lead exits (inspection).
 
 **NFR-007** `MUST` use only materials that survive repeated cleaning with the disinfectants agencies use (dilute bleach, quaternary ammonium, accelerated hydrogen peroxide), and never PLA.
 
