@@ -41,6 +41,7 @@ Living roadmap for Lantern.
 
 ## Testing
 
+- [ ] Run the next hands-on device test as a guided manual trial (`constitution/TESTING.md`, "Guided Manual Trials", new in constitution 1.58.0): simulated device first where there is one, one step at a time, with a saved record the agent checks against each Pass. Start from `constitution/templates/docs/MANUAL_TRIAL.md`, and keep the raw record in a git-ignored folder.
 - [ ] Bench tests B-001 to B-005: reader range in air, through tissue, with motors running, per 9 V supply, per coil size (GAP-003)
 - [ ] Firmware unit tests for the reader frame parser and the link-loss failsafe (project plan, Phase 3)
 - [ ] Print and fit-check every part, record results (GAP-005)
